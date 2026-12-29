@@ -1,0 +1,261 @@
+/* Estilos alternativos. Se activan con data-theme en <html> (ver js/theme.js).
+   Cada estilo define su paleta; las reglas comunes usan esas variables. */
+
+.theme-toggle,
+.theme-toggle:focus {
+    color: var(--navbar-color);
+    box-shadow: none;
+}
+
+.theme-toggle {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    line-height: 1;
+}
+
+.theme-toggle:hover {
+    color: var(--navbar-color);
+    border-color: var(--navbar-color);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #ffc107;
+    outline-offset: 2px;
+}
+
+/* Paleta "Medianoche carmesí": negro, rojo y violeta */
+:root[data-theme="carmesi"] {
+    --navbar-color: #f6f2f8;
+    --sidebar-background-color: #0c0a0f;
+    --sidebar-item-color: #ece6f0;
+    --divider-background-color: #c8102e;
+    --arrow-image-background-color: #ff5c70;
+
+    --acento: #c8102e;
+    --acento-claro: #ff6b7d;
+    --acento-2: #cfa8ff;
+    --acento-fondo: #5b0a1a;
+    --fondo: #15111b;
+    --superficie: #1f1927;
+    --aviso: #35101b;
+    --resaltado: #3d1524;
+    --borde: #4a3a59;
+    --texto: #ece6f0;
+    --texto-suave: #b5a9c0;
+    --fondo-codigo: #0c0a0f;
+    --barra: linear-gradient(115deg, #0c0a0f 0 62%, #5b0a1a 62.2% 80%, #c8102e 80.2%);
+    --sombra-titulo: 3px 3px 0 #c8102e;
+}
+
+/* Paleta "Patrulla neón": azul noche, azul eléctrico y cian */
+:root[data-theme="neon"] {
+    --navbar-color: #f2fbff;
+    --sidebar-background-color: #081120;
+    --sidebar-item-color: #dcebf7;
+    --divider-background-color: #1c8fb0;
+    --arrow-image-background-color: #35e0ff;
+
+    --acento: #35e0ff;
+    --acento-claro: #5ce7ff;
+    --acento-2: #9db8ff;
+    --acento-fondo: #123a6b;
+    --fondo: #0a1424;
+    --superficie: #10203a;
+    --aviso: #2b2410;
+    --resaltado: #17365c;
+    --borde: #2a4c78;
+    --texto: #e2eef8;
+    --texto-suave: #a3b9cf;
+    --fondo-codigo: #060c17;
+    --barra: linear-gradient(115deg, #060c17 calc(100% - 131px), #1d4ed8 calc(100% - 130px) calc(100% - 104px), #060c17 calc(100% - 103px) calc(100% - 95px), #35e0ff calc(100% - 94px) calc(100% - 87px), #060c17 calc(100% - 86px));
+    --sombra-titulo: 0 0 18px rgba(53, 224, 255, 0.65);
+}
+
+:root[data-theme] {
+    color-scheme: dark;
+}
+
+[data-theme] body {
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+
+/* Barra superior */
+[data-theme] #navbar {
+    background: var(--barra) !important;
+    border-bottom: 3px solid var(--acento);
+}
+
+[data-theme] #logo {
+    filter: grayscale(1) brightness(1.1);
+}
+
+/* Barra lateral */
+[data-theme] #sidebar {
+    border-right: 1px solid var(--borde);
+}
+
+[data-theme] #sidebar .sidebar-header {
+    border-left: 6px solid var(--acento);
+}
+
+[data-theme] #sidebar ul li a.link {
+    border-left: 3px solid transparent;
+}
+
+[data-theme] #sidebar ul li a:hover,
+[data-theme] #sidebar ul li a:focus-visible {
+    color: #ffffff;
+    background: var(--acento-fondo);
+    border-left-color: var(--acento-claro);
+}
+
+[data-theme] .form-control {
+    background-color: var(--superficie);
+    border-color: var(--borde);
+    color: var(--texto);
+}
+
+[data-theme] .form-control::placeholder {
+    color: var(--texto-suave);
+}
+
+/* Contenido */
+[data-theme] #content :is(p, li, .caption) {
+    color: var(--texto);
+}
+
+[data-theme] #content .title {
+    color: #ffffff;
+    text-shadow: var(--sombra-titulo);
+}
+
+[data-theme] #content h2 {
+    color: var(--acento-claro);
+}
+
+[data-theme] #content :is(h3, h4, h5, h6) {
+    color: var(--acento-2);
+}
+
+[data-theme] #content a {
+    color: var(--acento-claro);
+}
+
+[data-theme] #content :not(pre) > code {
+    color: var(--acento-2);
+}
+
+[data-theme] #content .table {
+    --bs-table-striped-bg: var(--superficie);
+    --bs-table-striped-color: var(--texto);
+    --bs-table-hover-bg: var(--resaltado);
+    --bs-table-hover-color: #ffffff;
+    color: var(--texto);
+    border-color: var(--borde);
+}
+
+[data-theme] #content .table thead th {
+    color: #ffffff;
+    border-bottom: 2px solid var(--acento);
+}
+
+[data-theme] #content .table > :not(:first-child) {
+    border-top-color: var(--acento);
+}
+
+[data-theme] #content .alert {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--acento-2);
+    color: var(--texto);
+}
+
+[data-theme] #content .alert-warning {
+    background-color: var(--aviso);
+    border-left-color: var(--acento-claro);
+}
+
+[data-theme] #content .hljs {
+    background-color: var(--fondo-codigo);
+}
+
+[data-theme] #content :is(.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet) {
+    color: var(--acento-2);
+}
+
+[data-theme] #content :is(.hljs-comment, .hljs-quote) {
+    color: var(--texto-suave);
+}
+
+[data-theme] #content :is(.hljs-name, .hljs-selector-class) {
+    color: var(--acento-claro);
+}
+
+[data-theme] #content :is(.hljs-attr, .hljs-meta, .hljs-punctuation) {
+    color: var(--texto);
+}
+
+/* Menú de estilos */
+.theme-menu {
+    margin-left: auto;
+}
+
+.theme-menu .dropdown-item.active i.bi-check-lg {
+    visibility: visible;
+}
+
+.theme-menu .dropdown-item i.bi-check-lg {
+    visibility: hidden;
+}
+
+[data-theme] .theme-menu .dropdown-menu {
+    background-color: var(--superficie);
+    border-color: var(--borde);
+}
+
+[data-theme] .theme-menu .dropdown-item {
+    color: var(--texto);
+}
+
+[data-theme] .theme-menu .dropdown-item:is(:hover, :focus, .active) {
+    background-color: var(--acento-fondo);
+    color: #ffffff;
+}
+
+/* Detalles propios de "Patrulla neón" */
+[data-theme="neon"] body {
+    background-image:
+        linear-gradient(rgba(53, 224, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(53, 224, 255, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+[data-theme="neon"] #navbar {
+    box-shadow: 0 0 16px rgba(53, 224, 255, 0.45);
+}
+
+[data-theme="neon"] #content h2::before {
+    content: "";
+    display: inline-block;
+    width: 0.35em;
+    height: 0.8em;
+    margin-right: 0.5em;
+    background: linear-gradient(#35e0ff 0 50%, #1d4ed8 50%);
+    transform: skewX(-18deg);
+}
+
+[data-theme="neon"] #content .alert {
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+[data-theme="neon"] #content .alert-warning {
+    border-left-color: #ffd23f;
+}
+
+/* Con la barra justa de espacio, las franjas quedarían detrás de los enlaces */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    :root[data-theme="neon"] {
+        --barra: #060c17;
+    }
+}

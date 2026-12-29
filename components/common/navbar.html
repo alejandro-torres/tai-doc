@@ -16,8 +16,33 @@
             </div>
         </div>
 
-        <button type="button" id="theme-toggle" class="btn theme-toggle" onclick="toggleTheme()">
-            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-        </button>
+        <div class="dropdown theme-menu">
+            <button type="button" id="theme-toggle" class="btn theme-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Cambiar el estilo de la página" title="Cambiar estilo">
+                <i class="bi bi-palette-fill" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-toggle">
+                <li>
+                    <button type="button" class="dropdown-item" data-theme-option="original" onclick="chooseTheme('original')">
+                        <i class="bi bi-check-lg" aria-hidden="true"></i>
+                        <i class="bi bi-sun-fill" aria-hidden="true"></i>
+                        Original
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="dropdown-item" data-theme-option="carmesi" onclick="chooseTheme('carmesi')">
+                        <i class="bi bi-check-lg" aria-hidden="true"></i>
+                        <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                        Medianoche carmesí
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="dropdown-item" data-theme-option="neon" onclick="chooseTheme('neon')">
+                        <i class="bi bi-check-lg" aria-hidden="true"></i>
+                        <i class="bi bi-shield-shaded" aria-hidden="true"></i>
+                        Patrulla neón
+                    </button>
+                </li>
+            </ul>
+        </div>
     </div>
 </nav>

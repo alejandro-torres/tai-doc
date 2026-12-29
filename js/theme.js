@@ -1,6 +1,7 @@
-// Cambio entre el estilo original y el alternativo. La elección se recuerda en el navegador.
+// Estilos de la página. La elección se recuerda en el navegador.
 const themeStorageKey = 'temario-theme';
-const alternativeTheme = 'carmesi';
+const defaultTheme = 'original';
+const themes = [defaultTheme, 'carmesi', 'neon'];
 
 function getSavedTheme()
 {
@@ -8,44 +9,42 @@ function getSavedTheme()
     catch (error) { return null; }
 }
 
-function setTheme(isAlternative)
+function getTheme()
 {
-    if(isAlternative)
-    {
-        document.documentElement.setAttribute('data-theme', alternativeTheme);
-    }
-    else
+    return document.documentElement.getAttribute('data-theme') || defaultTheme;
+}
+
+function setTheme(theme)
+{
+    if(theme === defaultTheme || !themes.includes(theme))
     {
         document.documentElement.removeAttribute('data-theme');
     }
+    else
+    {
+        document.documentElement.setAttribute('data-theme', theme);
+    }
 
-    updateThemeButton();
+    updateThemeMenu();
 }
 
-function isAlternativeTheme()
+function chooseTheme(theme)
 {
-    return document.documentElement.getAttribute('data-theme') === alternativeTheme;
-}
+    setTheme(theme);
 
-function toggleTheme()
-{
-    setTheme(!isAlternativeTheme());
-
-    try { localStorage.setItem(themeStorageKey, isAlternativeTheme() ? alternativeTheme : 'original'); }
+    try { localStorage.setItem(themeStorageKey, getTheme()); }
     catch (error) { /* sin almacenamiento, el estilo dura hasta recargar */ }
 }
 
-function updateThemeButton()
+function updateThemeMenu()
 {
-    const button = document.getElementById('theme-toggle');
+    document.querySelectorAll('[data-theme-option]').forEach(option =>
+    {
+        const isActive = option.dataset.themeOption === getTheme();
 
-    if(!button) return;
-
-    const label = isAlternativeTheme() ? 'Volver al estilo original' : 'Cambiar al estilo medianoche carmesí';
-
-    button.setAttribute('aria-label', label);
-    button.setAttribute('title', label);
-    button.querySelector('i').className = isAlternativeTheme() ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        option.classList.toggle('active', isActive);
+        option.setAttribute('aria-current', isActive);
+    });
 }
 
-setTheme(getSavedTheme() === alternativeTheme);
+setTheme(getSavedTheme());

@@ -53,7 +53,7 @@ function populateNavbar()
 	$.get(constants.common.paths.navbar, function(navbarHTML)
 	{
 		$('body').prepend(navbarHTML);
-		updateThemeButton();
+		updateThemeMenu();
 
 		for(const constant in constants) {
 			if(constant !== 'common') {
