@@ -49,7 +49,8 @@
         display: block;
         margin: auto;
         text-align: center;
-        font-size: 60px;
+        font-size: clamp(28px, 9.5vw, 60px);
+        overflow-wrap: break-word;
     }
     
     .padding-14 {
@@ -74,5 +75,29 @@
     
     #content pre {
         width: 100%
+    }
+}
+
+/* Colores del código en el estilo original: los de la librería apenas se leen sobre el fondo oscuro */
+:root:not([data-theme]) #content {
+
+    .hljs-keyword, .hljs-tag, .hljs-name, .hljs-literal, .hljs-selector-class {
+        color: #ff6b9d;
+    }
+
+    .hljs-number {
+        color: #c4a1ff;
+    }
+
+    .hljs-comment, .hljs-meta {
+        color: #b0ab94;
+    }
+
+    .hljs-operator {
+        color: #ff9d8a;
+    }
+
+    .hljs-attr, .hljs-punctuation {
+        color: #dddddd;
     }
 }
