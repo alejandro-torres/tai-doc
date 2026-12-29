@@ -43,6 +43,7 @@ CREATE INDEX idx_empleado_nombre ON empleado (nombre);
 CREATE VIEW v_empleado AS SELECT id, nombre FROM empleado;
 </code></pre>
 </div>
+<div class="alert alert-info" role="note">En MySQL, un valor por defecto que sea una expresión va entre paréntesis: <code>DEFAULT (CURRENT_DATE)</code>.</div>
 <p><strong>Tipos de datos:</strong> CHAR(n) (longitud fija), VARCHAR(n) (variable), INT, SMALLINT, BIGINT, DECIMAL(p,s), FLOAT, DATE, TIME, TIMESTAMP, BOOLEAN, CLOB y BLOB.</p>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
