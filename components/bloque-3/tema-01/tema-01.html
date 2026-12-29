@@ -166,7 +166,7 @@ MATRICULA (dni, codigo, curso, nota)
 <p><strong>Dependencia funcional (X → Y):</strong> a cada valor de X le corresponde un único valor de Y.</p>
 <ul>
 	<li><strong>Completa:</strong> Y depende de toda la clave, no de una parte.</li>
-	<li><strong>Transitiva:</strong> X → Y y Y → Z, luego X → Z.</li>
+	<li><strong>Transitiva:</strong> X → Y e Y → Z, luego X → Z, siempre que Y <strong>no</strong> determine a X (si la determina, Y es una clave equivalente y la dependencia no es transitiva).</li>
 </ul>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
