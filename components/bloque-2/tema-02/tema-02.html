@@ -1,0 +1,254 @@
+<h1 class="title">Periféricos</h1>
+
+<p><strong>Bloque II · Tema 2.</strong> Tecnología básica</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.</div>
+
+<h2>1. Concepto y clasificación</h2>
+<p>Un periférico es un dispositivo externo a la CPU y a la memoria principal que permite la entrada, la salida o el almacenamiento de datos. Se conecta mediante un <strong>controlador</strong> (<em>hardware</em>) y lo gestiona un <strong><em>driver</em></strong> (<em>software</em>).</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Entrada</td><td>Teclado, ratón, escáner, micrófono, cámara, lector de códigos</td></tr>
+		<tr><td>Salida</td><td>Monitor, impresora, altavoces, proyector</td></tr>
+		<tr><td>Entrada y salida</td><td>Pantalla táctil, multifunción, tarjeta de red</td></tr>
+		<tr><td>Almacenamiento</td><td>Discos, SSD, cintas, memorias USB</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Conectividad</h2>
+<h3>2.1. USB</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Versión</th><th scope="col">Nombre actual</th><th scope="col">Velocidad</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>USB 1.1</td><td>Low / Full Speed</td><td>1,5 / 12 Mbit/s</td></tr>
+		<tr><td>USB 2.0</td><td>High Speed</td><td>480 Mbit/s</td></tr>
+		<tr><td>USB 3.0</td><td>USB 3.2 Gen 1</td><td>5 Gbit/s</td></tr>
+		<tr><td>USB 3.1</td><td>USB 3.2 Gen 2</td><td>10 Gbit/s</td></tr>
+		<tr><td>USB 3.2</td><td>USB 3.2 Gen 2×2</td><td>20 Gbit/s</td></tr>
+		<tr><td>USB4</td><td>USB4</td><td>20 o 40 Gbit/s</td></tr>
+		<tr><td>USB4 v2</td><td>USB4</td><td>80 Gbit/s (hasta 120 en modo asimétrico)</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li>Hasta <strong>127 dispositivos</strong> por controlador, en topología de estrella en niveles. Admite conexión en caliente.</li>
+	<li>Conectores: tipo A, tipo B, mini, micro y <strong>tipo C</strong> (24 contactos, reversible).</li>
+	<li><strong>USB Power Delivery</strong> 3.1 alimenta hasta 240 W.</li>
+</ul>
+<h3>2.2. Otras interfaces</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Interfaz</th><th scope="col">Uso y datos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Thunderbolt 3 y 4</strong></td><td>40 Gbit/s sobre USB-C. Thunderbolt 5 llega a 80 (120 asimétrico)</td></tr>
+		<tr><td><strong>SATA III</strong></td><td>6 Gbit/s (unos 600 MB/s). Discos internos. eSATA es la versión externa</td></tr>
+		<tr><td><strong>SAS</strong></td><td>SCSI en serie para servidores: 12 y 22,5 Gbit/s. Admite discos SATA</td></tr>
+		<tr><td><strong>M.2</strong></td><td>Formato físico. Puede usar SATA o <strong>NVMe</strong> sobre PCIe</td></tr>
+		<tr><td><strong>Bluetooth</strong></td><td>Inalámbrico de 2,4 GHz, IEEE 802.15.1 en origen</td></tr>
+		<tr><td><strong>NFC</strong></td><td>13,56 MHz, unos 10 cm</td></tr>
+		<tr><td>PS/2, RS-232 (DB9), paralelo (DB25)</td><td>Interfaces heredadas</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.3. Administración</h3>
+<ul>
+	<li><strong>Windows:</strong> Administrador de dispositivos (<code>devmgmt.msc</code>), Administración de impresión (<code>printmanagement.msc</code>), <code>pnputil</code>.</li>
+	<li><strong>Linux:</strong> <code>lsusb</code>, <code>lspci</code>, <code>lsblk</code>, <code>dmesg</code>, módulos con <code>lsmod</code> y <code>modprobe</code>, y reglas de <strong>udev</strong>.</li>
+	<li><strong><em>Plug and Play</em>:</strong> detecta y configura el dispositivo automáticamente.</li>
+</ul>
+<h2>3. Impresión</h2>
+<h3>3.1. Tecnologías</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tecnología</th><th scope="col">Impacto</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Matricial</strong></td><td>Sí</td><td>Agujas y cinta. Permite copias con papel autocopiativo</td></tr>
+		<tr><td><strong>Inyección de tinta</strong></td><td>No</td><td>Térmica o piezoeléctrica. Buena en color</td></tr>
+		<tr><td><strong>Láser</strong></td><td>No</td><td>Tóner y tambor fotosensible. Rápida y económica por página</td></tr>
+		<tr><td>LED</td><td>No</td><td>Como la láser, con una fila de ledes</td></tr>
+		<tr><td>Térmica</td><td>No</td><td>Directa (tiques) o de transferencia (etiquetas)</td></tr>
+		<tr><td>Sublimación</td><td>No</td><td>Fotografía</td></tr>
+		<tr><td>Plóter</td><td>No</td><td>Gran formato</td></tr>
+		<tr><td><strong>3D</strong></td><td>No</td><td>FDM (filamento), SLA (resina), SLS (polvo)</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Fases de la impresión láser:</strong> limpieza, carga, exposición, revelado, transferencia y <strong>fusión</strong>.</p>
+<h3>3.2. Medidas y lenguajes</h3>
+<ul>
+	<li><strong>Resolución:</strong> ppp (puntos por pulgada). <strong>Velocidad:</strong> ppm (páginas por minuto).</li>
+	<li><strong>Lenguajes de descripción de página:</strong> <strong>PostScript</strong> (Adobe), <strong>PCL</strong> (HP), PDF y XPS.</li>
+	<li><strong>Color:</strong> CMYK (cian, magenta, amarillo y negro), sustractivo.</li>
+</ul>
+<h3>3.3. Impresión en red</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Protocolo</th><th scope="col">Puerto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>IPP</strong></td><td>631</td></tr>
+		<tr><td><strong>JetDirect / RAW</strong></td><td>9100</td></tr>
+		<tr><td><strong>LPD/LPR</strong></td><td>515</td></tr>
+		<tr><td>SMB</td><td>445</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>CUPS</strong> es el sistema de impresión habitual en Linux y macOS. Se administra en <code>http://localhost:631</code>.</p>
+<h2>4. Almacenamiento</h2>
+<h3>4.1. Discos duros (HDD)</h3>
+<ul>
+	<li>Platos magnéticos que giran a 5.400, 7.200, 10.000 o 15.000 rpm.</li>
+	<li><strong>Pista, sector</strong> (512 bytes o 4 KiB) y <strong>cilindro</strong> (misma pista en todos los platos).</li>
+	<li><strong>Tiempo de acceso</strong> = búsqueda + latencia rotacional + transferencia. La latencia media es media vuelta: a 7.200 rpm, unos 4,17 ms.</li>
+	<li>Grabación: CMR, SMR (pistas solapadas) y HAMR (asistida por calor).</li>
+</ul>
+<h3>4.2. SSD</h3>
+<p>Usa memoria <strong>flash NAND</strong>, sin partes móviles.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Celda</th><th scope="col">Bits</th><th scope="col">Resistencia</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>SLC</td><td>1</td><td>La más alta</td></tr>
+		<tr><td>MLC</td><td>2</td><td>Alta</td></tr>
+		<tr><td>TLC</td><td>3</td><td>Media</td></tr>
+		<tr><td>QLC</td><td>4</td><td>Baja</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>TRIM:</strong> el sistema informa de los bloques libres.</li>
+	<li><strong><em>Wear leveling</em>:</strong> reparte las escrituras para alargar la vida.</li>
+	<li><strong>NVMe:</strong> protocolo sobre PCIe con hasta 65.535 colas, frente a la única cola de 32 órdenes de AHCI.</li>
+</ul>
+<h3>4.3. RAID</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Nivel</th><th scope="col">Técnica</th><th scope="col">Mínimo de discos</th><th scope="col">Tolera</th><th scope="col">Capacidad útil</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>0</strong></td><td>Bandas (<em>striping</em>)</td><td>2</td><td>Ninguno</td><td>n</td></tr>
+		<tr><td><strong>1</strong></td><td>Espejo (<em>mirroring</em>)</td><td>2</td><td>1</td><td>1 (con 2 discos)</td></tr>
+		<tr><td><strong>5</strong></td><td>Paridad distribuida</td><td>3</td><td>1</td><td>n - 1</td></tr>
+		<tr><td><strong>6</strong></td><td>Doble paridad distribuida</td><td>4</td><td>2</td><td>n - 2</td></tr>
+		<tr><td><strong>10</strong></td><td>Espejo y luego bandas</td><td>4</td><td>1 por espejo</td><td>n / 2</td></tr>
+		<tr><td>50</td><td>RAID 5 en bandas</td><td>6</td><td>1 por grupo</td><td>n - grupos</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li>Los niveles 2 (Hamming), 3 y 4 (paridad en un disco dedicado) apenas se usan.</li>
+	<li><strong>JBOD:</strong> discos sin redundancia. <strong><em>Hot spare</em>:</strong> disco de reserva que entra automáticamente.</li>
+</ul>
+<div class="alert alert-warning" role="note">RAID <strong>no sustituye a la copia de seguridad</strong>: no protege frente a borrados, cifrado malicioso o corrupción.</div>
+<h3>4.4. Óptico y cinta</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Soporte</th><th scope="col">Capacidad</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>CD</td><td>700 MB</td></tr>
+		<tr><td>DVD</td><td>4,7 GB (8,5 en doble capa)</td></tr>
+		<tr><td>Blu-ray</td><td>25 GB por capa (hasta 128 en BDXL)</td></tr>
+		<tr><td>Cinta LTO-8</td><td>12 TB nativos</td></tr>
+		<tr><td>Cinta LTO-9</td><td>18 TB nativos</td></tr>
+	</tbody>
+</table>
+</div>
+<p>La cinta tiene <strong>acceso secuencial</strong>. Los discos tienen acceso directo.</p>
+<h2>5. Visualización y digitalización</h2>
+<h3>5.1. Monitores</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tecnología</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>TN</strong></td><td>Rápido y barato, con malos ángulos de visión</td></tr>
+		<tr><td><strong>IPS</strong></td><td>Buen color y ángulos</td></tr>
+		<tr><td><strong>VA</strong></td><td>Alto contraste</td></tr>
+		<tr><td><strong>OLED</strong></td><td>Cada píxel emite luz. Negros puros, riesgo de quemado</td></tr>
+		<tr><td>Mini LED</td><td>Retroiluminación por zonas</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Resolución</th><th scope="col">Píxeles</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>HD</td><td>1280 × 720</td></tr>
+		<tr><td>Full HD</td><td>1920 × 1080</td></tr>
+		<tr><td>QHD</td><td>2560 × 1440</td></tr>
+		<tr><td>4K UHD</td><td>3840 × 2160</td></tr>
+		<tr><td>8K UHD</td><td>7680 × 4320</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Parámetros:</strong> tamaño (diagonal en pulgadas), densidad (ppp), brillo (cd/m² o nits), contraste, tiempo de respuesta (ms) y frecuencia de refresco (Hz).</li>
+	<li><strong>Color:</strong> RGB, aditivo. Con 24 bits hay 16,7 millones de colores.</li>
+	<li><strong>Conexiones:</strong> VGA (analógica, 15 contactos), DVI, <strong>HDMI</strong> (2.1: 48 Gbit/s), <strong>DisplayPort</strong> (2.1: 80 Gbit/s) y USB-C.</li>
+	<li><strong>Memoria para una imagen</strong> = ancho × alto × bits por píxel / 8.</li>
+</ul>
+<h3>5.2. Digitalización</h3>
+<ul>
+	<li><strong>Escáner:</strong> plano, de alimentación automática (ADF), cenital o de mano. Sensores <strong>CCD</strong> (más calidad) o <strong>CIS</strong> (más compacto).</li>
+	<li><strong>Interfaces de programación:</strong> TWAIN, WIA (Windows) y SANE (Linux).</li>
+	<li><strong>OCR:</strong> reconoce texto en imágenes. <strong>ICR</strong> reconoce escritura manual y <strong>OMR</strong>, marcas.</li>
+	<li><strong>Códigos:</strong> lineales (EAN-13, Code 128) y bidimensionales (<strong>QR</strong>, Data Matrix, PDF417).</li>
+	<li><strong>Digitalización certificada o de administraciones:</strong> la NTI exige una resolución mínima de <strong>200 ppp</strong>.</li>
+</ul>
+<h2>6. Videoconferencia</h2>
+<h3>6.1. Elementos</h3>
+<p>Cámara (incluidas las PTZ, con giro, inclinación y <em>zoom</em>), micrófonos, altavoces, pantalla, <strong>códec</strong> y red. En reuniones de varios participantes interviene una <strong>MCU</strong> (mezcla los flujos) o un <strong>SFU</strong> (los reenvía sin mezclar).</p>
+<h3>6.2. Estándares</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Estándar</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>H.323</strong> (UIT)</td><td>Conjunto de protocolos multimedia sobre IP</td></tr>
+		<tr><td><strong>SIP</strong> (IETF)</td><td>Señalización: inicia, modifica y termina sesiones. Puertos 5060 y 5061 (TLS)</td></tr>
+		<tr><td><strong>RTP / RTCP</strong></td><td>Transporte de audio y vídeo, y su control de calidad</td></tr>
+		<tr><td><strong>WebRTC</strong></td><td>Comunicación en tiempo real en el navegador</td></tr>
+		<tr><td>Vídeo</td><td>H.264/AVC, H.265/HEVC, VP9, <strong>AV1</strong></td></tr>
+		<tr><td>Audio</td><td>G.711, G.722, <strong>Opus</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Calidad:</strong> se recomienda una latencia de extremo a extremo inferior a 150 ms (UIT-T G.114), poca variación (<em>jitter</em>) y pérdida de paquetes por debajo del 1 %. Se prioriza con <strong>QoS</strong>.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>RAID 5: 3 discos, tolera 1. RAID 6: 4 discos, tolera 2.</li>
+	<li>M.2 es formato, NVMe es protocolo.</li>
+	<li>IPP: 631. RAW: 9100. LPD: 515.</li>
+	<li>Pantallas en RGB, impresoras en CMYK.</li>
+	<li>H.323 es de la UIT y SIP, del IETF.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.usb.org/" target="_blank" rel="noopener">USB Implementers Forum</a></li>
+	<li><a href="https://nvmexpress.org/" target="_blank" rel="noopener">NVM Express</a></li>
+	<li><a href="https://www.lto.org/" target="_blank" rel="noopener">LTO Program</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc3261" target="_blank" rel="noopener">RFC 3261: SIP</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc8011" target="_blank" rel="noopener">RFC 8011: IPP</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

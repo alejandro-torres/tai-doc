@@ -1,0 +1,289 @@
+<h1 class="title">Informática básica y arquitectura de ordenadores</h1>
+
+<p><strong>Bloque II · Tema 1.</strong> Tecnología básica</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Informática básica. Representación y comunicación de la información: elementos constitutivos de un sistema de información. Características y funciones. Arquitectura de ordenadores. Componentes internos de los equipos microinformáticos.</div>
+
+<h2>1. Información y sistemas de información</h2>
+<ul>
+	<li><strong>Dato:</strong> representación simbólica de un hecho, sin significado por sí sola.</li>
+	<li><strong>Información:</strong> datos procesados y con contexto, útiles para decidir.</li>
+	<li><strong>Sistema de información (SI):</strong> conjunto de elementos que recogen, procesan, almacenan y distribuyen información.</li>
+</ul>
+<p><strong>Elementos de un sistema de información:</strong> personas, datos, procedimientos, <em>hardware</em>, <em>software</em> y comunicaciones. <strong>Actividades:</strong> entrada, proceso, almacenamiento, salida y realimentación.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo de SI</th><th scope="col">Nivel</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>TPS</strong></td><td>Operativo</td><td>Transacciones diarias</td></tr>
+		<tr><td><strong>MIS</strong></td><td>Táctico</td><td>Informes periódicos</td></tr>
+		<tr><td><strong>DSS</strong></td><td>Táctico y estratégico</td><td>Apoyo a la decisión</td></tr>
+		<tr><td><strong>EIS</strong></td><td>Estratégico</td><td>Visión global para la dirección</td></tr>
+		<tr><td>ERP, CRM, SCM</td><td>Transversal</td><td>Recursos, clientes y cadena de suministro</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Representación de la información</h2>
+<h3>2.1. Sistemas de numeración</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Sistema</th><th scope="col">Base</th><th scope="col">Dígitos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Binario</td><td>2</td><td>0 y 1</td></tr>
+		<tr><td>Octal</td><td>8</td><td>0 a 7 (cada dígito son 3 bits)</td></tr>
+		<tr><td>Decimal</td><td>10</td><td>0 a 9</td></tr>
+		<tr><td>Hexadecimal</td><td>16</td><td>0 a 9 y A a F (cada dígito son 4 bits)</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>De decimal a binario:</strong> se divide entre 2 sucesivamente y se leen los restos de abajo arriba. <strong>De binario a decimal:</strong> se suman las potencias de 2.</p>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+Ejemplo: 1010 1111 en binario
+= 128 + 32 + 8 + 4 + 2 + 1 = 175 en decimal
+= 1010 | 1111 = AF en hexadecimal
+= 10 | 101 | 111 = 257 en octal
+</code></pre>
+</div>
+<h3>2.2. Enteros con signo (n bits)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Método</th><th scope="col">Cómo se obtiene el negativo</th><th scope="col">Rango</th><th scope="col">¿Doble cero?</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Signo y magnitud</td><td>Primer bit de signo</td><td>±(2^(n-1) - 1)</td><td>Sí</td></tr>
+		<tr><td>Complemento a 1</td><td>Se invierten todos los bits</td><td>±(2^(n-1) - 1)</td><td>Sí</td></tr>
+		<tr><td><strong>Complemento a 2</strong></td><td>Se invierten los bits y se suma 1</td><td><strong>-2^(n-1) a 2^(n-1) - 1</strong></td><td>No</td></tr>
+		<tr><td>Exceso a 2^(n-1)</td><td>Se suma el exceso</td><td>-2^(n-1) a 2^(n-1) - 1</td><td>No</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Con 8 bits en complemento a 2, el rango es de -128 a 127.</p>
+<h3>2.3. Coma flotante (IEEE 754)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Formato</th><th scope="col">Total</th><th scope="col">Signo</th><th scope="col">Exponente</th><th scope="col">Mantisa</th><th scope="col">Exceso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Simple precisión</td><td>32 bits</td><td>1</td><td>8</td><td>23</td><td>127</td></tr>
+		<tr><td>Doble precisión</td><td>64 bits</td><td>1</td><td>11</td><td>52</td><td>1023</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.4. Caracteres</h3>
+<ul>
+	<li><strong>ASCII:</strong> 7 bits, 128 caracteres. El extendido usa 8 bits (256).</li>
+	<li><strong>EBCDIC:</strong> 8 bits, de los <em>mainframes</em> de IBM.</li>
+	<li><strong>ISO 8859-1 (Latin-1):</strong> 8 bits para Europa occidental. La 8859-15 añade el símbolo del euro.</li>
+	<li><strong>Unicode:</strong> asigna un código (<em>code point</em>) a cada carácter. Se codifica en <strong>UTF-8</strong> (de 1 a 4 bytes, compatible con ASCII), <strong>UTF-16</strong> (2 o 4 bytes) y <strong>UTF-32</strong> (4 bytes fijos).</li>
+</ul>
+<h3>2.5. Unidades</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Decimal (SI)</th><th scope="col">Valor</th><th scope="col">Binaria (IEC)</th><th scope="col">Valor</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>kB</td><td>10^3 bytes</td><td>KiB</td><td>2^10 bytes</td></tr>
+		<tr><td>MB</td><td>10^6</td><td>MiB</td><td>2^20</td></tr>
+		<tr><td>GB</td><td>10^9</td><td>GiB</td><td>2^30</td></tr>
+		<tr><td>TB</td><td>10^12</td><td>TiB</td><td>2^40</td></tr>
+		<tr><td>PB</td><td>10^15</td><td>PiB</td><td>2^50</td></tr>
+		<tr><td>EB</td><td>10^18</td><td>EiB</td><td>2^60</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Después vienen zetta (10^21), yotta (10^24), ronna (10^27) y quetta (10^30).</p>
+<h3>2.6. Lógica booleana y detección de errores</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">A</th><th scope="col">B</th><th scope="col">AND</th><th scope="col">OR</th><th scope="col">XOR</th><th scope="col">NAND</th><th scope="col">NOR</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+		<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+		<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+		<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Leyes de De Morgan:</strong> NOT (A AND B) = (NOT A) OR (NOT B), y NOT (A OR B) = (NOT A) AND (NOT B).</li>
+	<li><strong>Bit de paridad:</strong> detecta un número impar de errores, pero no los corrige.</li>
+	<li><strong>CRC:</strong> detecta errores en ráfaga.</li>
+	<li><strong>Código Hamming:</strong> detecta y <strong>corrige</strong> errores. Una distancia <em>d</em> permite detectar <em>d - 1</em> errores y corregir <em>(d - 1) / 2</em>.</li>
+</ul>
+<h2>3. Arquitectura de ordenadores</h2>
+<h3>3.1. Modelos</h3>
+<ul>
+	<li><strong>Von Neumann:</strong> una sola memoria para datos e instrucciones, y un bus compartido. Eso crea el «cuello de botella».</li>
+	<li><strong>Harvard:</strong> memorias y buses separados para datos e instrucciones.</li>
+</ul>
+<p>Los procesadores actuales combinan ambas: caché L1 separada (Harvard) y memoria principal unificada.</p>
+<h3>3.2. Unidad central de proceso (CPU)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Componente</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Unidad de control</strong></td><td>Busca, decodifica y coordina la ejecución de instrucciones</td></tr>
+		<tr><td><strong>Unidad aritmético-lógica (ALU)</strong></td><td>Operaciones aritméticas y lógicas</td></tr>
+		<tr><td><strong>Registros</strong></td><td>Memoria más rápida y pequeña</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Registros principales:</p>
+<ul>
+	<li><strong>Contador de programa (PC):</strong> dirección de la siguiente instrucción.</li>
+	<li><strong>Registro de instrucción (IR):</strong> instrucción en curso.</li>
+	<li><strong>MAR y MBR (o MDR):</strong> dirección y dato que se intercambian con la memoria.</li>
+	<li><strong>Acumulador</strong> y <strong>registro de estado</strong> (<em>flags</em> de cero, signo, acarreo y desbordamiento).</li>
+	<li><strong>Puntero de pila (SP).</strong></li>
+</ul>
+<p><strong>Ciclo de instrucción:</strong> búsqueda (<em>fetch</em>), decodificación, ejecución y escritura del resultado.</p>
+<h3>3.3. CISC y RISC</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">CISC</th><th scope="col">RISC</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Instrucciones</td><td>Muchas, complejas y de longitud variable</td><td>Pocas, simples y de longitud fija</td></tr>
+		<tr><td>Ciclos</td><td>Varios por instrucción</td><td>Tiende a uno</td></tr>
+		<tr><td>Acceso a memoria</td><td>Muchas instrucciones</td><td>Solo <em>load</em> y <em>store</em></td></tr>
+		<tr><td>Control</td><td>Microprogramado</td><td>Cableado</td></tr>
+		<tr><td>Ejemplos</td><td>x86, x86-64</td><td>ARM, RISC-V, Power</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.4. Taxonomía de Flynn</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">Un flujo de datos</th><th scope="col">Varios flujos de datos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Una instrucción</strong></td><td>SISD (monoprocesador clásico)</td><td><strong>SIMD</strong> (vectoriales, GPU)</td></tr>
+		<tr><td><strong>Varias instrucciones</strong></td><td>MISD (poco habitual)</td><td><strong>MIMD</strong> (multinúcleo, clústeres)</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.5. Técnicas de mejora del rendimiento</h3>
+<ul>
+	<li><strong>Segmentación (<em>pipeline</em>):</strong> solapa las fases de varias instrucciones.</li>
+	<li><strong>Superescalar:</strong> lanza varias instrucciones por ciclo.</li>
+	<li><strong>Ejecución fuera de orden</strong> y <strong>predicción de saltos.</strong></li>
+	<li><strong>Multinúcleo</strong> y <strong>multihilo simultáneo</strong> (SMT o <em>Hyper-Threading</em>).</li>
+</ul>
+<h2>4. Memoria</h2>
+<h3>4.1. Jerarquía</h3>
+<p>De más rápida, cara y pequeña a más lenta, barata y grande: <strong>registros, caché L1, L2, L3, memoria principal, almacenamiento secundario y terciario</strong> (cintas).</p>
+<p>Funciona gracias al <strong>principio de localidad</strong>: temporal (lo usado se vuelve a usar) y espacial (se usa lo cercano).</p>
+<h3>4.2. Tipos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Memoria</th><th scope="col">Volátil</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SRAM</strong></td><td>Sí</td><td>Biestables, sin refresco. Rápida y cara. Caché</td></tr>
+		<tr><td><strong>DRAM</strong></td><td>Sí</td><td>Condensadores, necesita <strong>refresco</strong>. Memoria principal</td></tr>
+		<tr><td><strong>SDRAM DDR</strong></td><td>Sí</td><td>Síncrona, dos transferencias por ciclo</td></tr>
+		<tr><td>ROM</td><td>No</td><td>Grabada de fábrica</td></tr>
+		<tr><td>PROM</td><td>No</td><td>Se graba una vez</td></tr>
+		<tr><td>EPROM</td><td>No</td><td>Se borra con luz ultravioleta</td></tr>
+		<tr><td>EEPROM</td><td>No</td><td>Se borra eléctricamente, byte a byte</td></tr>
+		<tr><td><strong>Flash</strong></td><td>No</td><td>Se borra por bloques. NAND (almacenamiento) y NOR (<em>firmware</em>)</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">DDR3</th><th scope="col">DDR4</th><th scope="col">DDR5</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Voltaje</td><td>1,5 V</td><td>1,2 V</td><td>1,1 V</td></tr>
+		<tr><td>Contactos DIMM</td><td>240</td><td>288</td><td>288 (muesca distinta)</td></tr>
+		<tr><td>Contactos SO-DIMM</td><td>204</td><td>260</td><td>262</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>ECC</strong> detecta y corrige errores, y se usa en servidores.</p>
+<h3>4.3. Caché</h3>
+<ul>
+	<li><strong>Correspondencia:</strong> directa, asociativa y asociativa por conjuntos.</li>
+	<li><strong>Reemplazo:</strong> LRU, FIFO, LFU o aleatorio.</li>
+	<li><strong>Escritura:</strong> <em>write-through</em> (caché y memoria a la vez) o <em>write-back</em> (se escribe en memoria al desalojar).</li>
+</ul>
+<h2>5. Componentes internos de un PC</h2>
+<h3>5.1. Placa base</h3>
+<ul>
+	<li><strong>Factores de forma:</strong> ATX (305 × 244 mm), microATX (244 × 244) y Mini-ITX (170 × 170).</li>
+	<li><strong>Zócalos:</strong> <strong>LGA</strong> (contactos en la placa), <strong>PGA</strong> (patillas en el procesador) y <strong>BGA</strong> (soldado).</li>
+	<li><strong>Chipset:</strong> gestiona las comunicaciones. Antes se dividía en puente norte y sur; hoy el controlador de memoria está en la CPU y queda un solo chip (PCH).</li>
+	<li><strong>BIOS y UEFI:</strong> <em>firmware</em> de arranque. UEFI admite discos <strong>GPT</strong> de más de 2 TB, interfaz gráfica y <strong><em>Secure Boot</em></strong>.</li>
+	<li><strong>TPM:</strong> chip que guarda claves criptográficas. Windows 11 exige la versión 2.0.</li>
+	<li><strong>Pila CMOS:</strong> mantiene la fecha y la configuración.</li>
+</ul>
+<h3>5.2. Buses</h3>
+<p>Según su función: de <strong>datos</strong>, de <strong>direcciones</strong> (determina la memoria direccionable: n líneas, 2^n posiciones) y de <strong>control</strong>.</p>
+<p><strong>PCI Express:</strong> bus serie, punto a punto y <em>full-duplex</em>, con enlaces x1, x4, x8 y x16.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Versión</th><th scope="col">Velocidad por línea</th><th scope="col">Ancho de banda aproximado x16 (por sentido)</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>3.0</td><td>8 GT/s</td><td>16 GB/s</td></tr>
+		<tr><td>4.0</td><td>16 GT/s</td><td>32 GB/s</td></tr>
+		<tr><td>5.0</td><td>32 GT/s</td><td>64 GB/s</td></tr>
+		<tr><td>6.0</td><td>64 GT/s</td><td>128 GB/s</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>5.3. Otros componentes</h3>
+<ul>
+	<li><strong>GPU:</strong> proceso paralelo masivo, para gráficos e IA. Puede ser integrada o dedicada.</li>
+	<li><strong>NPU:</strong> acelerador para inferencia de IA.</li>
+	<li><strong>Fuente de alimentación:</strong> convierte la corriente alterna en continua (3,3 V, 5 V y 12 V). La certificación <strong>80 PLUS</strong> mide su eficiencia.</li>
+	<li><strong>Refrigeración:</strong> por aire o líquida.</li>
+</ul>
+<h3>5.4. Entrada y salida</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Técnica</th><th scope="col">Funcionamiento</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>E/S programada</td><td>La CPU consulta el dispositivo continuamente (<em>polling</em>)</td></tr>
+		<tr><td><strong>Interrupciones</strong></td><td>El dispositivo avisa a la CPU</td></tr>
+		<tr><td><strong>DMA</strong></td><td>Un controlador transfiere a memoria sin pasar por la CPU</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>UTF-8 usa de 1 a 4 bytes y es compatible con ASCII.</li>
+	<li>Complemento a 2 con 8 bits: de -128 a 127.</li>
+	<li>SRAM: caché. DRAM: principal, con refresco.</li>
+	<li>PC apunta a la siguiente instrucción; IR contiene la actual.</li>
+	<li>DDR5: 1,1 V. GPT: más de 2 TB.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://physics.nist.gov/cuu/Units/binary.html" target="_blank" rel="noopener">NIST: prefijos de múltiplos binarios</a></li>
+	<li><a href="https://www.unicode.org/standard/standard.html" target="_blank" rel="noopener">Unicode Consortium</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc3629" target="_blank" rel="noopener">RFC 3629: UTF-8</a></li>
+	<li><a href="https://pcisig.com/" target="_blank" rel="noopener">PCI-SIG</a></li>
+	<li><a href="https://www.jedec.org/" target="_blank" rel="noopener">JEDEC</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

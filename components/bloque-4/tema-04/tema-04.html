@@ -1,0 +1,215 @@
+<h1 class="title">Administración de redes de área local</h1>
+
+<p><strong>Bloque IV · Tema 4.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico.</div>
+
+<h2>1. Gestión de red</h2>
+<p>El modelo <strong>FCAPS</strong> de la ISO divide la gestión de red en cinco áreas:</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Área</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>F</strong> (<em>Fault</em>)</td><td>Fallos</td></tr>
+		<tr><td><strong>C</strong> (<em>Configuration</em>)</td><td>Configuración</td></tr>
+		<tr><td><strong>A</strong> (<em>Accounting</em>)</td><td>Contabilidad de uso</td></tr>
+		<tr><td><strong>P</strong> (<em>Performance</em>)</td><td>Rendimiento</td></tr>
+		<tr><td><strong>S</strong> (<em>Security</em>)</td><td>Seguridad</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Gestión de usuarios</h2>
+<ul>
+	<li><strong>Autenticación</strong> (quién eres), <strong>autorización</strong> (qué puedes hacer) y <strong>registro</strong> (qué has hecho): <strong>AAA</strong>.</li>
+	<li><strong>Ciclo de vida de la cuenta:</strong> alta, modificación, bloqueo y baja. Conviene deshabilitar antes de borrar.</li>
+	<li><strong>Modelos de control de acceso:</strong></li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo</th><th scope="col">Quién decide</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>DAC</strong> (discrecional)</td><td>El propietario del recurso</td></tr>
+		<tr><td><strong>MAC</strong> (obligatorio)</td><td>El sistema, según etiquetas</td></tr>
+		<tr><td><strong>RBAC</strong> (por roles)</td><td>Los permisos van al rol, y el rol, al usuario</td></tr>
+		<tr><td><strong>ABAC</strong> (por atributos)</td><td>Reglas sobre atributos del usuario, recurso y contexto</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.1. Protocolos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Protocolo</th><th scope="col">Función</th><th scope="col">Puertos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>LDAP</strong></td><td>Acceso a directorios</td><td><strong>389</strong>, 636 con TLS</td></tr>
+		<tr><td><strong>Kerberos</strong></td><td>Autenticación con <strong><em>tickets</em></strong> y un tercero de confianza (KDC)</td><td><strong>88</strong></td></tr>
+		<tr><td><strong>RADIUS</strong></td><td>AAA. Cifra solo la contraseña</td><td><strong>UDP</strong> 1812 y 1813</td></tr>
+		<tr><td><strong>TACACS+</strong></td><td>AAA para equipos de red. Cifra todo el contenido</td><td><strong>TCP</strong> 49</td></tr>
+		<tr><td><strong>IEEE 802.1X</strong></td><td>Control de acceso por puerto: suplicante, autenticador y servidor</td><td></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Kerberos:</strong> el cliente obtiene un <strong>TGT</strong> del servidor de autenticación (AS), con él pide un <em>ticket</em> de servicio al TGS y lo presenta al servidor. Exige relojes sincronizados (5 minutos de margen por defecto en Active Directory).</p>
+<p>Un nombre distinguido de LDAP: <code>CN=Ana Ruiz,OU=TIC,DC=ejemplo,DC=local</code>.</p>
+<h2>3. Gestión de dispositivos</h2>
+<h3>3.1. DHCP</h3>
+<p>Asigna configuración IP de forma automática. Usa <strong>UDP 67</strong> (servidor) y <strong>68</strong> (cliente).</p>
+<p><strong>Proceso DORA:</strong> <strong><em>Discover</em>, <em>Offer</em>, <em>Request</em> y <em>Acknowledge</strong></em>.</p>
+<ul>
+	<li><strong>Asignación:</strong> dinámica (con concesión), automática o <strong>reserva</strong> por MAC.</li>
+	<li>La renovación se intenta al <strong>50 %</strong> de la concesión (T1) y, si falla, al 87,5 % (T2).</li>
+	<li><strong>Agente de retransmisión (<em>relay</em>):</strong> lleva las peticiones a otra subred.</li>
+	<li>Sin servidor, Windows se asigna una dirección <strong>APIPA</strong>: 169.254.0.0/16.</li>
+</ul>
+<h3>3.2. DNS en la red local</h3>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+Resolve-DnsName www.ejemplo.es
+ipconfig /flushdns
+Test-NetConnection servidor -Port 443
+</code></pre>
+</div>
+<h3>3.3. Compartir recursos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Protocolo</th><th scope="col">Sistema</th><th scope="col">Puerto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SMB</strong></td><td>Windows, y Linux con <strong>Samba</strong></td><td><strong>445</strong></td></tr>
+		<tr><td><strong>NFS</strong></td><td>Unix y Linux</td><td><strong>2049</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+# /etc/exports (NFS)
+/srv/datos  192.168.10.0/24(rw,sync,root_squash)
+
+mount -t nfs servidor:/srv/datos /mnt/datos
+mount -t cifs //servidor/datos /mnt/datos -o username=ana
+</code></pre>
+</div>
+<div class="alert alert-warning" role="note">SMB versión 1 es insegura y está deshabilitada en los sistemas actuales. La aprovechó WannaCry.</div>
+<h3>3.4. Configuración de conmutadores</h3>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+Switch# configure terminal
+Switch(config)# vlan 10
+Switch(config-vlan)# name ADMIN
+Switch(config-vlan)# exit
+Switch(config)# interface gigabitEthernet 0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+Switch(config-if)# exit
+Switch(config)# interface gigabitEthernet 0/24
+Switch(config-if)# switchport mode trunk
+Switch(config-if)# end
+Switch# copy running-config startup-config
+</code></pre>
+</div>
+<ul>
+	<li><strong><code>running-config</code>:</strong> en RAM, se pierde al reiniciar. <strong><code>startup-config</code>:</strong> en NVRAM.</li>
+	<li><strong>Seguridad de puerto:</strong> limita las direcciones MAC. <strong>DHCP <em>snooping</em>:</strong> bloquea servidores DHCP falsos.</li>
+</ul>
+<h2>4. Monitorización y control de tráfico</h2>
+<h3>4.1. SNMP</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Elemento</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Gestor (NMS)</strong></td><td>Consulta y centraliza</td></tr>
+		<tr><td><strong>Agente</strong></td><td><em>Software</em> en el dispositivo</td></tr>
+		<tr><td><strong>MIB</strong></td><td>Base de información jerárquica</td></tr>
+		<tr><td><strong>OID</strong></td><td>Identificador de cada dato</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Puertos:</strong> <strong>UDP 161</strong> (consultas) y <strong>UDP 162</strong> (avisos).</li>
+	<li><strong>Operaciones:</strong> GET, GETNEXT, <strong>GETBULK</strong> (desde la v2), SET, RESPONSE, <strong>TRAP</strong> (sin confirmación) e <strong>INFORM</strong> (con confirmación).</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Versión</th><th scope="col">Seguridad</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>v1 y v2c</td><td>Comunidad en texto <strong>claro</strong></td></tr>
+		<tr><td><strong>v3</strong></td><td>Autenticación, integridad y <strong>cifrado</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<h3>4.2. Otras herramientas</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Herramienta</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>RMON</strong></td><td>Monitorización remota de la red</td></tr>
+		<tr><td><strong>NetFlow, sFlow, IPFIX</strong></td><td>Análisis de <strong>flujos</strong> de tráfico</td></tr>
+		<tr><td><strong>Syslog</strong></td><td>Registros centralizados. <strong>UDP 514</strong> (TLS en TCP 6514). Gravedad de 0 (emergencia) a 7 (depuración)</td></tr>
+		<tr><td><strong>Nagios, Zabbix, PRTG, Icinga</strong></td><td>Vigilancia de equipos y servicios</td></tr>
+		<tr><td><strong>Prometheus y Grafana</strong></td><td>Métricas y paneles</td></tr>
+		<tr><td><strong>Wireshark, <code>tcpdump</code></strong></td><td>Captura y análisis de paquetes</td></tr>
+		<tr><td><strong><code>nmap</code></strong></td><td>Descubrir equipos y puertos</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Para analizar el tráfico de un conmutador se usa un <strong>puerto espejo (SPAN)</strong> o un dispositivo <strong>TAP</strong>.</p>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+tcpdump -i eth0 -n host 192.168.1.10 and port 443
+nmap -sS -p 1-1024 192.168.1.10      # solo en redes propias o con autorización
+</code></pre>
+</div>
+<h3>4.3. Diagnóstico</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Objetivo</th><th scope="col">Windows</th><th scope="col">Linux</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Configuración IP</td><td><code>ipconfig /all</code></td><td><code>ip a</code></td></tr>
+		<tr><td>Conectividad</td><td><code>ping</code></td><td><code>ping</code></td></tr>
+		<tr><td>Ruta</td><td><code>tracert</code></td><td><code>traceroute</code>, <code>mtr</code></td></tr>
+		<tr><td>Conexiones</td><td><code>netstat -ano</code></td><td><code>ss -tulpn</code></td></tr>
+		<tr><td>Tabla ARP</td><td><code>arp -a</code></td><td><code>ip neigh</code></td></tr>
+		<tr><td>Tabla de rutas</td><td><code>route print</code></td><td><code>ip route</code></td></tr>
+		<tr><td>DNS</td><td><code>nslookup</code></td><td><code>dig</code>, <code>host</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Método:</strong> comprobar por capas, de abajo arriba: cable y enlace, IP propia, puerta de enlace, equipo externo por IP, resolución DNS y servicio.</p>
+<h3>4.4. Control de tráfico y calidad de servicio</h3>
+<ul>
+	<li><strong>QoS:</strong> prioriza el tráfico sensible, como la voz. <strong>IntServ</strong> reserva recursos (RSVP) y <strong>DiffServ</strong> marca los paquetes (<strong>DSCP</strong>, 6 bits). En la capa 2 se usa <strong>802.1p</strong>.</li>
+	<li><strong><em>Shaping</em>:</strong> retrasa el exceso. <strong><em>Policing</em>:</strong> lo descarta o lo remarca.</li>
+	<li><strong>Métricas:</strong> ancho de banda, rendimiento real, latencia, <em>jitter</em> y pérdida de paquetes.</li>
+	<li><strong>Control de tormentas</strong> de difusión y agregación de enlaces.</li>
+</ul>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>FCAPS: fallos, configuración, contabilidad, rendimiento y seguridad.</li>
+	<li>DHCP: DORA, UDP 67 y 68.</li>
+	<li>SNMP: 161 consultas, 162 avisos. Solo la v3 cifra.</li>
+	<li>RADIUS: UDP. TACACS+: TCP 49.</li>
+	<li>Syslog: 0 es lo más grave.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc2131" target="_blank" rel="noopener">RFC 2131: DHCP</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc3411" target="_blank" rel="noopener">RFC 3411: arquitectura SNMP</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc5424" target="_blank" rel="noopener">RFC 5424: Syslog</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc4120" target="_blank" rel="noopener">RFC 4120: Kerberos v5</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc2865" target="_blank" rel="noopener">RFC 2865: RADIUS</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

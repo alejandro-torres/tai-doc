@@ -1,0 +1,54 @@
+{
+    "pageContent": [
+        {
+            "text": "1. Modelado de datos y modelo relacional",
+            "content": "component-bloque-3-tema-01"
+        },
+        {
+            "text": "2. Lenguajes de programación",
+            "content": "component-bloque-3-tema-02"
+        },
+        {
+            "text": "3. SQL y disparadores",
+            "content": "component-bloque-3-tema-03"
+        },
+        {
+            "text": "4. Orientación a objetos y UML",
+            "content": "component-bloque-3-tema-04"
+        },
+        {
+            "text": "5. Jakarta EE y .NET",
+            "content": "component-bloque-3-tema-05"
+        },
+        {
+            "text": "6. Arquitecturas y servicios web",
+            "content": "component-bloque-3-tema-06"
+        },
+        {
+            "text": "7. Aplicaciones web",
+            "content": "component-bloque-3-tema-07"
+        },
+        {
+            "text": "8. Accesibilidad y desarrollo seguro",
+            "content": "component-bloque-3-tema-08"
+        },
+        {
+            "text": "9. Metodologías, pruebas y control de versiones",
+            "content": "component-bloque-3-tema-09"
+        }
+    ],
+    "links": [
+        {
+            "text": "Convocatoria BOE 2026",
+            "href": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+        },
+        {
+            "text": "MDN Web Docs",
+            "href": "https://developer.mozilla.org/es/"
+        },
+        {
+            "text": "W3C",
+            "href": "https://www.w3.org/"
+        }
+    ]
+}

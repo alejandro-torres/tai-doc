@@ -1,0 +1,255 @@
+<h1 class="title">Orientación a objetos, patrones y UML</h1>
+
+<p><strong>Bloque III · Tema 4.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Diseño y programación orientada a objetos. Elementos y componentes software: objetos, clases, herencia, métodos, sobrecarga. Ventajas e inconvenientes. Patrones de diseño y lenguaje de modelado unificado (UML).</div>
+
+<h2>1. Conceptos de la programación orientada a objetos</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Elemento</th><th scope="col">Definición</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Clase</strong></td><td>Plantilla que define atributos y métodos</td></tr>
+		<tr><td><strong>Objeto</strong></td><td>Instancia de una clase. Tiene <strong>estado, comportamiento e identidad</strong></td></tr>
+		<tr><td><strong>Atributo</strong></td><td>Dato del objeto</td></tr>
+		<tr><td><strong>Método</strong></td><td>Operación del objeto</td></tr>
+		<tr><td><strong>Mensaje</strong></td><td>Llamada a un método de otro objeto</td></tr>
+		<tr><td><strong>Constructor</strong></td><td>Método que inicializa el objeto</td></tr>
+		<tr><td><strong>Interfaz</strong></td><td>Contrato: qué métodos debe tener una clase</td></tr>
+		<tr><td><strong>Clase abstracta</strong></td><td>No se puede instanciar. Puede tener métodos con y sin código</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.1. Pilares</h3>
+<ul>
+	<li><strong>Abstracción:</strong> quedarse con lo esencial.</li>
+	<li><strong>Encapsulación:</strong> agrupar datos y métodos, y ocultar los detalles internos.</li>
+	<li><strong>Herencia:</strong> una clase adquiere los miembros de otra.</li>
+	<li><strong>Polimorfismo:</strong> el mismo mensaje provoca comportamientos distintos según el objeto.</li>
+</ul>
+<h3>1.2. Visibilidad en Java</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modificador</th><th scope="col">Misma clase</th><th scope="col">Mismo paquete</th><th scope="col">Subclase</th><th scope="col">Cualquiera</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>public</code></td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+		<tr><td><code>protected</code></td><td>Sí</td><td>Sí</td><td>Sí</td><td>No</td></tr>
+		<tr><td>(sin modificador)</td><td>Sí</td><td>Sí</td><td>No, si está en otro paquete</td><td>No</td></tr>
+		<tr><td><code>private</code></td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.3. Sobrecarga y sobrescritura</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col"><strong>Sobrecarga</strong> (<em>overloading</em>)</th><th scope="col"><strong>Sobrescritura</strong> (<em>overriding</em>)</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Dónde</td><td>Normalmente, en la misma clase</td><td>En una subclase</td></tr>
+		<tr><td>Firma</td><td>Mismo nombre y <strong>distintos parámetros</strong></td><td><strong>Misma firma</strong></td></tr>
+		<tr><td>Se resuelve</td><td>Al compilar</td><td>Al ejecutar (enlace dinámico)</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-java">
+interface Imprimible {
+    void imprimir();
+}
+
+abstract class Figura implements Imprimible {
+    private final String nombre;               // encapsulación
+
+    protected Figura(String nombre) { this.nombre = nombre; }
+
+    public abstract double area();
+
+    @Override
+    public void imprimir() { System.out.println(nombre + ": " + area()); }
+}
+
+class Cuadrado extends Figura {                // herencia
+    private final double lado;
+
+    Cuadrado(double lado) { super("Cuadrado"); this.lado = lado; }
+
+    @Override
+    public double area() { return lado * lado; }
+}
+
+class Circulo extends Figura {
+    private final double radio;
+
+    Circulo(double radio) { super("Círculo"); this.radio = radio; }
+
+    @Override
+    public double area() { return Math.PI * radio * radio; }
+}
+
+// Polimorfismo: cada figura calcula su área a su manera
+// for (Figura f : List.of(new Cuadrado(2), new Circulo(1))) f.imprimir();
+</code></pre>
+</div>
+<p>Java admite <strong>herencia simple</strong> de clases, pero permite implementar <strong>varias interfaces</strong>. C++ y Python admiten herencia múltiple. En Java, <code>final</code> impide heredar de una clase o sobrescribir un método, y <code>static</code> indica que el miembro pertenece a la clase.</p>
+<h3>1.4. Principios de diseño</h3>
+<p><strong>SOLID:</strong></p>
+<ul>
+	<li><strong>S</strong> (<em>Single Responsibility</em>): una clase, una sola responsabilidad.</li>
+	<li><strong>O</strong> (<em>Open/Closed</em>): abierta a la extensión y cerrada a la modificación.</li>
+	<li><strong>L</strong> (<em>Liskov Substitution</em>): un subtipo puede sustituir a su tipo base.</li>
+	<li><strong>I</strong> (<em>Interface Segregation</em>): mejor varias interfaces pequeñas que una grande.</li>
+	<li><strong>D</strong> (<em>Dependency Inversion</em>): depender de abstracciones, no de clases concretas.</li>
+</ul>
+<p>Se busca <strong>alta cohesión y bajo acoplamiento</strong>.</p>
+<h2>2. Patrones de diseño</h2>
+<p>Soluciones probadas a problemas habituales. El catálogo clásico es el del <strong>GoF</strong> (<em>Gang of Four</em>: Gamma, Helm, Johnson y Vlissides, 1994), con <strong>23 patrones</strong>.</p>
+<h3>2.1. Creacionales (5)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Patrón</th><th scope="col">Propósito</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong><em>Singleton</em></strong></td><td>Una única instancia con acceso global</td></tr>
+		<tr><td><strong><em>Factory Method</em></strong></td><td>Las subclases deciden qué objeto crear</td></tr>
+		<tr><td><strong><em>Abstract Factory</em></strong></td><td>Familias de objetos relacionados</td></tr>
+		<tr><td><strong><em>Builder</em></strong></td><td>Construir objetos complejos por pasos</td></tr>
+		<tr><td><em>Prototype</em></td><td>Crear objetos clonando otro</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.2. Estructurales (7)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Patrón</th><th scope="col">Propósito</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong><em>Adapter</em></strong></td><td>Hacer compatibles dos interfaces</td></tr>
+		<tr><td><em>Bridge</em></td><td>Separar abstracción e implementación</td></tr>
+		<tr><td><strong><em>Composite</em></strong></td><td>Tratar igual a objetos simples y compuestos (árbol)</td></tr>
+		<tr><td><strong><em>Decorator</em></strong></td><td>Añadir funciones de forma dinámica</td></tr>
+		<tr><td><strong><em>Facade</em></strong></td><td>Interfaz sencilla para un subsistema complejo</td></tr>
+		<tr><td><em>Flyweight</em></td><td>Compartir objetos para ahorrar memoria</td></tr>
+		<tr><td><strong><em>Proxy</em></strong></td><td>Sustituto que controla el acceso a otro objeto</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.3. De comportamiento (11)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Patrón</th><th scope="col">Propósito</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><em>Chain of Responsibility</em></td><td>Pasar una petición por una cadena</td></tr>
+		<tr><td><em>Command</em></td><td>Encapsular una petición como objeto</td></tr>
+		<tr><td><em>Interpreter</em></td><td>Interpretar un lenguaje</td></tr>
+		<tr><td><strong><em>Iterator</em></strong></td><td>Recorrer una colección sin conocer su estructura</td></tr>
+		<tr><td><em>Mediator</em></td><td>Centralizar la comunicación entre objetos</td></tr>
+		<tr><td><em>Memento</em></td><td>Guardar y restaurar el estado</td></tr>
+		<tr><td><strong><em>Observer</em></strong></td><td>Avisar a varios objetos cuando otro cambia</td></tr>
+		<tr><td><em>State</em></td><td>Cambiar de comportamiento según el estado</td></tr>
+		<tr><td><strong><em>Strategy</em></strong></td><td>Algoritmos intercambiables</td></tr>
+		<tr><td><strong><em>Template Method</em></strong></td><td>Esqueleto de un algoritmo con pasos redefinibles</td></tr>
+		<tr><td><em>Visitor</em></td><td>Añadir operaciones sin modificar las clases</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-java">
+public final class Configuracion {
+    private static final Configuracion INSTANCIA = new Configuracion();
+
+    private Configuracion() {}                 // nadie más puede instanciarla
+
+    public static Configuracion getInstancia() { return INSTANCIA; }
+}
+</code></pre>
+</div>
+<h3>2.4. Otros patrones</h3>
+<ul>
+	<li><strong>MVC:</strong> separa <strong>modelo</strong> (datos y lógica), <strong>vista</strong> (presentación) y <strong>controlador</strong> (gestiona peticiones). Variantes: MVP y MVVM.</li>
+	<li><strong>DAO y Repository:</strong> aíslan el acceso a datos.</li>
+	<li><strong>DTO:</strong> transporta datos entre capas.</li>
+	<li><strong>Inyección de dependencias:</strong> los objetos reciben lo que necesitan desde fuera.</li>
+</ul>
+<h2>3. UML</h2>
+<p>El <strong>Lenguaje Unificado de Modelado</strong> es un lenguaje gráfico para especificar, construir y documentar sistemas. Lo crearon <strong>Booch, Rumbaugh y Jacobson</strong>, y lo mantiene el <strong>OMG</strong>. La versión actual es la <strong>2.5.1</strong> (2017). No es una metodología.</p>
+<h3>3.1. Los 14 diagramas de UML 2.5</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"><strong>Estructura</strong> (7)</th><th scope="col">Muestra</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Clases</strong></td><td>Clases, atributos, métodos y relaciones</td></tr>
+		<tr><td>Objetos</td><td>Instancias en un momento concreto</td></tr>
+		<tr><td><strong>Componentes</strong></td><td>Módulos e interfaces</td></tr>
+		<tr><td><strong>Despliegue</strong></td><td><em>Hardware</em> y dónde se ejecuta el <em>software</em></td></tr>
+		<tr><td>Paquetes</td><td>Agrupaciones</td></tr>
+		<tr><td>Estructura compuesta</td><td>Interior de una clase</td></tr>
+		<tr><td>Perfiles</td><td>Extensiones de UML</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"><strong>Comportamiento</strong> (7)</th><th scope="col">Muestra</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Casos de uso</strong></td><td>Funciones que ofrece el sistema a los actores</td></tr>
+		<tr><td><strong>Actividades</strong></td><td>Flujo de trabajo</td></tr>
+		<tr><td><strong>Máquina de estados</strong></td><td>Estados de un objeto y sus transiciones</td></tr>
+		<tr><td><strong>Secuencia</strong> (interacción)</td><td>Mensajes ordenados en el <strong>tiempo</strong></td></tr>
+		<tr><td>Comunicación (interacción)</td><td>Mensajes con énfasis en los <strong>enlaces</strong></td></tr>
+		<tr><td>Tiempos (interacción)</td><td>Cambios a lo largo del tiempo</td></tr>
+		<tr><td>Visión global de interacción</td><td>Combina actividades e interacciones</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.2. Diagrama de clases</h3>
+<p><strong>Visibilidad:</strong> <code>+</code> pública, <code>-</code> privada, <code>#</code> protegida, <code>~</code> de paquete.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Relación</th><th scope="col">Símbolo</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Asociación</td><td>Línea continua</td><td>Se conocen</td></tr>
+		<tr><td><strong>Agregación</strong></td><td><strong>Rombo vacío</strong> en el todo</td><td>Parte que puede existir sin el todo</td></tr>
+		<tr><td><strong>Composición</strong></td><td><strong>Rombo relleno</strong> en el todo</td><td>La parte desaparece con el todo</td></tr>
+		<tr><td><strong>Generalización</strong></td><td>Línea continua con <strong>triángulo vacío</strong></td><td>Herencia</td></tr>
+		<tr><td><strong>Realización</strong></td><td>Línea <strong>discontinua</strong> con triángulo vacío</td><td>Implementa una interfaz</td></tr>
+		<tr><td>Dependencia</td><td>Línea discontinua con flecha abierta</td><td>Usa a otra</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Multiplicidad:</strong> <code>1</code>, <code>0..1</code>, <code>*</code> o <code>0..*</code>, <code>1..*</code>.</p>
+<h3>3.3. Casos de uso</h3>
+<ul>
+	<li><strong>Actor:</strong> quien interactúa con el sistema, sea persona u otro sistema.</li>
+	<li><strong><code>&lt;&lt;include&gt;&gt;</code>:</strong> el caso base <strong>siempre</strong> ejecuta el incluido. La flecha va del base al incluido.</li>
+	<li><strong><code>&lt;&lt;extend&gt;&gt;</code>:</strong> comportamiento <strong>opcional</strong> que amplía el base. La flecha va del que extiende al base.</li>
+</ul>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>Sobrecarga: distintos parámetros. Sobrescritura: misma firma en una subclase.</li>
+	<li>GoF: 23 patrones (5 creacionales, 7 estructurales y 11 de comportamiento).</li>
+	<li>UML: 14 diagramas, 7 de estructura y 7 de comportamiento.</li>
+	<li>Rombo vacío: agregación. Rombo relleno: composición.</li>
+	<li><em>Include</em>: obligatorio. <em>Extend</em>: opcional.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.omg.org/spec/UML/2.5.1/" target="_blank" rel="noopener">OMG: UML 2.5.1</a></li>
+	<li><a href="https://docs.oracle.com/javase/tutorial/java/concepts/" target="_blank" rel="noopener">Oracle: tutoriales de Java</a></li>
+	<li><a href="https://dev.java/learn/" target="_blank" rel="noopener">dev.java</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

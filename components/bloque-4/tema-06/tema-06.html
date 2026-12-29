@@ -1,0 +1,230 @@
+<h1 class="title">Comunicaciones y redes</h1>
+
+<p><strong>Bloque IV · Tema 6.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Comunicaciones. Medios de transmisión. Modos de comunicación. Equipos terminales y equipos de interconexión y conmutación. Redes de comunicaciones. Redes de conmutación y redes de difusión. Comunicaciones móviles e inalámbricas.</div>
+
+<h2>1. Conceptos</h2>
+<p>Una comunicación necesita <strong>emisor, receptor, mensaje, canal, código y protocolo</strong>. Un <strong>ETD (DTE)</strong> es el equipo terminal, como un ordenador; un <strong>ECD (DCE)</strong> lo adapta al medio, como un módem.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Medida</th><th scope="col">Definición</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Ancho de banda</strong></td><td>En señal: rango de frecuencias (Hz). En redes: capacidad (bit/s)</td></tr>
+		<tr><td><strong>Velocidad de modulación</strong></td><td>Símbolos por segundo (<strong>baudios</strong>)</td></tr>
+		<tr><td><strong>Velocidad de transmisión</strong></td><td>Bits por segundo = baudios × bits por símbolo</td></tr>
+		<tr><td><strong>Latencia</strong></td><td>Tiempo que tarda un dato en llegar</td></tr>
+		<tr><td><strong><em>Jitter</em></strong></td><td>Variación de la latencia</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.1. Límites teóricos</h3>
+<ul>
+	<li><strong>Nyquist</strong> (sin ruido): <strong>C = 2 · B · log₂(M)</strong>, donde M es el número de niveles.</li>
+	<li><strong>Shannon</strong> (con ruido): <strong>C = B · log₂(1 + S/N)</strong>.</li>
+	<li><strong>Muestreo:</strong> la frecuencia debe ser al menos el <strong>doble</strong> de la máxima de la señal. La voz telefónica: 8.000 muestras × 8 bits = <strong>64 kbit/s</strong>.</li>
+	<li><strong>Decibelios:</strong> dB = 10 · log₁₀(P₁ / P₂). 3 dB es el doble de potencia y 10 dB, diez veces más.</li>
+</ul>
+<p><strong>Perturbaciones:</strong> atenuación, distorsión, ruido (térmico, impulsivo), diafonía e interferencias.</p>
+<h2>2. Medios de transmisión</h2>
+<h3>2.1. Par trenzado</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Categoría</th><th scope="col">Ancho de banda</th><th scope="col">Velocidad típica</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>5e</td><td>100 MHz</td><td>1 Gbit/s a 100 m</td></tr>
+		<tr><td><strong>6</strong></td><td>250 MHz</td><td>1 Gbit/s a 100 m; 10 Gbit/s hasta unos 55 m</td></tr>
+		<tr><td><strong>6A</strong></td><td>500 MHz</td><td>10 Gbit/s a 100 m</td></tr>
+		<tr><td>7</td><td>600 MHz</td><td>10 Gbit/s</td></tr>
+		<tr><td>7A</td><td>1.000 MHz</td><td>10 Gbit/s</td></tr>
+		<tr><td>8</td><td>2.000 MHz</td><td>25 y 40 Gbit/s a 30 m</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>UTP:</strong> sin apantallar. <strong>FTP o F/UTP:</strong> pantalla global. <strong>S/FTP:</strong> malla global y lámina por par.</li>
+	<li><strong>Conector RJ-45</strong> (8P8C). Normas de cableado <strong>T568A y T568B</strong>. Cable <strong>directo</strong>: igual en ambos extremos; <strong>cruzado</strong>: uno de cada. <strong>Auto-MDIX</strong> lo hace innecesario.</li>
+	<li><strong>T568B:</strong> blanco-naranja, naranja, blanco-verde, azul, blanco-azul, verde, blanco-marrón, marrón.</li>
+	<li><strong>PoE:</strong> alimenta por el cable. 802.3af (15,4 W), 802.3at (30 W) y 802.3bt (60 y 90 W aproximadamente).</li>
+</ul>
+<h3>2.2. Fibra óptica</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col"><strong>Monomodo</strong></th><th scope="col"><strong>Multimodo</strong></th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Núcleo</td><td><strong>8 a 10 µm</strong></td><td><strong>50 o 62,5 µm</strong></td></tr>
+		<tr><td>Emisor</td><td>Láser</td><td>LED o VCSEL</td></tr>
+		<tr><td>Distancia</td><td>Decenas de kilómetros</td><td>Cientos de metros</td></tr>
+		<tr><td>Ventanas</td><td>1310 y 1550 nm</td><td>850 y 1300 nm</td></tr>
+		<tr><td>Clases</td><td>OS1 y OS2</td><td>OM1 a OM5</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Ventajas:</strong> inmune a interferencias electromagnéticas, poca atenuación, mucha capacidad.</li>
+	<li><strong>Conectores:</strong> SC, <strong>LC</strong>, ST, FC y MPO. Pulido UPC (azul) y APC (verde).</li>
+</ul>
+<h3>2.3. Otros medios</h3>
+<ul>
+	<li><strong>Coaxial:</strong> televisión y redes HFC.</li>
+	<li><strong>Inalámbricos:</strong> radio (omnidireccional), microondas (direccional, visión directa) e infrarrojos.</li>
+	<li><strong>Satélite:</strong> GEO (35.786 km, latencia alta), MEO (GPS, Galileo) y LEO (baja latencia).</li>
+</ul>
+<h2>3. Modos de comunicación</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Criterio</th><th scope="col">Tipos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Sentido</td><td><strong><em>Símplex</em></strong> (uno), <strong><em>half-duplex</em></strong> (ambos, por turnos) y <strong><em>full-duplex</em></strong> (ambos a la vez)</td></tr>
+		<tr><td>Bits</td><td><strong>Serie</strong> o <strong>paralelo</strong></td></tr>
+		<tr><td>Sincronización</td><td><strong>Asíncrona</strong> (bits de inicio y parada) o <strong>síncrona</strong> (reloj común)</td></tr>
+		<tr><td>Destinatarios</td><td><strong><em>Unicast</em></strong> (uno), <strong><em>multicast</em></strong> (grupo), <strong><em>broadcast</em></strong> (todos) y <strong><em>anycast</em></strong> (el más cercano)</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Modulación:</strong> ASK (amplitud), FSK (frecuencia), PSK (fase) y <strong>QAM</strong> (amplitud y fase). 256-QAM transmite 8 bits por símbolo.</p>
+<p><strong>Codificación de línea:</strong> NRZ, Manchester (Ethernet a 10 Mbit/s), 4B/5B y 64B/66B.</p>
+<p><strong>Multiplexación:</strong> por frecuencia (<strong>FDM</strong>; <strong>OFDM</strong> usa portadoras ortogonales), por tiempo (<strong>TDM</strong>), por longitud de onda (<strong>WDM</strong>: CWDM y DWDM) y por código (<strong>CDM</strong>).</p>
+<h2>4. Equipos de interconexión</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Equipo</th><th scope="col">Capa OSI</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Repetidor, concentrador (<em>hub</em>)</strong></td><td>1</td><td>Regenera la señal. Un solo dominio de colisión</td></tr>
+		<tr><td><strong>Puente (<em>bridge</em>)</strong></td><td>2</td><td>Une segmentos</td></tr>
+		<tr><td><strong>Conmutador (<em>switch</em>)</strong></td><td>2</td><td>Reenvía por <strong>MAC</strong></td></tr>
+		<tr><td>Conmutador de capa 3</td><td>3</td><td>Además, encamina</td></tr>
+		<tr><td><strong><em>Router</em></strong></td><td>3</td><td>Reenvía por <strong>IP</strong>. Separa dominios de difusión</td></tr>
+		<tr><td><strong>Pasarela (<em>gateway</em>)</strong></td><td>Hasta la 7</td><td>Traduce entre protocolos</td></tr>
+		<tr><td><strong>Punto de acceso</strong></td><td>2</td><td>Une la red Wi-Fi y la cableada</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>5. Conmutación y difusión</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Funcionamiento</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Circuitos</strong></td><td>Camino <strong>dedicado</strong> durante toda la comunicación</td><td>Telefonía tradicional, RDSI</td></tr>
+		<tr><td><strong>Mensajes</strong></td><td>Se guarda y reenvía el mensaje entero</td><td>Telegrafía</td></tr>
+		<tr><td><strong>Paquetes: datagrama</strong></td><td>Cada paquete va por su cuenta y puede llegar desordenado</td><td><strong>IP</strong></td></tr>
+		<tr><td><strong>Paquetes: circuito virtual</strong></td><td>Se fija una ruta lógica y se conserva el orden</td><td>X.25, Frame Relay, ATM, MPLS</td></tr>
+	</tbody>
+</table>
+</div>
+<p>En las <strong>redes de difusión</strong>, todos comparten el medio y reciben lo que se transmite: Ethernet clásica, Wi-Fi, satélite.</p>
+<p><strong>Redes según su alcance:</strong> PAN, LAN, CAN (campus), MAN y WAN.</p>
+<h3>5.1. Tecnologías de acceso y de área extensa</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tecnología</th><th scope="col">Datos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>ADSL2+</strong></td><td>Asimétrica, hasta 24 Mbit/s</td></tr>
+		<tr><td>VDSL2</td><td>Hasta 100 Mbit/s o más, a corta distancia</td></tr>
+		<tr><td><strong>HFC</strong></td><td>Fibra y coaxial. Norma DOCSIS</td></tr>
+		<tr><td><strong>FTTH</strong></td><td>Fibra hasta el hogar. <strong>GPON</strong>: 2,5 Gbit/s de bajada y 1,25 de subida, compartidos. XGS-PON: 10 simétricos</td></tr>
+		<tr><td><strong>MPLS</strong></td><td>Conmuta por <strong>etiquetas</strong>, entre las capas 2 y 3</td></tr>
+		<tr><td><strong>SD-WAN</strong></td><td>Gestiona la red extensa por <em>software</em></td></tr>
+		<tr><td>SDH/SONET</td><td>Transporte síncrono. STM-1: 155,52 Mbit/s</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>6. Comunicaciones móviles</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Generación</th><th scope="col">Tecnología</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1G</td><td>Analógica</td><td>Solo voz</td></tr>
+		<tr><td><strong>2G</strong></td><td>GSM, GPRS, EDGE</td><td>Digital, SMS</td></tr>
+		<tr><td><strong>3G</strong></td><td>UMTS, HSPA</td><td>Datos. W-CDMA</td></tr>
+		<tr><td><strong>4G</strong></td><td><strong>LTE, LTE-Advanced</strong></td><td>Todo IP. OFDMA de bajada</td></tr>
+		<tr><td><strong>5G</strong></td><td>NR (<em>New Radio</em>)</td><td>Hasta 20 Gbit/s de pico y latencia de 1 ms como objetivos</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Casos de uso de 5G:</strong> <strong>eMBB</strong> (banda ancha mejorada), <strong>URLLC</strong> (alta fiabilidad y baja latencia) y <strong>mMTC</strong> (muchos dispositivos). Permite dividir la red (<em>network slicing</em>). <strong>NSA</strong> se apoya en el núcleo 4G; <strong>SA</strong> tiene núcleo propio.</p>
+<p><strong>Traspaso (<em>handover</em>):</strong> cambio de celda sin cortar la comunicación.</p>
+<h2>7. Comunicaciones inalámbricas</h2>
+<h3>7.1. Wi-Fi (IEEE 802.11)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Norma</th><th scope="col">Nombre</th><th scope="col">Banda (GHz)</th><th scope="col">Velocidad máxima teórica</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>802.11b</td><td></td><td>2,4</td><td>11 Mbit/s</td></tr>
+		<tr><td>802.11a</td><td></td><td>5</td><td>54 Mbit/s</td></tr>
+		<tr><td>802.11g</td><td></td><td>2,4</td><td>54 Mbit/s</td></tr>
+		<tr><td><strong>802.11n</strong></td><td>Wi-Fi 4</td><td>2,4 y 5</td><td>600 Mbit/s</td></tr>
+		<tr><td><strong>802.11ac</strong></td><td>Wi-Fi 5</td><td><strong>5</strong></td><td>6,9 Gbit/s</td></tr>
+		<tr><td><strong>802.11ax</strong></td><td>Wi-Fi 6 y 6E</td><td>2,4, 5 y <strong>6</strong> (6E)</td><td>9,6 Gbit/s</td></tr>
+		<tr><td><strong>802.11be</strong></td><td>Wi-Fi 7</td><td>2,4, 5 y 6</td><td>46 Gbit/s</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li>En 2,4 GHz, los canales sin solape son <strong>1, 6 y 11</strong>.</li>
+	<li><strong>Modos:</strong> infraestructura (con punto de acceso), <em>ad hoc</em> y malla.</li>
+	<li><strong>BSSID:</strong> MAC del punto de acceso. <strong>SSID:</strong> nombre de la red. <strong>ESS:</strong> varios puntos con el mismo SSID.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Seguridad</th><th scope="col">Cifrado</th><th scope="col">Estado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>WEP</td><td>RC4</td><td>Roto</td></tr>
+		<tr><td>WPA</td><td>TKIP</td><td>Obsoleto</td></tr>
+		<tr><td><strong>WPA2</strong> (802.11i)</td><td><strong>AES-CCMP</strong></td><td>Aceptable</td></tr>
+		<tr><td><strong>WPA3</strong></td><td>AES-GCMP (Enterprise de 192 bits). <strong>SAE</strong> en el modo personal</td><td>Recomendado</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Personal</strong> usa una clave compartida; <strong>Enterprise</strong>, 802.1X con RADIUS.</p>
+<h3>7.2. Otras</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tecnología</th><th scope="col">Alcance</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Bluetooth</strong></td><td>10 a 100 m</td><td>Periféricos</td></tr>
+		<tr><td><strong>NFC</strong></td><td>Unos 10 cm</td><td>Pagos, DNI</td></tr>
+		<tr><td>RFID</td><td>De centímetros a metros</td><td>Inventario</td></tr>
+		<tr><td><strong>ZigBee</strong> (802.15.4)</td><td>10 a 100 m</td><td>Domótica</td></tr>
+		<tr><td><strong>LoRaWAN</strong>, NB-IoT</td><td>Kilómetros</td><td>IoT de bajo consumo</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>Monomodo: núcleo fino, láser y larga distancia.</li>
+	<li>El conmutador separa dominios de <strong>colisión</strong>; el <em>router</em>, además, de <strong>difusión</strong>.</li>
+	<li>Shannon tiene en cuenta el ruido; Nyquist, no.</li>
+	<li>IP usa datagramas. MPLS usa etiquetas.</li>
+	<li>Wi-Fi 6 es 802.11ax y Wi-Fi 7, 802.11be.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.ieee802.org/" target="_blank" rel="noopener">IEEE 802</a></li>
+	<li><a href="https://www.itu.int/en/ITU-T/publications/Pages/recs.aspx" target="_blank" rel="noopener">UIT-T: recomendaciones</a></li>
+	<li><a href="https://www.3gpp.org/" target="_blank" rel="noopener">3GPP</a></li>
+	<li><a href="https://www.wi-fi.org/" target="_blank" rel="noopener">Wi-Fi Alliance</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

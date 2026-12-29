@@ -1,0 +1,263 @@
+<h1 class="title">Seguridad de los sistemas de información</h1>
+
+<p><strong>Bloque IV · Tema 5.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Conceptos de seguridad de los sistemas de información. Seguridad física. Seguridad lógica. Amenazas y vulnerabilidades. Técnicas criptográficas y protocolos seguros. Mecanismos de firma digital. Infraestructura física de un CPD: acondicionamiento y equipamiento. Sistemas de gestión de incidencias. Control remoto de puestos de usuario.</div>
+
+<h2>1. Conceptos</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Dimensión</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Confidencialidad</strong></td><td>Solo acceden las personas autorizadas</td></tr>
+		<tr><td><strong>Integridad</strong></td><td>La información no se altera sin autorización</td></tr>
+		<tr><td><strong>Disponibilidad</strong></td><td>Está accesible cuando se necesita</td></tr>
+		<tr><td><strong>Autenticidad</strong></td><td>Es quien dice ser</td></tr>
+		<tr><td><strong>Trazabilidad</strong></td><td>Se sabe quién hizo qué y cuándo</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Activo:</strong> lo que tiene valor. <strong>Amenaza:</strong> lo que puede dañarlo. <strong>Vulnerabilidad:</strong> debilidad que lo permite.</li>
+	<li><strong>Riesgo:</strong> combinación de <strong>probabilidad e impacto</strong>. <strong>Riesgo residual:</strong> el que queda tras aplicar medidas.</li>
+	<li><strong>Tratamiento del riesgo:</strong> mitigar, transferir, evitar o aceptar.</li>
+	<li><strong>No repudio:</strong> no se puede negar haber realizado una acción.</li>
+</ul>
+<p><strong>Normas y metodologías:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Referencia</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>ISO/IEC 27001</strong></td><td>Requisitos del SGSI. <strong>Certificable</strong></td></tr>
+		<tr><td><strong>ISO/IEC 27002</strong></td><td>Guía de controles (93 en la versión de 2022)</td></tr>
+		<tr><td>ISO/IEC 27005</td><td>Gestión de riesgos</td></tr>
+		<tr><td><strong>MAGERIT v3</strong></td><td>Análisis de riesgos de la Administración española. Herramienta: <strong>PILAR</strong></td></tr>
+		<tr><td><strong>ENS</strong></td><td>Real Decreto 311/2022</td></tr>
+		<tr><td>ISO 22301</td><td>Continuidad de negocio</td></tr>
+		<tr><td>Directiva NIS2</td><td>Ciberseguridad de entidades esenciales e importantes en la UE</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Seguridad física y lógica</h2>
+<ul>
+	<li><strong>Física:</strong> control de acceso, videovigilancia, protección contra incendios, SAI, cerraduras.</li>
+	<li><strong>Lógica:</strong> autenticación, permisos, cifrado, cortafuegos, antivirus, registros.</li>
+</ul>
+<p><strong>Defensa en profundidad:</strong> varias capas de protección. <strong>Confianza cero (<em>zero trust</em>):</strong> no fiarse de nadie por su ubicación; verificar siempre.</p>
+<h2>3. Amenazas y vulnerabilidades</h2>
+<h3>3.1. <em>Malware</em></h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Característica</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Virus</strong></td><td>Necesita un fichero anfitrión y que alguien lo ejecute</td></tr>
+		<tr><td><strong>Gusano</strong></td><td>Se propaga <strong>solo</strong> por la red</td></tr>
+		<tr><td><strong>Troyano</strong></td><td>Parece legítimo</td></tr>
+		<tr><td><strong><em>Ransomware</em></strong></td><td>Cifra los datos y pide un rescate</td></tr>
+		<tr><td><strong><em>Spyware</em> y <em>keylogger</strong></em></td><td>Espían, registran las pulsaciones</td></tr>
+		<tr><td><strong><em>Rootkit</em></strong></td><td>Se oculta con privilegios altos</td></tr>
+		<tr><td><strong><em>Botnet</em></strong></td><td>Red de equipos controlados a distancia</td></tr>
+		<tr><td>Bomba lógica</td><td>Se activa con una condición</td></tr>
+		<tr><td>Sin fichero (<em>fileless</em>)</td><td>Actúa en memoria con herramientas del sistema</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.2. Ataques</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ataque</th><th scope="col">Descripción</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong><em>Phishing</em></strong></td><td>Suplantación por correo. Variantes: <em>spear phishing</em> (dirigido), <em>smishing</em> (SMS), <em>vishing</em> (voz), <em>whaling</em> (directivos)</td></tr>
+		<tr><td><strong>DoS y DDoS</strong></td><td>Saturar un servicio, desde uno o muchos orígenes</td></tr>
+		<tr><td><strong>Hombre en el medio (MitM)</strong></td><td>Interceptar la comunicación</td></tr>
+		<tr><td><strong>Fuerza bruta y diccionario</strong></td><td>Probar contraseñas</td></tr>
+		<tr><td><strong><em>Password spraying</em></strong></td><td>Una contraseña común contra muchas cuentas</td></tr>
+		<tr><td><strong><em>Spoofing</em></strong></td><td>Falsear IP, ARP, DNS o correo</td></tr>
+		<tr><td><strong>Día cero</strong></td><td>Vulnerabilidad sin parche disponible</td></tr>
+		<tr><td><strong>APT</strong></td><td>Ataque avanzado, dirigido y persistente</td></tr>
+		<tr><td><strong>Ingeniería social</strong></td><td>Manipular a las personas</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>4. Criptografía</h2>
+<h3>4.1. Cifrado</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col"><strong>Simétrica</strong></th><th scope="col"><strong>Asimétrica</strong></th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Claves</td><td><strong>Una</strong> compartida</td><td><strong>Par</strong> pública y privada</td></tr>
+		<tr><td>Velocidad</td><td>Rápida</td><td>Lenta</td></tr>
+		<tr><td>Problema</td><td>Distribuir la clave</td><td>Garantizar de quién es la clave pública</td></tr>
+		<tr><td>Claves para <em>n</em> usuarios</td><td>n(n - 1) / 2</td><td>2n</td></tr>
+		<tr><td>Algoritmos</td><td><strong>AES</strong>, ChaCha20, 3DES y DES (obsoletos)</td><td><strong>RSA</strong>, <strong>ECC</strong>, ElGamal, Diffie-Hellman (intercambio)</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>AES:</strong> bloques de 128 bits y claves de <strong>128, 192 o 256</strong>.</li>
+	<li><strong>Modos de bloque:</strong> ECB (inseguro, revela patrones), CBC, CTR y <strong>GCM</strong> (añade autenticación).</li>
+	<li><strong>Cifrado híbrido:</strong> la asimétrica protege la clave de sesión y la simétrica cifra los datos. Lo usa TLS.</li>
+	<li><strong>Criptografía poscuántica:</strong> NIST publicó en 2024 <strong>ML-KEM</strong> (FIPS 203), ML-DSA (FIPS 204) y SLH-DSA (FIPS 205).</li>
+</ul>
+<div class="alert alert-warning" role="note"><strong>Para que solo lo lea el destinatario</strong>, se cifra con la clave <strong>pública del destinatario</strong>. <strong>Para firmar</strong>, se usa la clave <strong>privada del emisor</strong>.</div>
+<h3>4.2. Funciones resumen (<em>hash</em>)</h3>
+<p>Producen una salida de longitud fija, <strong>no son reversibles</strong> y deben resistir colisiones.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Algoritmo</th><th scope="col">Bits</th><th scope="col">Estado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>MD5</td><td>128</td><td>Roto</td></tr>
+		<tr><td>SHA-1</td><td>160</td><td>Roto</td></tr>
+		<tr><td><strong>SHA-2</strong> (SHA-256, SHA-512)</td><td>224 a 512</td><td>Vigente</td></tr>
+		<tr><td><strong>SHA-3</strong></td><td>224 a 512</td><td>Vigente</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>HMAC</strong> combina un <em>hash</em> con una clave secreta: aporta integridad y autenticación, pero no evita el repudio.</p>
+<h3>4.3. Firma digital e infraestructura de clave pública</h3>
+<ol>
+	<li>El emisor calcula el <em>hash</em> del documento.</li>
+	<li>Lo firma con su <strong>clave privada</strong>.</li>
+	<li>El receptor verifica la firma con la <strong>clave pública</strong> y compara los <em>hash</em>.</li>
+</ol>
+<p>Garantiza <strong>autenticidad, integridad y no repudio</strong>. <strong>No garantiza la confidencialidad.</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Componente de la PKI</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>CA</strong></td><td>Emite y revoca certificados</td></tr>
+		<tr><td><strong>RA</strong></td><td>Verifica la identidad del solicitante</td></tr>
+		<tr><td><strong>VA</strong></td><td>Informa de la validez (OCSP)</td></tr>
+		<tr><td><strong>TSA</strong></td><td>Sellos de tiempo</td></tr>
+		<tr><td><strong>CRL</strong></td><td>Lista de certificados revocados</td></tr>
+	</tbody>
+</table>
+</div>
+<p>La regulación de la firma y sus formatos está en el <strong>tema 6 del Bloque I</strong>.</p>
+<h2>5. Técnicas criptográficas y protocolos seguros</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Protocolo</th><th scope="col">Capa</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>TLS</strong></td><td>Sobre transporte</td><td>HTTPS, correo, VPN</td></tr>
+		<tr><td><strong>IPsec</strong></td><td>Red</td><td>VPN</td></tr>
+		<tr><td><strong>SSH</strong></td><td>Aplicación</td><td>Administración remota (puerto 22)</td></tr>
+		<tr><td><strong>SFTP</strong></td><td>Aplicación</td><td>Transferir ficheros sobre <strong>SSH</strong> (22)</td></tr>
+		<tr><td><strong>FTPS</strong></td><td>Aplicación</td><td>FTP sobre <strong>TLS</strong> (990 en modo implícito)</td></tr>
+		<tr><td><strong>S/MIME, OpenPGP</strong></td><td>Aplicación</td><td>Correo</td></tr>
+		<tr><td>DNSSEC</td><td>Aplicación</td><td>Autenticidad e integridad del DNS. No cifra</td></tr>
+		<tr><td>WPA3</td><td>Enlace</td><td>Wi-Fi</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>6. Infraestructura física de un CPD</h2>
+<h3>6.1. Acondicionamiento y equipamiento</h3>
+<ul>
+	<li><strong>Suelo técnico</strong> y falso techo para cableado y climatización.</li>
+	<li><strong>Armarios de 19 pulgadas</strong>. Una unidad <strong>U</strong> mide 1,75 pulgadas (44,45 mm). El habitual tiene 42U.</li>
+	<li><strong>Pasillos fríos y calientes.</strong> Temperatura recomendada por ASHRAE: de <strong>18 a 27 °C</strong>.</li>
+	<li><strong>Energía:</strong> doble acometida, <strong>SAI</strong>, grupo electrógeno y PDU.</li>
+	<li><strong>Incendios:</strong> detección precoz y extinción por gas (agentes limpios como FK-5-1-12, o gases inertes). No se usa agua sobre los equipos.</li>
+	<li><strong>Control de acceso</strong> biométrico o por tarjeta, y videovigilancia.</li>
+</ul>
+<p><strong>PUE</strong> = energía total / energía de los equipos de TI. El ideal es <strong>1</strong>.</p>
+<h3>6.2. Tipos de SAI</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Protección</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><em>Offline</em> o <em>standby</em></td><td>Básica, con un pequeño corte al conmutar</td></tr>
+		<tr><td><strong>Interactivo</strong></td><td>Corrige tensión</td></tr>
+		<tr><td><strong>En línea (doble conversión)</strong></td><td>La máxima, sin corte</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>6.3. Niveles TIER (Uptime Institute)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Nivel</th><th scope="col">Características</th><th scope="col">Disponibilidad asociada</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>I</td><td>Básico, sin redundancia</td><td>99,671 %</td></tr>
+		<tr><td>II</td><td>Componentes redundantes (N+1)</td><td>99,741 %</td></tr>
+		<tr><td><strong>III</strong></td><td><strong>Mantenimiento concurrente</strong></td><td>99,982 %</td></tr>
+		<tr><td><strong>IV</strong></td><td><strong>Tolerante a fallos</strong></td><td>99,995 %</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Los porcentajes son los que se citan tradicionalmente; el estándar actual clasifica por topología. También existe la norma <strong>ANSI/TIA-942</strong>.</p>
+<h3>6.4. Centro de respaldo</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Preparación</th><th scope="col">Recuperación</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Sala fría</strong></td><td>Solo local e instalaciones</td><td>Días o semanas</td></tr>
+		<tr><td><strong>Sala templada</strong></td><td>Equipos parciales</td><td>Horas o días</td></tr>
+		<tr><td><strong>Sala caliente</strong></td><td>Equipos y datos casi al día</td><td>Minutos u horas</td></tr>
+		<tr><td><strong>Espejo</strong></td><td>Réplica en tiempo real</td><td>Inmediata</td></tr>
+	</tbody>
+</table>
+</div>
+<p>El <strong>plan de continuidad (BCP)</strong> cubre toda la organización, y el <strong>plan de recuperación ante desastres (DRP)</strong>, los sistemas. Parten de un <strong>análisis de impacto (BIA)</strong> que fija el RTO y el RPO.</p>
+<p><strong>Disponibilidad</strong> = MTBF / (MTBF + MTTR), cuando el MTBF mide el tiempo medio de funcionamiento entre fallos.</p>
+<h2>7. Gestión de incidencias y control remoto</h2>
+<ul>
+	<li><strong>Niveles de soporte:</strong> N1 (atención al usuario), N2 (técnicos), N3 (especialistas) y el fabricante.</li>
+	<li><strong>Herramientas de <em>tickets</em>:</strong> GLPI, OTRS y sus derivados, Jira Service Management, ServiceNow.</li>
+	<li><strong>Priorizar</strong> según <strong>impacto y urgencia</strong>.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Control remoto</th><th scope="col">Puerto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SSH</strong></td><td>22</td></tr>
+		<tr><td><strong>Telnet</strong> (inseguro)</td><td>23</td></tr>
+		<tr><td><strong>RDP</strong></td><td>3389</td></tr>
+		<tr><td><strong>VNC</strong></td><td>5900</td></tr>
+		<tr><td>WinRM</td><td>5985 (HTTP) y 5986 (HTTPS)</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Buenas prácticas: consentimiento del usuario, cifrado, doble factor, acceso por VPN y registro de sesiones.</p>
+<p><strong>Respuesta a incidentes de seguridad:</strong> preparación, detección y análisis, contención, erradicación, recuperación y lecciones aprendidas. En la Administración se notifican al <strong>CCN-CERT</strong>, y las brechas de datos personales, a la AEPD en 72 horas.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>Cifrar: pública del destinatario. Firmar: privada del emisor.</li>
+	<li>La firma digital no da confidencialidad.</li>
+	<li>AES es simétrico; RSA, asimétrico.</li>
+	<li>ISO 27001 se certifica; la 27002 es una guía.</li>
+	<li>TIER III: mantenimiento concurrente. TIER IV: tolerante a fallos.</li>
+	<li>SFTP va sobre SSH y FTPS, sobre TLS.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.ccn-cert.cni.es/" target="_blank" rel="noopener">CCN-CERT</a></li>
+	<li><a href="https://www.incibe.es/" target="_blank" rel="noopener">INCIBE</a></li>
+	<li><a href="https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Magerit.html" target="_blank" rel="noopener">MAGERIT v3</a></li>
+	<li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST: criptografía poscuántica</a></li>
+	<li><a href="https://uptimeinstitute.com/tiers" target="_blank" rel="noopener">Uptime Institute: niveles TIER</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

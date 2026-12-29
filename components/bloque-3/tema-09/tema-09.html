@@ -1,0 +1,232 @@
+<h1 class="title">Herramientas, metodologías, pruebas y control de versiones</h1>
+
+<p><strong>Bloque III · Tema 9.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.</div>
+
+<h2>1. Repositorios y herramientas de desarrollo</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Herramienta</th><th scope="col">Función</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>IDE</strong></td><td>Entorno integrado de desarrollo</td><td>IntelliJ, Eclipse, Visual Studio, VS Code</td></tr>
+		<tr><td><strong>CASE</strong></td><td>Ingeniería de <em>software</em> asistida</td><td><em>Upper</em> (análisis y diseño), <em>Lower</em> (código y pruebas)</td></tr>
+		<tr><td><strong>Construcción</strong></td><td>Compilar y empaquetar</td><td><strong>Maven</strong>, <strong>Gradle</strong>, Ant, MSBuild, npm</td></tr>
+		<tr><td><strong>Repositorio de artefactos</strong></td><td>Guardar binarios y dependencias</td><td><strong>Nexus</strong>, Artifactory, Maven Central</td></tr>
+		<tr><td><strong>Calidad de código</strong></td><td>Análisis estático</td><td><strong>SonarQube</strong>, Checkstyle, ESLint</td></tr>
+		<tr><td><strong>Documentación</strong></td><td>Generarla desde el código</td><td><strong>Javadoc</strong>, Doxygen, Sphinx, Swagger</td></tr>
+		<tr><td>Generación de código</td><td>Plantillas, modelos o IA</td><td>MDA, Yeoman, asistentes de IA</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.1. Maven</h3>
+<p>Usa un fichero <strong><code>pom.xml</code></strong> y sigue el principio de convención sobre configuración. Identifica cada artefacto por <strong>groupId, artifactId y version</strong>.</p>
+<p><strong>Fases principales del ciclo de vida:</strong> <code>validate</code>, <code>compile</code>, <code>test</code>, <code>package</code>, <code>verify</code>, <code>install</code> (repositorio <strong>local</strong>) y <code>deploy</code> (repositorio <strong>remoto</strong>). Ejecutar una fase ejecuta también las anteriores.</p>
+<p><strong>Versionado semántico:</strong> <strong>MAYOR.MENOR.PARCHE</strong>. Se incrementa la mayor si hay cambios incompatibles, la menor si se añaden funciones compatibles y el parche al corregir errores.</p>
+<h2>2. Metodologías de desarrollo</h2>
+<h3>2.1. Ciclos de vida</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Cascada</strong></td><td>Fases secuenciales. Rígido ante los cambios</td></tr>
+		<tr><td><strong>En V</strong></td><td>A cada fase de desarrollo le corresponde un nivel de pruebas</td></tr>
+		<tr><td><strong>Incremental</strong></td><td>Entregas parciales que añaden funciones</td></tr>
+		<tr><td><strong>Iterativo</strong></td><td>Ciclos que refinan el producto</td></tr>
+		<tr><td><strong>Espiral</strong> (Boehm)</td><td>Iterativo, guiado por el <strong>análisis de riesgos</strong></td></tr>
+		<tr><td>Prototipado</td><td>Modelo previo para aclarar requisitos</td></tr>
+		<tr><td><strong>Proceso unificado (RUP)</strong></td><td>Inicio, elaboración, construcción y transición</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.2. Métrica v3</h3>
+<p>Metodología de la Administración española, basada en ISO/IEC 12207. Tiene <strong>tres procesos principales</strong>:</p>
+<ol>
+	<li><strong>PSI:</strong> Planificación de Sistemas de Información.</li>
+	<li><strong>Desarrollo:</strong>
+	<ul>
+		<li><strong>EVS:</strong> Estudio de Viabilidad del Sistema.</li>
+		<li><strong>ASI:</strong> Análisis del Sistema de Información.</li>
+		<li><strong>DSI:</strong> Diseño del Sistema de Información.</li>
+		<li><strong>CSI:</strong> Construcción del Sistema de Información.</li>
+		<li><strong>IAS:</strong> Implantación y Aceptación del Sistema.</li>
+	</ul>
+	</li>
+	<li><strong>MSI:</strong> Mantenimiento de Sistemas de Información.</li>
+</ol>
+<p><strong>Cuatro interfaces:</strong> gestión de proyectos, seguridad, gestión de la configuración y aseguramiento de la calidad.</p>
+<h3>2.3. Metodologías ágiles</h3>
+<p>El <strong>Manifiesto Ágil</strong> (2001) tiene <strong>4 valores y 12 principios</strong>. Valora más:</p>
+<ul>
+	<li>Individuos e interacciones que procesos y herramientas.</li>
+	<li><em>Software</em> funcionando que documentación extensiva.</li>
+	<li>Colaboración con el cliente que negociación contractual.</li>
+	<li>Respuesta ante el cambio que seguir un plan.</li>
+</ul>
+<p><strong>Scrum</strong> (Guía de 2020):</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Elemento</th><th scope="col">Detalle</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Responsabilidades</strong></td><td><strong><em>Product Owner</em></strong> (maximiza el valor), <strong><em>Scrum Master</em></strong> (eficacia del equipo) y <strong><em>Developers</em></strong></td></tr>
+		<tr><td><strong>Eventos</strong></td><td><strong><em>Sprint</em></strong> (1 mes o menos), planificación (máximo 8 h), <strong><em>Daily</em></strong> (15 min), revisión (4 h) y retrospectiva (3 h)</td></tr>
+		<tr><td><strong>Artefactos</strong></td><td><em>Product Backlog</em>, <em>Sprint Backlog</em> e Incremento</td></tr>
+		<tr><td><strong>Compromisos</strong></td><td>Objetivo del producto, objetivo del <em>sprint</em> y <strong>definición de terminado</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Otras:</strong></p>
+<ul>
+	<li><strong>Kanban:</strong> tablero visual con <strong>límite de trabajo en curso (WIP)</strong> y flujo continuo.</li>
+	<li><strong>XP:</strong> programación en parejas, TDD, integración continua, refactorización.</li>
+	<li><strong>Lean:</strong> eliminar lo que no aporta valor.</li>
+	<li><strong>SAFe y LeSS:</strong> agilidad a gran escala.</li>
+</ul>
+<h2>3. Pruebas</h2>
+<ul>
+	<li><strong>Verificación:</strong> ¿construimos <strong>bien</strong> el producto? <strong>Validación:</strong> ¿construimos el producto <strong>correcto</strong>?</li>
+	<li><strong>Error</strong> (de la persona), <strong>defecto</strong> (en el código) y <strong>fallo</strong> (en la ejecución).</li>
+</ul>
+<h3>3.1. Niveles</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Nivel</th><th scope="col">Qué comprueba</th><th scope="col">Herramientas</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Unitarias</strong></td><td>Un componente aislado</td><td>JUnit, NUnit, pytest, Jest</td></tr>
+		<tr><td><strong>Integración</strong></td><td>La comunicación entre componentes</td><td>Testcontainers, Postman</td></tr>
+		<tr><td><strong>Sistema</strong></td><td>El sistema completo</td><td>Selenium, Cypress, Playwright</td></tr>
+		<tr><td><strong>Aceptación</strong></td><td>Si cumple lo que pide el usuario. Alfa y beta</td><td>Cucumber</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.2. Técnicas</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Técnica</th><th scope="col">Base</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Caja negra</strong></td><td>Entradas y salidas, sin ver el código</td><td><strong>Clases de equivalencia</strong>, <strong>valores límite</strong>, tablas de decisión</td></tr>
+		<tr><td><strong>Caja blanca</strong></td><td>Estructura interna</td><td>Cobertura de sentencias, de decisiones y de caminos</td></tr>
+	</tbody>
+</table>
+</div>
+<p>La <strong>complejidad ciclomática de McCabe</strong> es V(G) = aristas - nodos + 2, o número de decisiones + 1. Indica el número de caminos independientes.</p>
+<h3>3.3. Otros tipos</h3>
+<ul>
+	<li><strong>Regresión:</strong> que un cambio no estropee lo que funcionaba.</li>
+	<li><strong>Humo (<em>smoke</em>):</strong> comprobación rápida de lo básico.</li>
+	<li><strong>Rendimiento:</strong> <strong>carga</strong> (uso esperado), <strong>estrés</strong> (por encima del límite), volumen y resistencia. Herramientas: <strong>JMeter</strong>, Gatling, k6.</li>
+	<li><strong>Seguridad, usabilidad y accesibilidad.</strong></li>
+	<li><strong>TDD:</strong> escribir primero la prueba. Ciclo <strong>rojo, verde, refactorizar</strong>. <strong>BDD:</strong> describir el comportamiento con <em>Given, When, Then</em>.</li>
+	<li><strong>Dobles de prueba:</strong> <em>dummy</em>, <em>stub</em> (respuestas fijas), <em>spy</em>, <strong><em>mock</em></strong> (verifica llamadas) y <em>fake</em>.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-java">
+@Test
+void sumaDosNumeros() {
+    Calculadora c = new Calculadora();
+    assertEquals(5, c.sumar(2, 3));
+}
+</code></pre>
+</div>
+<h2>4. Integración continua</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Práctica</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Integración continua (CI)</strong></td><td>Integrar el código con frecuencia, y compilar y probar automáticamente</td></tr>
+		<tr><td><strong>Entrega continua (CD)</strong></td><td>Siempre listo para producción. El despliegue lo <strong>aprueba una persona</strong></td></tr>
+		<tr><td><strong>Despliegue continuo (CD)</strong></td><td>Llega a producción <strong>automáticamente</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Herramientas:</strong> <strong>Jenkins</strong> (<code>Jenkinsfile</code>), GitLab CI/CD (<code>.gitlab-ci.yml</code>), GitHub Actions (<code>.github/workflows</code>) y Azure Pipelines.</p>
+<p><strong>Estrategias de despliegue:</strong> azul-verde (dos entornos), <strong>canario</strong> (a una parte de los usuarios) y progresivo (<em>rolling</em>).</p>
+<p><strong>DevOps</strong> une desarrollo y operaciones. La <strong>infraestructura como código</strong> la automatiza: Terraform, Ansible, Puppet y Chef.</p>
+<h2>5. Control de versiones</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Características</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Centralizado</strong></td><td>Un único repositorio en el servidor</td><td>CVS, <strong>Subversion (SVN)</strong></td></tr>
+		<tr><td><strong>Distribuido</strong></td><td>Cada copia contiene <strong>todo el historial</strong></td><td><strong>Git</strong>, Mercurial</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>5.1. Git</h3>
+<p>Lo creó <strong>Linus Torvalds en 2005</strong>. Identifica cada <em>commit</em> con un <em>hash</em> (SHA-1 por defecto).</p>
+<p><strong>Zonas:</strong> directorio de trabajo, <strong>área de preparación (<em>staging</em> o índice)</strong>, repositorio local y repositorio remoto.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Orden</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>git init</code> / <code>git clone</code></td><td>Crear / copiar un repositorio</td></tr>
+		<tr><td><code>git status</code>, <code>git log</code>, <code>git diff</code></td><td>Consultar</td></tr>
+		<tr><td><code>git add</code></td><td>Pasar cambios al área de preparación</td></tr>
+		<tr><td><code>git commit -m</code></td><td>Guardar en el repositorio <strong>local</strong></td></tr>
+		<tr><td><code>git push</code></td><td>Enviar al remoto</td></tr>
+		<tr><td><strong><code>git fetch</code></strong></td><td>Descargar <strong>sin integrar</strong></td></tr>
+		<tr><td><strong><code>git pull</code></strong></td><td><code>fetch</code> e integración (<code>merge</code> o <code>rebase</code>)</td></tr>
+		<tr><td><code>git switch -c rama</code></td><td>Crear una rama y cambiar a ella</td></tr>
+		<tr><td><code>git merge</code></td><td>Unir ramas</td></tr>
+		<tr><td><code>git rebase</code></td><td>Reescribir los <em>commits</em> sobre otra base</td></tr>
+		<tr><td><code>git stash</code></td><td>Guardar cambios temporalmente</td></tr>
+		<tr><td><code>git revert</code></td><td>Crear un <em>commit</em> que deshace otro</td></tr>
+		<tr><td><code>git reset</code></td><td>Mover la rama a otro <em>commit</em> (<code>--soft</code>, <code>--mixed</code>, <code>--hard</code>)</td></tr>
+		<tr><td><code>git cherry-pick</code></td><td>Aplicar un <em>commit</em> concreto</td></tr>
+		<tr><td><code>git tag</code></td><td>Etiquetar una versión</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+git switch -c correccion-login
+git add src/Login.java
+git commit -m "Corrige la validación del usuario"
+git push -u origin correccion-login
+</code></pre>
+</div>
+<div class="alert alert-warning" role="note">No uses <code>rebase</code> ni <code>reset --hard</code> sobre ramas compartidas: reescriben o eliminan historial. Para deshacer algo ya publicado, usa <code>revert</code>.</div>
+<p><strong>Flujos de trabajo:</strong> <strong>Git Flow</strong> (<code>main</code>, <code>develop</code>, <code>feature</code>, <code>release</code>, <code>hotfix</code>), GitHub Flow (ramas cortas y <em>pull request</em>) y <em>trunk-based</em> (integración continua en la rama principal).</p>
+<h2>6. Plataformas de desarrollo colaborativo</h2>
+<ul>
+	<li><strong>GitHub</strong> (Microsoft), <strong>GitLab</strong> (también autoalojado), <strong>Bitbucket</strong> (Atlassian) y Azure DevOps.</li>
+	<li>Ofrecen repositorios, incidencias, revisión de código, integración continua, wikis y permisos.</li>
+	<li><strong><em>Pull request</em></strong> (GitHub, Bitbucket) o <strong><em>merge request</em></strong> (GitLab): propuesta de integrar cambios.</li>
+	<li><strong><em>Fork</em>:</strong> copia de un repositorio en otra cuenta.</li>
+	<li><strong>Gestión de tareas:</strong> Jira, Trello, Redmine.</li>
+	<li>En la Administración, el <strong>CTT</strong> ofrece un directorio de soluciones reutilizables.</li>
+</ul>
+<p><strong>Licencias de <em>software</em> libre:</strong> con <strong><em>copyleft</em></strong> (GPL, AGPL; LGPL y MPL, más débiles; <strong>EUPL</strong>, de la Unión Europea) y permisivas (MIT, Apache 2.0, BSD).</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>Métrica v3: PSI, desarrollo (EVS, ASI, DSI, CSI, IAS) y MSI.</li>
+	<li><em>Sprint</em>: un mes como máximo. <em>Daily</em>: 15 minutos.</li>
+	<li>Verificar: bien construido. Validar: lo que se quería.</li>
+	<li><code>fetch</code> descarga; <code>pull</code> descarga e integra.</li>
+	<li>Maven: <code>install</code> va al repositorio local y <code>deploy</code>, al remoto.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://scrumguides.org/" target="_blank" rel="noopener">Guía de Scrum 2020</a></li>
+	<li><a href="https://agilemanifesto.org/iso/es/manifesto.html" target="_blank" rel="noopener">Manifiesto Ágil</a></li>
+	<li><a href="https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Metrica_v3.html" target="_blank" rel="noopener">Métrica v3</a></li>
+	<li><a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">Pro Git</a></li>
+	<li><a href="https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html" target="_blank" rel="noopener">Maven: ciclo de vida</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

@@ -1,0 +1,270 @@
+<h1 class="title">Sistemas operativos</h1>
+
+<p><strong>Bloque II · Tema 4.</strong> Tecnología básica</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Sistemas operativos. Características y elementos constitutivos. Sistemas Windows. Sistemas Unix y Linux. Sistemas operativos para dispositivos móviles.</div>
+
+<h2>1. Concepto y funciones</h2>
+<p>El sistema operativo (SO) es el <em>software</em> que gestiona los recursos del ordenador y sirve de intermediario entre el <em>hardware</em>, las aplicaciones y el usuario. Sus funciones son gestionar <strong>procesos, memoria, archivos, entrada y salida, seguridad y red</strong>.</p>
+<h3>1.1. Elementos</h3>
+<ul>
+	<li><strong>Núcleo (<em>kernel</em>):</strong> parte central, se ejecuta en modo privilegiado.</li>
+	<li><strong>Intérprete de órdenes (<em>shell</em>)</strong> o interfaz gráfica.</li>
+	<li><strong>Sistema de archivos.</strong></li>
+	<li><strong>Llamadas al sistema (<em>syscalls</em>):</strong> interfaz entre los programas y el núcleo.</li>
+</ul>
+<p>La CPU trabaja en <strong>modo usuario</strong> (restringido) o en <strong>modo núcleo</strong> (acceso total).</p>
+<h3>1.2. Tipos de núcleo</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Características</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Monolítico</strong></td><td>Todos los servicios en el núcleo. Rápido</td><td><strong>Linux</strong> (modular), Unix tradicional</td></tr>
+		<tr><td><strong>Micronúcleo</strong></td><td>Lo mínimo en el núcleo y el resto en modo usuario</td><td>MINIX, QNX, L4</td></tr>
+		<tr><td><strong>Híbrido</strong></td><td>Mezcla de ambos</td><td><strong>Windows NT</strong>, XNU (macOS)</td></tr>
+		<tr><td>Exonúcleo</td><td>Expone el <em>hardware</em> a las aplicaciones</td><td>Investigación</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.3. Clasificación</h3>
+<ul>
+	<li>Por usuarios: monousuario o multiusuario.</li>
+	<li>Por tareas: monotarea o multitarea (<strong>apropiativa</strong> si el SO puede quitar la CPU, <strong>cooperativa</strong> si no).</li>
+	<li>Por procesadores: SMP (simétrico) o AMP (asimétrico).</li>
+	<li>Por respuesta: por lotes, tiempo compartido o <strong>tiempo real</strong>.</li>
+</ul>
+<h2>2. Gestión de procesos</h2>
+<p>Un <strong>proceso</strong> es un programa en ejecución. Un <strong>hilo (<em>thread</em>)</strong> es una unidad de ejecución dentro de un proceso: comparte memoria y recursos con los demás hilos, pero tiene pila y registros propios.</p>
+<p><strong>Estados:</strong> nuevo, listo, en ejecución, bloqueado y terminado. El <strong>bloque de control de proceso (PCB)</strong> guarda su información, y el <strong>cambio de contexto</strong> guarda y restaura su estado.</p>
+<h3>2.1. Planificación de la CPU</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Algoritmo</th><th scope="col">Cómo funciona</th><th scope="col">¿Apropiativo?</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>FCFS</strong></td><td>Orden de llegada</td><td>No</td></tr>
+		<tr><td><strong>SJF</strong></td><td>Primero el más corto. Minimiza la espera media</td><td>No</td></tr>
+		<tr><td><strong>SRTF</strong></td><td>El de menor tiempo restante</td><td>Sí</td></tr>
+		<tr><td><strong><em>Round Robin</em></strong></td><td>Turnos con un <strong><em>quantum</em></strong></td><td>Sí</td></tr>
+		<tr><td>Prioridades</td><td>La mayor prioridad. Riesgo de <strong>inanición</strong>, que se evita con envejecimiento</td><td>Ambos</td></tr>
+		<tr><td>Colas multinivel</td><td>Varias colas con distinta política</td><td>Ambos</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.2. Concurrencia e interbloqueo</h3>
+<ul>
+	<li><strong>Sección crítica:</strong> código que accede a un recurso compartido. Se protege con <strong>semáforos</strong>, <em>mutex</em> o monitores.</li>
+	<li><strong>Interbloqueo (<em>deadlock</em>):</strong> exige las cuatro <strong>condiciones de Coffman</strong>: exclusión mutua, retención y espera, no apropiación y espera circular.</li>
+	<li>El <strong>algoritmo del banquero</strong> lo evita.</li>
+</ul>
+<h2>3. Gestión de memoria</h2>
+<ul>
+	<li><strong>Paginación:</strong> divide la memoria en bloques de tamaño <strong>fijo</strong> (páginas y marcos). Fragmentación <strong>interna</strong>.</li>
+	<li><strong>Segmentación:</strong> bloques de tamaño <strong>variable</strong> con sentido lógico. Fragmentación <strong>externa</strong>.</li>
+	<li><strong>Memoria virtual:</strong> usa el disco como extensión de la RAM. Un <strong>fallo de página</strong> ocurre cuando la página no está en memoria.</li>
+	<li><strong>Reemplazo de páginas:</strong> óptimo (teórico), FIFO (sufre la anomalía de Belady), <strong>LRU</strong>, reloj o segunda oportunidad.</li>
+	<li><strong>Hiperpaginación (<em>thrashing</em>):</strong> el sistema dedica más tiempo a mover páginas que a ejecutar.</li>
+	<li>La <strong>MMU</strong> traduce direcciones virtuales a físicas, y la <strong>TLB</strong> guarda en caché las traducciones.</li>
+</ul>
+<h2>4. Sistemas de archivos</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Sistema</th><th scope="col">SO</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>FAT32</strong></td><td>Varios</td><td>Fichero máximo de <strong>4 GB</strong>. Sin permisos</td></tr>
+		<tr><td>exFAT</td><td>Varios</td><td>Memorias extraíbles, ficheros grandes</td></tr>
+		<tr><td><strong>NTFS</strong></td><td>Windows</td><td>Permisos (ACL), cifrado EFS, compresión, cuotas, <em>journaling</em>. Usa la <strong>MFT</strong></td></tr>
+		<tr><td><strong>ReFS</strong></td><td>Windows Server</td><td>Integridad y grandes volúmenes</td></tr>
+		<tr><td><strong>ext4</strong></td><td>Linux</td><td><em>Journaling</em>, ficheros de hasta 16 TB</td></tr>
+		<tr><td>XFS</td><td>Linux</td><td>Alto rendimiento. Se puede ampliar, pero reducirlo está muy limitado</td></tr>
+		<tr><td>Btrfs, ZFS</td><td>Linux, Unix</td><td>Copia en escritura, instantáneas, sumas de verificación</td></tr>
+		<tr><td>APFS</td><td>Apple</td><td>Instantáneas y cifrado</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Particiones:</strong> <strong>MBR</strong> admite 4 primarias (o 3 y una extendida) y hasta 2 TB. <strong>GPT</strong> admite 128 en Windows y discos mucho mayores, y se usa con UEFI.</p>
+<h2>5. Sistemas Windows</h2>
+<h3>5.1. Versiones</h3>
+<ul>
+	<li><strong>Cliente:</strong> Windows 10 (fin de soporte general el 14 de octubre de 2025) y <strong>Windows 11</strong>. Requisitos de Windows 11: CPU de 64 bits, 4 GB de RAM, 64 GB de disco, UEFI con <em>Secure Boot</em> y <strong>TPM 2.0</strong>.</li>
+	<li><strong>Servidor:</strong> Windows Server 2019, 2022 y 2025.</li>
+</ul>
+<h3>5.2. Estructura</h3>
+<ul>
+	<li><strong>Registro:</strong> base de datos de configuración (<code>regedit</code>). Claves raíz: HKEY_LOCAL_MACHINE (equipo), HKEY_CURRENT_USER (usuario actual), HKEY_USERS, HKEY_CLASSES_ROOT y HKEY_CURRENT_CONFIG.</li>
+	<li><strong>Arranque con UEFI:</strong> <code>bootmgfw.efi</code>, BCD, <code>winload.efi</code>, <code>ntoskrnl.exe</code>.</li>
+	<li><strong>Servicios:</strong> <code>services.msc</code>. <strong>Eventos:</strong> <code>eventvwr.msc</code>.</li>
+</ul>
+<h3>5.3. Permisos NTFS</h3>
+<p>Control total, modificar, lectura y ejecución, mostrar contenido, lectura y escritura.</p>
+<ul>
+	<li>Se <strong>acumulan</strong> entre los grupos del usuario, pero <strong>Denegar prevalece</strong> sobre Permitir.</li>
+	<li>Los permisos <strong>explícitos</strong> prevalecen sobre los heredados.</li>
+	<li>Al acceder por red se combinan con los del recurso compartido, y se aplica <strong>el más restrictivo</strong>.</li>
+	<li><strong>Copiar</strong> hereda los permisos del destino. <strong>Mover dentro del mismo volumen</strong> conserva los explícitos.</li>
+</ul>
+<h3>5.4. Órdenes habituales</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Orden</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>ipconfig /all</code>, <code>/release</code>, <code>/renew</code>, <code>/flushdns</code></td><td>Configuración IP</td></tr>
+		<tr><td><code>sfc /scannow</code></td><td>Repara archivos del sistema</td></tr>
+		<tr><td><code>DISM /Online /Cleanup-Image /RestoreHealth</code></td><td>Repara la imagen de Windows</td></tr>
+		<tr><td><code>chkdsk /f /r</code></td><td>Comprueba y repara el disco</td></tr>
+		<tr><td><code>diskpart</code></td><td>Gestiona particiones</td></tr>
+		<tr><td><code>robocopy</code></td><td>Copia robusta de archivos</td></tr>
+		<tr><td><code>tasklist</code>, <code>taskkill</code></td><td>Procesos</td></tr>
+		<tr><td><code>gpupdate /force</code>, <code>gpresult /r</code></td><td>Directivas de grupo</td></tr>
+		<tr><td><code>icacls</code></td><td>Permisos</td></tr>
+		<tr><td><code>net user</code>, <code>net use</code></td><td>Usuarios y unidades de red</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>PowerShell</strong> trabaja con <strong>objetos</strong> y usa <em>cmdlets</em> con el formato <strong>Verbo-Sustantivo</strong>:</p>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+Get-Process | Where-Object CPU -gt 100 | Sort-Object CPU -Descending
+Get-Service -Name spooler | Restart-Service
+Get-ChildItem C:\Datos -Recurse -Filter *.log
+</code></pre>
+</div>
+<h2>6. Sistemas Unix y Linux</h2>
+<h3>6.1. Historia y licencias</h3>
+<ul>
+	<li><strong>Unix:</strong> Bell Labs, 1969, Ken Thompson y Dennis Ritchie. Ramas System V y BSD.</li>
+	<li><strong>GNU:</strong> Richard Stallman, 1983. <strong>Linux:</strong> Linus Torvalds, 1991, licencia GPL v2.</li>
+	<li><strong>POSIX:</strong> estándar del IEEE para la portabilidad.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Familia</th><th scope="col">Distribuciones</th><th scope="col">Paquetes</th><th scope="col">Gestor</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Debian</td><td>Debian, Ubuntu, Mint</td><td>.deb</td><td><code>apt</code>, <code>dpkg</code></td></tr>
+		<tr><td>Red Hat</td><td>RHEL, Fedora, Rocky, AlmaLinux</td><td>.rpm</td><td><code>dnf</code> (antes <code>yum</code>), <code>rpm</code></td></tr>
+		<tr><td>SUSE</td><td>SLES, openSUSE</td><td>.rpm</td><td><code>zypper</code></td></tr>
+		<tr><td>Arch</td><td>Arch, Manjaro</td><td>.pkg.tar.zst</td><td><code>pacman</code></td></tr>
+	</tbody>
+</table>
+</div>
+<h3>6.2. Estructura de directorios (FHS)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Directorio</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>/bin</code>, <code>/sbin</code></td><td>Órdenes esenciales y de administración</td></tr>
+		<tr><td><code>/boot</code></td><td>Núcleo y cargador (GRUB)</td></tr>
+		<tr><td><code>/dev</code></td><td>Dispositivos</td></tr>
+		<tr><td><strong><code>/etc</code></strong></td><td>Configuración</td></tr>
+		<tr><td><code>/home</code>, <code>/root</code></td><td>Directorios personales</td></tr>
+		<tr><td><code>/proc</code>, <code>/sys</code></td><td>Información del núcleo (virtuales)</td></tr>
+		<tr><td><code>/tmp</code></td><td>Temporales</td></tr>
+		<tr><td><code>/usr</code></td><td>Programas y datos de usuario</td></tr>
+		<tr><td><strong><code>/var</code></strong></td><td>Datos variables: registros (<code>/var/log</code>), colas, correo</td></tr>
+		<tr><td><code>/mnt</code>, <code>/media</code></td><td>Puntos de montaje</td></tr>
+		<tr><td><code>/opt</code></td><td><em>Software</em> adicional</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>6.3. Permisos</h3>
+<p>Se asignan a <strong>usuario, grupo y otros</strong> (u, g, o): lectura (<strong>r = 4</strong>), escritura (<strong>w = 2</strong>) y ejecución (<strong>x = 1</strong>).</p>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+chmod 754 script.sh      # rwx para el usuario, r-x para el grupo, r-- para otros
+chmod u+x,g-w fichero    # modo simbólico
+chown ana:tic fichero    # cambia propietario y grupo
+umask 022                # ficheros 644 y directorios 755 por defecto
+</code></pre>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Permiso especial</th><th scope="col">Valor</th><th scope="col">Efecto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>SUID</td><td>4000</td><td>Se ejecuta con los permisos del <strong>propietario</strong></td></tr>
+		<tr><td>SGID</td><td>2000</td><td>Con los del <strong>grupo</strong>. En directorios, los ficheros nuevos heredan el grupo</td></tr>
+		<tr><td><em>Sticky bit</em></td><td>1000</td><td>En directorios, solo el propietario borra sus ficheros (<code>/tmp</code>)</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>6.4. Ficheros importantes</h3>
+<ul>
+	<li><code>/etc/passwd</code>: usuarios. Campos: nombre, contraseña (x), UID, GID, comentario, directorio y <em>shell</em>.</li>
+	<li><code>/etc/shadow</code>: contraseñas cifradas (<em>hash</em>) y su caducidad.</li>
+	<li><code>/etc/group</code>: grupos. <code>/etc/fstab</code>: montajes. <code>/etc/hosts</code>: nombres locales. <code>/etc/resolv.conf</code>: DNS. <code>/etc/crontab</code>: tareas programadas.</li>
+</ul>
+<h3>6.5. Órdenes habituales</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ámbito</th><th scope="col">Órdenes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Archivos</td><td><code>ls</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>find</code>, <code>ln</code> (<code>-s</code>: simbólico), <code>tar</code></td></tr>
+		<tr><td>Texto</td><td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail -f</code>, <code>grep</code>, <code>sed</code>, <code>awk</code>, <code>cut</code>, <code>sort</code>, <code>uniq</code>, <code>wc</code></td></tr>
+		<tr><td>Procesos</td><td><code>ps aux</code>, <code>top</code>, <code>kill -9</code>, <code>nice</code>, <code>renice</code>, <code>jobs</code>, <code>bg</code>, <code>fg</code></td></tr>
+		<tr><td>Disco</td><td><code>df -h</code> (sistemas de archivos), <code>du -sh</code> (directorios), <code>mount</code>, <code>fdisk</code>, <code>fsck</code></td></tr>
+		<tr><td>Servicios</td><td><code>systemctl start / enable / status</code>, <code>journalctl -u</code></td></tr>
+		<tr><td>Red</td><td><code>ip a</code>, <code>ss -tulpn</code>, <code>ping</code>, <code>dig</code></td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Redirecciones:</strong> <code>&gt;</code> sobrescribe, <code>&gt;&gt;</code> añade, <code>2&gt;</code> redirige errores, <code>|</code> encadena.</li>
+	<li><strong>Señales:</strong> SIGTERM (15) pide terminar, SIGKILL (9) mata sin que el proceso pueda evitarlo y SIGHUP (1) suele recargar la configuración.</li>
+	<li><strong>cron:</strong> <code>minuto hora día-del-mes mes día-de-la-semana orden</code>.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+# Copia de seguridad de lunes a viernes a las 2:30
+30 2 * * 1-5 /usr/local/bin/copia.sh &gt;&gt; /var/log/copia.log 2&gt;&amp;1
+</code></pre>
+</div>
+<p><strong>Enlace duro:</strong> otro nombre para el mismo <strong>inodo</strong>, solo en el mismo sistema de archivos. <strong>Enlace simbólico:</strong> apunta a una ruta; se rompe si se borra el original.</p>
+<h2>7. Sistemas operativos móviles</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">Android</th><th scope="col">iOS / iPadOS</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Desarrollador</td><td>Google (AOSP)</td><td>Apple</td></tr>
+		<tr><td>Núcleo</td><td><strong>Linux</strong></td><td><strong>XNU</strong> (Darwin)</td></tr>
+		<tr><td>Licencia</td><td>Código abierto en su base</td><td>Propietario</td></tr>
+		<tr><td>Aplicaciones</td><td>APK y <strong>AAB</strong>, en Google Play y otras tiendas</td><td>IPA, en App Store (y tiendas alternativas en la UE)</td></tr>
+		<tr><td>Lenguajes</td><td><strong>Kotlin</strong> y Java</td><td><strong>Swift</strong> y Objective-C</td></tr>
+		<tr><td>Entorno de ejecución</td><td><strong>ART</strong> (antes Dalvik)</td><td>Nativo</td></tr>
+		<tr><td>Entorno de desarrollo</td><td>Android Studio</td><td>Xcode</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Gestión corporativa:</strong> <strong>MDM</strong> (dispositivos), <strong>MAM</strong> (aplicaciones) y <strong>UEM/EMM</strong> (gestión unificada). Modelos de uso: BYOD, COPE y COBO.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>Linux: monolítico modular. Windows NT: híbrido.</li>
+	<li>Paginación: fragmentación interna. Segmentación: externa.</li>
+	<li>NTFS: Denegar prevalece; con el recurso compartido, manda el más restrictivo.</li>
+	<li>755 = rwxr-xr-x. SUID = 4000.</li>
+	<li>Las contraseñas de Linux están en <code>/etc/shadow</code>.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://learn.microsoft.com/es-es/windows/" target="_blank" rel="noopener">Microsoft Learn: Windows</a></li>
+	<li><a href="https://learn.microsoft.com/es-es/windows/whats-new/windows-11-requirements" target="_blank" rel="noopener">Requisitos de Windows 11</a></li>
+	<li><a href="https://refspecs.linuxfoundation.org/fhs.shtml" target="_blank" rel="noopener">Filesystem Hierarchy Standard</a></li>
+	<li><a href="https://docs.kernel.org/" target="_blank" rel="noopener">Documentación del núcleo Linux</a></li>
+	<li><a href="https://source.android.com/" target="_blank" rel="noopener">Android Open Source Project</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

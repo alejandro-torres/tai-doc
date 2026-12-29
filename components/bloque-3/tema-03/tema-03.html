@@ -1,0 +1,301 @@
+<h1 class="title">SQL, procedimientos, eventos y disparadores</h1>
+
+<p><strong>Bloque III · Tema 3.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores.</div>
+
+<h2>1. El lenguaje SQL</h2>
+<p>SQL (<em>Structured Query Language</em>) es el lenguaje estándar de las bases de datos relacionales. Es <strong>declarativo</strong>. Lo normaliza <strong>ISO/IEC 9075</strong>, y sus versiones más citadas son SQL-92, SQL:1999, SQL:2003, SQL:2011, SQL:2016 y SQL:2023.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Grupo</th><th scope="col">Órdenes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>DDL</strong></td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr>
+		<tr><td><strong>DML</strong></td><td>SELECT, INSERT, UPDATE, DELETE, MERGE</td></tr>
+		<tr><td><strong>DCL</strong></td><td>GRANT, REVOKE</td></tr>
+		<tr><td><strong>TCL</strong></td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Definición de datos (DDL)</h2>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+CREATE TABLE departamento (
+    id      INT PRIMARY KEY,
+    nombre  VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE empleado (
+    id       INT PRIMARY KEY,
+    nombre   VARCHAR(80) NOT NULL,
+    salario  DECIMAL(8,2) CHECK (salario &gt; 0),
+    alta     DATE DEFAULT CURRENT_DATE,
+    dep_id   INT,
+    CONSTRAINT fk_dep FOREIGN KEY (dep_id)
+        REFERENCES departamento(id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+ALTER TABLE empleado ADD COLUMN email VARCHAR(100);
+CREATE INDEX idx_empleado_nombre ON empleado (nombre);
+CREATE VIEW v_empleado AS SELECT id, nombre FROM empleado;
+</code></pre>
+</div>
+<p><strong>Tipos de datos:</strong> CHAR(n) (longitud fija), VARCHAR(n) (variable), INT, SMALLINT, BIGINT, DECIMAL(p,s), FLOAT, DATE, TIME, TIMESTAMP, BOOLEAN, CLOB y BLOB.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">DELETE</th><th scope="col">TRUNCATE</th><th scope="col">DROP</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Tipo</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+		<tr><td>Elimina</td><td>Las filas que cumplan la condición</td><td>Todas las filas</td><td>La tabla entera</td></tr>
+		<tr><td>Admite WHERE</td><td>Sí</td><td>No</td><td>No</td></tr>
+		<tr><td>Dispara <em>triggers</em> de fila</td><td>Sí</td><td>No</td><td>No</td></tr>
+		<tr><td>Velocidad</td><td>Menor</td><td>Mayor</td><td>Mayor</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>3. Manipulación de datos (DML)</h2>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+INSERT INTO departamento (id, nombre) VALUES (1, 'Sistemas'), (2, 'Desarrollo');
+
+UPDATE empleado SET salario = salario * 1.02 WHERE dep_id = 1;
+
+DELETE FROM empleado WHERE alta &lt; '2000-01-01';
+</code></pre>
+</div>
+<div class="alert alert-warning" role="note">Un UPDATE o un DELETE <strong>sin WHERE</strong> afecta a <strong>todas</strong> las filas.</div>
+<h2>4. Consultas</h2>
+<h3>4.1. Orden de las cláusulas</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Orden al escribir</th><th scope="col">Orden lógico de ejecución</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1. SELECT</td><td>5.</td></tr>
+		<tr><td>2. FROM y JOIN</td><td>1.</td></tr>
+		<tr><td>3. WHERE</td><td>2.</td></tr>
+		<tr><td>4. GROUP BY</td><td>3.</td></tr>
+		<tr><td>5. HAVING</td><td>4.</td></tr>
+		<tr><td>6. ORDER BY</td><td>6.</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Por eso un alias definido en SELECT no se puede usar en WHERE, pero sí en ORDER BY.</p>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+SELECT d.nombre, COUNT(*) AS total, AVG(e.salario) AS media
+FROM empleado e
+JOIN departamento d ON d.id = e.dep_id
+WHERE e.alta &gt;= '2020-01-01'
+GROUP BY d.nombre
+HAVING COUNT(*) &gt; 5
+ORDER BY media DESC;
+</code></pre>
+</div>
+<ul>
+	<li><strong>WHERE</strong> filtra <strong>filas</strong> antes de agrupar. <strong>HAVING</strong> filtra <strong>grupos</strong> después.</li>
+	<li>Las columnas del SELECT que no estén en funciones de agregado deben aparecer en el GROUP BY.</li>
+</ul>
+<h3>4.2. Predicados y funciones</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Elemento</th><th scope="col">Ejemplo</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Rango (incluye los extremos)</td><td><code>salario BETWEEN 1000 AND 2000</code></td></tr>
+		<tr><td>Lista</td><td><code>dep_id IN (1, 2)</code></td></tr>
+		<tr><td>Patrón</td><td><code>nombre LIKE 'A%'</code>. <strong>%</strong>: cero o más caracteres. <strong>_</strong>: exactamente uno</td></tr>
+		<tr><td>Nulos</td><td><code>email IS NULL</code> (nunca <code>= NULL</code>)</td></tr>
+		<tr><td>Sin duplicados</td><td><code>SELECT DISTINCT dep_id</code></td></tr>
+		<tr><td>Condicional</td><td><code>CASE WHEN ... THEN ... ELSE ... END</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Funciones de agregado:</strong> COUNT, SUM, AVG, MAX y MIN. Todas ignoran los nulos, salvo <strong>COUNT(*)</strong>, que cuenta todas las filas.</p>
+<h3>4.3. Reuniones (JOIN)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Devuelve</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>INNER JOIN</strong></td><td>Solo las filas con coincidencia en ambas</td></tr>
+		<tr><td><strong>LEFT JOIN</strong></td><td>Todas las de la izquierda, y nulos si no hay coincidencia</td></tr>
+		<tr><td><strong>RIGHT JOIN</strong></td><td>Todas las de la derecha</td></tr>
+		<tr><td><strong>FULL OUTER JOIN</strong></td><td>Todas las de ambas</td></tr>
+		<tr><td><strong>CROSS JOIN</strong></td><td>Producto cartesiano</td></tr>
+		<tr><td>NATURAL JOIN</td><td>Une por las columnas de igual nombre</td></tr>
+		<tr><td><em>Self join</em></td><td>Una tabla consigo misma</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+-- Departamentos sin empleados
+SELECT d.nombre
+FROM departamento d
+LEFT JOIN empleado e ON e.dep_id = d.id
+WHERE e.id IS NULL;
+</code></pre>
+</div>
+<h3>4.4. Subconsultas y conjuntos</h3>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+-- Empleados que ganan más que la media de su departamento (correlacionada)
+SELECT e.nombre
+FROM empleado e
+WHERE e.salario &gt; (SELECT AVG(x.salario) FROM empleado x WHERE x.dep_id = e.dep_id);
+
+-- EXISTS: comprueba si la subconsulta devuelve alguna fila
+SELECT d.nombre FROM departamento d
+WHERE EXISTS (SELECT 1 FROM empleado e WHERE e.dep_id = d.id);
+</code></pre>
+</div>
+<ul>
+	<li><strong>&gt; ALL:</strong> mayor que todos. <strong>&gt; ANY</strong> o <strong>SOME:</strong> mayor que alguno.</li>
+	<li><strong>UNION</strong> une y quita duplicados; <strong>UNION ALL</strong> los conserva.</li>
+	<li><strong>INTERSECT:</strong> comunes. <strong>EXCEPT</strong> (MINUS en Oracle): diferencia.</li>
+</ul>
+<div class="alert alert-warning" role="note"><code>NOT IN</code> no devuelve ninguna fila si la subconsulta contiene un <strong>NULL</strong>. Es más seguro usar <code>NOT EXISTS</code>.</div>
+<h3>4.5. Funciones de ventana y CTE</h3>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+WITH salarios AS (
+    SELECT nombre, dep_id, salario,
+           RANK() OVER (PARTITION BY dep_id ORDER BY salario DESC) AS puesto
+    FROM empleado
+)
+SELECT * FROM salarios WHERE puesto &lt;= 3;
+</code></pre>
+</div>
+<p>Con empates, <strong>ROW_NUMBER</strong> da 1, 2, 3; <strong>RANK</strong>, 1, 1, 3, y <strong>DENSE_RANK</strong>, 1, 1, 2.</p>
+<h2>5. Control de acceso y transacciones</h2>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+GRANT SELECT, INSERT ON empleado TO ana WITH GRANT OPTION;
+REVOKE INSERT ON empleado FROM ana CASCADE;
+
+START TRANSACTION;
+UPDATE cuenta SET saldo = saldo - 100 WHERE id = 1;
+SAVEPOINT tras_cargo;
+UPDATE cuenta SET saldo = saldo + 100 WHERE id = 2;
+COMMIT;      -- o ROLLBACK para deshacer todo
+</code></pre>
+</div>
+<p><code>WITH GRANT OPTION</code> permite a quien recibe el permiso concederlo a otros.</p>
+<h2>6. Procedimientos almacenados y funciones</h2>
+<p>Son programas guardados <strong>en la base de datos</strong>. Reducen el tráfico de red, reutilizan la lógica y mejoran la seguridad, a costa de la portabilidad.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">Procedimiento</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Devuelve</td><td>Nada, o varios parámetros OUT</td><td><strong>Un valor</strong></td></tr>
+		<tr><td>Se invoca</td><td><code>CALL proc(...)</code></td><td>Dentro de una expresión SQL</td></tr>
+		<tr><td>Parámetros</td><td><strong>IN, OUT, INOUT</strong></td><td>Normalmente IN</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+-- MySQL
+DELIMITER //
+CREATE PROCEDURE subir_salario(IN p_dep INT, IN p_pct DECIMAL(5,2), OUT p_total INT)
+BEGIN
+    UPDATE empleado
+    SET salario = salario * (1 + p_pct / 100)
+    WHERE dep_id = p_dep;
+    SET p_total = ROW_COUNT();
+END //
+DELIMITER ;
+
+CALL subir_salario(1, 2.5, @total);
+SELECT @total;
+</code></pre>
+</div>
+<h3>6.1. Cursores</h3>
+<p>Recorren el resultado de una consulta fila a fila. Fases: <strong>DECLARE, OPEN, FETCH y CLOSE</strong>.</p>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+-- PL/SQL de Oracle
+DECLARE
+    CURSOR c_emp IS SELECT nombre, salario FROM empleado;
+BEGIN
+    FOR r IN c_emp LOOP
+        DBMS_OUTPUT.PUT_LINE(r.nombre || ': ' || r.salario);
+    END LOOP;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+</code></pre>
+</div>
+<p>Un bloque PL/SQL tiene DECLARE (opcional), BEGIN, EXCEPTION (opcional) y END.</p>
+<h2>7. Eventos y disparadores</h2>
+<h3>7.1. Disparadores (<em>triggers</em>)</h3>
+<p>Código que se ejecuta <strong>automáticamente</strong> ante un evento sobre una tabla.</p>
+<ul>
+	<li><strong>Evento:</strong> INSERT, UPDATE o DELETE.</li>
+	<li><strong>Momento:</strong> <strong>BEFORE</strong>, <strong>AFTER</strong> o <strong>INSTEAD OF</strong> (sobre todo en vistas).</li>
+	<li><strong>Nivel:</strong> de <strong>fila</strong> (FOR EACH ROW) o de <strong>sentencia</strong>.</li>
+	<li><strong>Valores:</strong> <strong>OLD</strong> (anterior) y <strong>NEW</strong> (nuevo).</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Evento</th><th scope="col">OLD</th><th scope="col">NEW</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>INSERT</td><td>No</td><td>Sí</td></tr>
+		<tr><td>UPDATE</td><td>Sí</td><td>Sí</td></tr>
+		<tr><td>DELETE</td><td>Sí</td><td>No</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+-- MySQL: guarda el historial de cambios de salario
+CREATE TRIGGER trg_historial
+AFTER UPDATE ON empleado
+FOR EACH ROW
+INSERT INTO historial (emp_id, antes, despues, fecha)
+VALUES (OLD.id, OLD.salario, NEW.salario, NOW());
+</code></pre>
+</div>
+<p><strong>Usos:</strong> auditoría, integridad compleja y cálculo de valores derivados. <strong>Riesgos:</strong> lógica oculta, cascadas y pérdida de rendimiento.</p>
+<p>SQL Server usa las tablas <code>inserted</code> y <code>deleted</code> en lugar de NEW y OLD.</p>
+<h3>7.2. Eventos programados</h3>
+<p>Se ejecutan <strong>por tiempo</strong>, no por un cambio en los datos.</p>
+<div class="center-horizontal">
+<pre><code class="language-sql">
+CREATE EVENT limpiar_sesiones
+ON SCHEDULE EVERY 1 DAY
+DO DELETE FROM sesion WHERE caduca &lt; NOW();
+</code></pre>
+</div>
+<p>Equivalentes: DBMS_SCHEDULER en Oracle y el Agente SQL Server en SQL Server.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>WHERE filtra filas; HAVING, grupos.</li>
+	<li>COUNT(*) cuenta nulos; COUNT(columna), no.</li>
+	<li>UNION elimina duplicados.</li>
+	<li>TRUNCATE es DDL y no admite WHERE.</li>
+	<li>Un disparador reacciona a cambios; un evento, al reloj.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.postgresql.org/docs/current/sql.html" target="_blank" rel="noopener">PostgreSQL: el lenguaje SQL</a></li>
+	<li><a href="https://dev.mysql.com/doc/refman/8.4/en/stored-objects.html" target="_blank" rel="noopener">MySQL: procedimientos, eventos y disparadores</a></li>
+	<li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/" target="_blank" rel="noopener">Oracle: PL/SQL</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

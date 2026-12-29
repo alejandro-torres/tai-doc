@@ -1,0 +1,181 @@
+<h1 class="title">Arquitecturas de sistemas y servicios web</h1>
+
+<p><strong>Bloque III · Tema 6.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Arquitectura de sistemas cliente/servidor y multicapas: componentes y operación. Arquitecturas de servicios web y protocolos asociados.</div>
+
+<h2>1. Arquitectura cliente/servidor</h2>
+<p>El <strong>cliente</strong> pide un servicio y el <strong>servidor</strong> lo presta. El reparto se hace en tres partes: <strong>presentación, lógica de negocio y datos</strong>.</p>
+<ul>
+	<li><strong>Cliente ligero:</strong> casi todo el proceso está en el servidor (navegador).</li>
+	<li><strong>Cliente pesado:</strong> buena parte de la lógica está en el equipo del usuario.</li>
+	<li><strong><em>Middleware</em>:</strong> <em>software</em> intermedio que comunica las partes: RPC, colas de mensajes, ODBC, monitores transaccionales.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ventajas</th><th scope="col">Inconvenientes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Datos centralizados</td><td>El servidor puede ser un punto único de fallo</td></tr>
+		<tr><td>Escalable y mantenible</td><td>Congestión de red</td></tr>
+		<tr><td>Clientes heterogéneos</td><td>Coste de administración</td></tr>
+	</tbody>
+</table>
+</div>
+<p>En una red <strong>entre iguales (P2P)</strong>, cada nodo es cliente y servidor a la vez.</p>
+<h2>2. Arquitecturas multicapa</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo</th><th scope="col">Reparto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1 capa</td><td>Todo en el mismo equipo</td></tr>
+		<tr><td><strong>2 capas</strong></td><td>Cliente y servidor de datos</td></tr>
+		<tr><td><strong>3 capas</strong></td><td>Presentación, lógica de negocio y datos</td></tr>
+		<tr><td><strong>N capas</strong></td><td>Más divisiones: servidor web, de aplicaciones, integración</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="alert alert-warning" role="note"><strong>Capa lógica (<em>layer</em>)</strong> es la división del código. <strong>Capa física (<em>tier</em>)</strong> es la división en máquinas. Un sistema puede tener tres <em>layers</em> en un solo <em>tier</em>.</div>
+<h3>2.1. Escalabilidad y disponibilidad</h3>
+<ul>
+	<li><strong>Escalado vertical</strong> (<em>scale up</em>): más recursos en una máquina. <strong>Horizontal</strong> (<em>scale out</em>): más máquinas.</li>
+	<li><strong>Balanceador de carga:</strong> reparte peticiones. Algoritmos: <em>round robin</em>, menos conexiones, <em>hash</em> de IP. Trabaja en capa 4 o en capa 7.</li>
+	<li><strong>Clúster:</strong> <strong>activo-activo</strong> o <strong>activo-pasivo</strong>.</li>
+	<li><strong>Proxy inverso:</strong> recibe las peticiones en nombre de los servidores. Ejemplos: Nginx, HAProxy.</li>
+	<li><strong>Caché y CDN:</strong> acercan el contenido al usuario.</li>
+</ul>
+<h2>3. Otras arquitecturas</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Arquitectura</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Monolítica</strong></td><td>Una sola unidad de despliegue</td></tr>
+		<tr><td><strong>SOA</strong></td><td>Servicios reutilizables con contratos. Suele usar un bus (<strong>ESB</strong>)</td></tr>
+		<tr><td><strong>Microservicios</strong></td><td>Servicios pequeños, independientes, cada uno con sus datos</td></tr>
+		<tr><td><strong>Dirigida por eventos</strong></td><td>Productores y consumidores desacoplados. Kafka, RabbitMQ</td></tr>
+		<tr><td><strong><em>Serverless</em></strong></td><td>Funciones que ejecuta el proveedor bajo demanda</td></tr>
+		<tr><td><strong>Hexagonal</strong></td><td>El dominio aislado mediante puertos y adaptadores</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Principios de SOA:</strong> contrato estandarizado, bajo acoplamiento, abstracción, reutilización, autonomía, sin estado, localizables y componibles.</p>
+<h2>4. Servicios web</h2>
+<p>Un servicio web permite que dos aplicaciones intercambien datos por la red, sin importar su lenguaje ni plataforma.</p>
+<h3>4.1. Servicios SOAP</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Estándar</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SOAP</strong></td><td><strong>Protocolo</strong> de mensajes en XML</td></tr>
+		<tr><td><strong>WSDL</strong></td><td><strong>Describe</strong> el servicio: operaciones, tipos y dirección</td></tr>
+		<tr><td><strong>UDDI</strong></td><td><strong>Directorio</strong> para publicar y localizar servicios (en desuso)</td></tr>
+		<tr><td><strong>WS-Security</strong></td><td>Firma, cifrado y autenticación en el mensaje</td></tr>
+		<tr><td>WS-BPEL</td><td>Orquestación de procesos</td></tr>
+		<tr><td>MTOM</td><td>Envío eficiente de adjuntos binarios</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Estructura de un mensaje: <strong><em>Envelope</em></strong> (sobre, obligatorio), <strong><em>Header</em></strong> (cabecera, opcional) y <strong><em>Body</em></strong> (cuerpo, obligatorio), que puede incluir <strong><em>Fault</em></strong> (errores).</p>
+<div class="center-horizontal">
+<pre><code class="language-xml">
+&lt;soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope"&gt;
+  &lt;soap:Header/&gt;
+  &lt;soap:Body&gt;
+    &lt;ConsultarExpediente xmlns="http://ejemplo.gob.es/exp"&gt;
+      &lt;numero&gt;2026-00123&lt;/numero&gt;
+    &lt;/ConsultarExpediente&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</code></pre>
+</div>
+<p>El espacio de nombres anterior es el de SOAP 1.2. El de la versión 1.1 es <code>http://schemas.xmlsoap.org/soap/envelope/</code>.</p>
+<p>Las partes de un documento <strong>WSDL 1.1</strong> son <code>types</code>, <code>message</code>, <code>portType</code> (operaciones), <code>binding</code> (protocolo) y <code>service</code> (dirección).</p>
+<h3>4.2. Servicios REST</h3>
+<p><strong>REST</strong> es un <strong>estilo de arquitectura</strong>, no un protocolo. Lo definió <strong>Roy Fielding en 2000</strong>.</p>
+<p><strong>Restricciones:</strong> cliente-servidor, <strong>sin estado</strong>, cacheable, interfaz uniforme, sistema en capas y código bajo demanda (opcional).</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Método</th><th scope="col">Acción</th><th scope="col">¿Seguro?</th><th scope="col">¿Idempotente?</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>GET</strong></td><td>Leer</td><td>Sí</td><td>Sí</td></tr>
+		<tr><td><strong>POST</strong></td><td>Crear</td><td>No</td><td><strong>No</strong></td></tr>
+		<tr><td><strong>PUT</strong></td><td>Reemplazar entero</td><td>No</td><td><strong>Sí</strong></td></tr>
+		<tr><td><strong>PATCH</strong></td><td>Modificar en parte</td><td>No</td><td>No se garantiza</td></tr>
+		<tr><td><strong>DELETE</strong></td><td>Borrar</td><td>No</td><td>Sí</td></tr>
+		<tr><td>HEAD</td><td>Como GET, sin cuerpo</td><td>Sí</td><td>Sí</td></tr>
+		<tr><td>OPTIONS</td><td>Métodos admitidos</td><td>Sí</td><td>Sí</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Idempotente:</strong> repetir la petición tiene el mismo efecto que hacerla una vez. <strong>Seguro:</strong> no modifica el recurso.</p>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+GET    /api/expedientes           lista de expedientes
+GET    /api/expedientes/123       un expediente
+POST   /api/expedientes           crea uno (201 Created)
+PUT    /api/expedientes/123       lo reemplaza
+DELETE /api/expedientes/123       lo borra (204 No Content)
+</code></pre>
+</div>
+<ul>
+	<li><strong>HATEOAS:</strong> la respuesta incluye enlaces a las acciones posibles.</li>
+	<li><strong>Modelo de madurez de Richardson:</strong> nivel 0 (un solo punto de acceso), 1 (recursos), 2 (verbos HTTP) y 3 (HATEOAS).</li>
+	<li><strong>OpenAPI</strong> (antes Swagger) describe la API en YAML o JSON.</li>
+</ul>
+<h3>4.3. SOAP frente a REST</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">SOAP</th><th scope="col">REST</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Naturaleza</td><td>Protocolo</td><td>Estilo de arquitectura</td></tr>
+		<tr><td>Formato</td><td>Solo XML</td><td>JSON, XML, otros</td></tr>
+		<tr><td>Transporte</td><td>HTTP, SMTP, JMS...</td><td>HTTP habitualmente</td></tr>
+		<tr><td>Contrato</td><td>WSDL</td><td>OpenAPI (opcional)</td></tr>
+		<tr><td>Seguridad</td><td>WS-Security, TLS</td><td>TLS, OAuth 2.0, JWT</td></tr>
+		<tr><td>Uso típico</td><td>Integraciones formales, como la intermediación de datos</td><td>API web y móviles</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>4.4. Otras tecnologías</h3>
+<ul>
+	<li><strong>GraphQL:</strong> el cliente pide exactamente los campos que necesita, en un único punto de acceso.</li>
+	<li><strong>gRPC:</strong> llamadas remotas sobre <strong>HTTP/2</strong> con <strong>Protocol Buffers</strong> (binario).</li>
+	<li><strong>WebSocket:</strong> canal bidireccional permanente.</li>
+	<li><strong><em>Webhook</em>:</strong> el servidor avisa al cliente con una petición HTTP cuando ocurre algo.</li>
+</ul>
+<h3>4.5. Seguridad de las API</h3>
+<ul>
+	<li><strong>OAuth 2.0:</strong> <strong>autorización</strong> delegada, con <em>tokens</em> de acceso.</li>
+	<li><strong>OpenID Connect:</strong> añade <strong>autenticación</strong> sobre OAuth 2.0.</li>
+	<li><strong>SAML 2.0:</strong> intercambio de aserciones en XML para inicio de sesión único.</li>
+	<li><strong>JWT:</strong> <em>token</em> con tres partes separadas por puntos: <strong>cabecera, contenido y firma</strong>. Va codificado en Base64URL, <strong>no cifrado</strong>.</li>
+	<li><strong><em>API gateway</em>:</strong> punto de entrada único que autentica, limita y encamina.</li>
+</ul>
+<h2>Repaso rápido</h2>
+<ul>
+	<li><em>Layer</em>: lógica. <em>Tier</em>: física.</li>
+	<li>SOAP transporta, WSDL describe y UDDI localiza.</li>
+	<li>REST no guarda estado entre peticiones.</li>
+	<li>PUT es idempotente y POST, no.</li>
+	<li>OAuth autoriza; OpenID Connect autentica.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://ics.uci.edu/~fielding/pubs/dissertation/top.htm" target="_blank" rel="noopener">Roy Fielding: tesis sobre REST</a></li>
+	<li><a href="https://www.w3.org/TR/soap12/" target="_blank" rel="noopener">W3C: SOAP 1.2</a></li>
+	<li><a href="https://www.w3.org/TR/wsdl.html" target="_blank" rel="noopener">W3C: WSDL 1.1</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110: semántica de HTTP</a></li>
+	<li><a href="https://spec.openapis.org/oas/latest.html" target="_blank" rel="noopener">OpenAPI Specification</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

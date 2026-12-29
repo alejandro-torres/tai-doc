@@ -1,0 +1,212 @@
+<h1 class="title">Seguridad en redes, VPN y protección perimetral</h1>
+
+<p><strong>Bloque IV · Tema 9.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario.</div>
+
+<h2>1. Seguridad perimetral</h2>
+<h3>1.1. Cortafuegos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Qué analiza</th><th scope="col">Capas</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Filtrado de paquetes</strong> (sin estado)</td><td>Cabeceras: IP, puerto y protocolo</td><td>3 y 4</td></tr>
+		<tr><td><strong>Con estado (<em>stateful</em>)</strong></td><td>Además, el estado de la conexión</td><td>3 y 4</td></tr>
+		<tr><td><strong>De aplicación o proxy</strong></td><td>El contenido</td><td>7</td></tr>
+		<tr><td><strong>Nueva generación (NGFW)</strong></td><td>Aplicaciones, usuarios, IPS e inspección TLS</td><td>Hasta la 7</td></tr>
+		<tr><td><strong>WAF</strong></td><td>Tráfico <strong>web</strong>: inyección SQL, XSS</td><td>7</td></tr>
+		<tr><td><strong>UTM</strong></td><td>Varias funciones en un equipo</td><td></td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Política restrictiva:</strong> se deniega todo salvo lo permitido (la <strong>recomendada</strong>). <strong>Permisiva:</strong> al revés.</li>
+	<li>Las reglas se evalúan <strong>en orden</strong> y se aplica la primera que coincide, en la mayoría de productos.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+# iptables: denegar por defecto y permitir solo lo necesario
+iptables -P INPUT DROP
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+iptables -A INPUT -p tcp -s 192.168.10.0/24 --dport 22 -j ACCEPT
+</code></pre>
+</div>
+<ul>
+	<li><strong>Tablas de iptables:</strong> <code>filter</code> (por defecto), <code>nat</code>, <code>mangle</code>, <code>raw</code> y <code>security</code>.</li>
+	<li><strong>Cadenas:</strong> INPUT, OUTPUT, FORWARD, PREROUTING y POSTROUTING.</li>
+	<li><strong>DROP</strong> descarta sin avisar. <strong>REJECT</strong> responde con un error.</li>
+</ul>
+<h3>1.2. Arquitecturas</h3>
+<ul>
+	<li><strong>DMZ (zona desmilitarizada):</strong> subred aislada para los servicios que se publican en Internet, como la web o el correo. Desde ella no se debe poder iniciar conexión libre a la red interna.</li>
+	<li><strong><em>Host</em> bastión:</strong> equipo expuesto y muy protegido.</li>
+	<li><strong><em>Dual-homed</em>:</strong> equipo con dos tarjetas entre dos redes.</li>
+	<li><strong><em>Screened subnet</em>:</strong> DMZ entre dos cortafuegos (o uno con tres interfaces).</li>
+</ul>
+<h3>1.3. Detección y prevención</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col"><strong>IDS</strong></th><th scope="col"><strong>IPS</strong></th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Acción</td><td><strong>Detecta y avisa</strong></td><td><strong>Detecta y bloquea</strong></td></tr>
+		<tr><td>Ubicación</td><td>Fuera del flujo (copia del tráfico)</td><td><strong>En línea</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>NIDS:</strong> de red (Snort, Suricata, Zeek). <strong>HIDS:</strong> de equipo (Wazuh, OSSEC).</li>
+	<li><strong>Métodos:</strong> por <strong>firmas</strong> (ataques conocidos) o por <strong>anomalías</strong> (también desconocidos, con más falsos positivos).</li>
+	<li><strong>Falso positivo:</strong> alerta sin ataque. <strong>Falso negativo:</strong> ataque sin alerta. Es el más peligroso.</li>
+</ul>
+<h3>1.4. Otros elementos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Elemento</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SIEM</strong></td><td>Centraliza y <strong>correlaciona</strong> registros. Splunk, QRadar, Sentinel, <strong>GLORIA</strong> (CCN)</td></tr>
+		<tr><td><strong>SOAR</strong></td><td>Automatiza la respuesta</td></tr>
+		<tr><td><strong>SOC</strong></td><td>Centro de operaciones de seguridad</td></tr>
+		<tr><td><strong>Proxy</strong></td><td>Intermediario de navegación: filtra y guarda en caché (Squid)</td></tr>
+		<tr><td><strong>Proxy inverso</strong></td><td>Protege y reparte la carga hacia los servidores</td></tr>
+		<tr><td><strong>NAC</strong></td><td>Comprueba el equipo antes de dejarle entrar en la red</td></tr>
+		<tr><td><strong><em>Honeypot</em></strong></td><td>Señuelo para estudiar atacantes</td></tr>
+		<tr><td><strong>DLP</strong></td><td>Evita la fuga de información</td></tr>
+		<tr><td>Diodo de datos</td><td>Flujo físico en un solo sentido</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Ataques de red</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ataque</th><th scope="col">Descripción</th><th scope="col">Defensa</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>ARP <em>spoofing</strong></em></td><td>Asociar la MAC del atacante a otra IP</td><td>Inspección dinámica de ARP</td></tr>
+		<tr><td><strong>MAC <em>flooding</strong></em></td><td>Llenar la tabla del conmutador</td><td>Seguridad de puerto</td></tr>
+		<tr><td><strong><em>VLAN hopping</em></strong></td><td>Saltar a otra VLAN</td><td>Desactivar troncales automáticos, cambiar la VLAN nativa</td></tr>
+		<tr><td><strong>DHCP <em>spoofing</strong></em></td><td>Servidor DHCP falso</td><td>DHCP <em>snooping</em></td></tr>
+		<tr><td><strong><em>SYN flood</em></strong></td><td>Agotar conexiones a medio abrir</td><td><strong>SYN cookies</strong></td></tr>
+		<tr><td><strong>DNS <em>spoofing</strong></em></td><td>Respuestas falsas</td><td>DNSSEC</td></tr>
+		<tr><td><strong>Amplificación</strong></td><td>Respuestas grandes hacia la víctima (DNS, NTP)</td><td>Filtrar direcciones de origen falsas</td></tr>
+		<tr><td><strong><em>Evil twin</em></strong></td><td>Punto de acceso Wi-Fi falso</td><td>802.1X con validación del certificado</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>3. Acceso remoto seguro</h2>
+<ul>
+	<li><strong>VPN</strong>, con <strong>autenticación multifactor</strong>.</li>
+	<li><strong>SSH con claves:</strong> sin contraseñas ni acceso directo de <em>root</em>.</li>
+	<li><strong>Servidor de salto (<em>bastion</em>)</strong> y <strong>PAM</strong> (gestión de cuentas con privilegios).</li>
+	<li><strong>ZTNA:</strong> acceso de confianza cero, por aplicación y no por red.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+ssh-keygen -t ed25519
+ssh-copy-id ana@servidor
+ssh -L 8080:interno:80 ana@servidor   # túnel: el 8080 local lleva al puerto 80 de "interno"
+</code></pre>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+# /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+AllowGroups administradores
+</code></pre>
+</div>
+<h2>4. Redes privadas virtuales</h2>
+<p>Una VPN crea un <strong>túnel cifrado</strong> sobre una red pública. Aporta confidencialidad, integridad y autenticación.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Une</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Acceso remoto</strong> (cliente a sitio)</td><td>Un usuario con la red</td></tr>
+		<tr><td><strong>Sitio a sitio</strong></td><td>Dos sedes</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>4.1. IPsec</h3>
+<p>Conjunto de protocolos de la <strong>capa de red</strong>.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Componente</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>AH</strong> (protocolo 51)</td><td>Autenticación e integridad. <strong>No cifra</strong>. Incompatible con NAT</td></tr>
+		<tr><td><strong>ESP</strong> (protocolo 50)</td><td><strong>Cifrado</strong>, integridad y autenticación</td></tr>
+		<tr><td><strong>IKE</strong> (UDP 500, y 4500 con NAT)</td><td>Negocia claves</td></tr>
+		<tr><td><strong>SA</strong></td><td>Asociación de seguridad. Es <strong>unidireccional</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modo</th><th scope="col">Qué protege</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Transporte</strong></td><td>Solo la <strong>carga útil</strong></td><td>Entre equipos</td></tr>
+		<tr><td><strong>Túnel</strong></td><td>Todo el paquete, con una <strong>cabecera IP nueva</strong></td><td>Entre sedes</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>4.2. Otras tecnologías</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Protocolo</th><th scope="col">Características</th><th scope="col">Puerto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>PPTP</strong></td><td>Inseguro, en desuso</td><td>TCP 1723</td></tr>
+		<tr><td><strong>L2TP</strong></td><td>No cifra por sí mismo. Se combina con IPsec</td><td>UDP 1701</td></tr>
+		<tr><td><strong>SSTP</strong></td><td>Microsoft, sobre TLS</td><td>TCP 443</td></tr>
+		<tr><td><strong>OpenVPN</strong></td><td>Sobre TLS, código abierto</td><td>UDP 1194</td></tr>
+		<tr><td><strong>WireGuard</strong></td><td>Moderno, ligero, en el núcleo Linux</td><td>UDP 51820 (habitual)</td></tr>
+		<tr><td><strong>VPN SSL/TLS</strong></td><td>Desde el navegador o un cliente</td><td>TCP 443</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong><em>Split tunneling</em>:</strong> solo parte del tráfico va por la VPN. Mejora el rendimiento y reduce el control.</p>
+<h2>5. Seguridad en el puesto del usuario</h2>
+<ul>
+	<li><strong>Antivirus</strong> (firmas), <strong>EDR</strong> (comportamiento y respuesta) y <strong>XDR</strong> (integra varias fuentes).</li>
+	<li><strong>Bastionado (<em>hardening</em>):</strong> quitar servicios y permisos innecesarios. Las guías CCN-STIC y CIS dan plantillas.</li>
+	<li><strong>Parches</strong> al día y lista de aplicaciones permitidas (AppLocker).</li>
+	<li><strong>Cifrado</strong> de disco y control de dispositivos USB.</li>
+	<li>Usuario <strong>sin privilegios</strong> de administrador.</li>
+	<li><strong>MFA y gestor de contraseñas.</strong> Las <strong><em>passkeys</em></strong> (FIDO2) resisten el <em>phishing</em>.</li>
+	<li><strong>MDM</strong> para móviles: cifrado, bloqueo y borrado remoto.</li>
+	<li><strong>Formación y concienciación.</strong></li>
+</ul>
+<p><strong>Segmentación:</strong> separar la red en VLAN o zonas limita el movimiento lateral. La <strong>microsegmentación</strong> la lleva a cada carga de trabajo.</p>
+<p><strong>Pruebas:</strong> el <strong>análisis de vulnerabilidades</strong> las localiza (Nessus, OpenVAS) y la <strong>prueba de penetración</strong> intenta explotarlas, siempre con autorización. Puede ser de caja negra, gris o blanca.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>IDS avisa; IPS bloquea.</li>
+	<li>DMZ: servicios públicos separados de la red interna.</li>
+	<li>AH no cifra; ESP, sí.</li>
+	<li>Modo túnel: cabecera IP nueva.</li>
+	<li>L2TP necesita IPsec para cifrar.</li>
+	<li>WAF protege aplicaciones web.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.ccn-cert.cni.es/es/guias.html" target="_blank" rel="noopener">CCN-CERT: guías</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc4301" target="_blank" rel="noopener">RFC 4301: arquitectura IPsec</a></li>
+	<li><a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener">NIST SP 800-207: confianza cero</a></li>
+	<li><a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final" target="_blank" rel="noopener">NIST SP 800-41: cortafuegos</a></li>
+	<li><a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

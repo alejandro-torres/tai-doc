@@ -1,0 +1,227 @@
+<h1 class="title">Modelado de datos y modelo relacional</h1>
+
+<p><strong>Bloque III · Tema 1.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Modelado de datos, metodologías y reglas. Entidades, atributos y relaciones. Diseño de bases de datos. Diseño lógico y físico. El modelo lógico relacional. Normalización.</div>
+
+<h2>1. Fases del diseño de una base de datos</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Fase</th><th scope="col">Resultado</th><th scope="col">¿Depende del SGBD?</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Análisis de requisitos</td><td>Qué datos hacen falta</td><td>No</td></tr>
+		<tr><td><strong>Diseño conceptual</strong></td><td>Modelo entidad/relación</td><td>No</td></tr>
+		<tr><td><strong>Diseño lógico</strong></td><td>Modelo relacional normalizado</td><td>Del <strong>tipo</strong> de SGBD</td></tr>
+		<tr><td><strong>Diseño físico</strong></td><td>Tablas, índices, particiones</td><td>Del <strong>producto</strong> concreto</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Modelo entidad/relación</h2>
+<p>Lo propuso <strong>Peter Chen en 1976</strong>. El modelo extendido (E/R-E) añade generalización, especialización y agregación.</p>
+<h3>2.1. Entidades</h3>
+<ul>
+	<li><strong>Entidad:</strong> objeto del mundo real sobre el que se guarda información. Se representa con un <strong>rectángulo</strong>.</li>
+	<li><strong>Entidad fuerte o regular:</strong> existe por sí misma.</li>
+	<li><strong>Entidad débil:</strong> depende de otra. Se representa con un <strong>rectángulo doble</strong>.
+	<ul>
+		<li><strong>Dependencia en existencia:</strong> si desaparece la fuerte, desaparece la débil.</li>
+		<li><strong>Dependencia en identificación:</strong> además, necesita la clave de la fuerte para identificarse.</li>
+	</ul>
+	</li>
+</ul>
+<h3>2.2. Atributos</h3>
+<p>Se representan con <strong>elipses</strong>.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Ejemplo</th><th scope="col">Representación habitual</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Simple o compuesto</td><td>Edad / dirección</td><td>Elipse / elipse con otras unidas</td></tr>
+		<tr><td>Monovaluado o <strong>multivaluado</strong></td><td>DNI / teléfonos</td><td>Elipse / <strong>elipse doble</strong></td></tr>
+		<tr><td><strong>Derivado</strong></td><td>Edad, a partir de la fecha de nacimiento</td><td><strong>Elipse discontinua</strong></td></tr>
+		<tr><td><strong>Identificador (clave)</strong></td><td>DNI</td><td>Nombre <strong>subrayado</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<p>El <strong>dominio</strong> es el conjunto de valores posibles de un atributo.</p>
+<h3>2.3. Relaciones</h3>
+<p>Asocian entidades y se representan con un <strong>rombo</strong>.</p>
+<ul>
+	<li><strong>Grado:</strong> número de entidades que participan. Unaria o <strong>reflexiva</strong> (1), <strong>binaria</strong> (2), ternaria (3).</li>
+	<li><strong>Tipo de correspondencia:</strong> 1:1, 1:N o N:M.</li>
+	<li><strong>Cardinalidad:</strong> número mínimo y máximo de ocurrencias, como (0,1), (1,1), (0,n) o (1,n).</li>
+	<li>Una relación puede tener <strong>atributos propios</strong>, sobre todo si es N:M.</li>
+</ul>
+<h3>2.4. Extensiones</h3>
+<p>La <strong>generalización</strong> va de los subtipos al supertipo; la <strong>especialización</strong>, al revés.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Restricción</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Total</strong></td><td>Toda ocurrencia del supertipo pertenece a algún subtipo</td></tr>
+		<tr><td><strong>Parcial</strong></td><td>Puede no pertenecer a ninguno</td></tr>
+		<tr><td><strong>Exclusiva (disjunta)</strong></td><td>Pertenece como máximo a un subtipo</td></tr>
+		<tr><td><strong>Solapada</strong></td><td>Puede pertenecer a varios</td></tr>
+	</tbody>
+</table>
+</div>
+<p>La <strong>agregación</strong> trata una relación con sus entidades como si fuera una entidad.</p>
+<h2>3. Modelo relacional</h2>
+<p>Lo definió <strong>Edgar F. Codd en 1970</strong>.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Término formal</th><th scope="col">Término común</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Relación</strong></td><td>Tabla</td></tr>
+		<tr><td><strong>Tupla</strong></td><td>Fila</td></tr>
+		<tr><td><strong>Atributo</strong></td><td>Columna</td></tr>
+		<tr><td><strong>Dominio</strong></td><td>Valores posibles</td></tr>
+		<tr><td><strong>Grado</strong></td><td>Número de <strong>columnas</strong></td></tr>
+		<tr><td><strong>Cardinalidad</strong></td><td>Número de <strong>filas</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<div class="alert alert-warning" role="note">«Cardinalidad» significa cosas distintas: en el modelo relacional es el número de filas; en el E/R, cuántas ocurrencias participan en una relación.</div>
+<p><strong>Propiedades de una relación:</strong> no hay tuplas repetidas, el orden de filas y columnas no importa, y cada celda tiene un valor atómico.</p>
+<h3>3.1. Claves</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Clave</th><th scope="col">Definición</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Superclave</strong></td><td>Conjunto de atributos que identifica cada tupla</td></tr>
+		<tr><td><strong>Candidata</strong></td><td>Superclave <strong>mínima</strong></td></tr>
+		<tr><td><strong>Primaria</strong></td><td>La candidata elegida</td></tr>
+		<tr><td><strong>Alternativa</strong></td><td>Las candidatas no elegidas</td></tr>
+		<tr><td><strong>Ajena (foránea)</strong></td><td>Atributos que referencian la clave candidata, normalmente la primaria, de otra tabla o de la misma</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.2. Reglas de integridad</h3>
+<ul>
+	<li><strong>De entidad:</strong> ningún atributo de la clave primaria puede ser <strong>nulo</strong>.</li>
+	<li><strong>Referencial:</strong> la clave ajena coincide con un valor de la clave referenciada o es nula.</li>
+	<li><strong>De dominio</strong> y de usuario: tipos, CHECK, NOT NULL, UNIQUE.</li>
+</ul>
+<p><strong>Acciones al borrar o actualizar:</strong> NO ACTION o RESTRICT (impide), <strong>CASCADE</strong> (propaga), <strong>SET NULL</strong> y <strong>SET DEFAULT</strong>.</p>
+<h3>3.3. Álgebra relacional</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Operador</th><th scope="col">Símbolo</th><th scope="col">Efecto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Selección</strong></td><td>σ</td><td>Filtra <strong>filas</strong></td></tr>
+		<tr><td><strong>Proyección</strong></td><td>π</td><td>Elige <strong>columnas</strong></td></tr>
+		<tr><td>Unión</td><td>∪</td><td>Filas de ambas (relaciones compatibles)</td></tr>
+		<tr><td>Diferencia</td><td>−</td><td>Filas que están en la primera y no en la segunda</td></tr>
+		<tr><td>Producto cartesiano</td><td>×</td><td>Todas las combinaciones</td></tr>
+		<tr><td>Intersección</td><td>∩</td><td>Filas comunes</td></tr>
+		<tr><td><strong>Reunión (<em>join</em>)</strong></td><td>⋈</td><td>Producto cartesiano con condición</td></tr>
+		<tr><td><strong>División</strong></td><td>÷</td><td>Elementos relacionados con <strong>todos</strong> los de otra relación</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Los cinco primeros son <strong>primitivos</strong> (junto al renombrado). Los demás se derivan de ellos. El <strong>cálculo relacional</strong> es declarativo; el álgebra, procedimental.</p>
+<h2>4. Paso del E/R al modelo relacional</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Elemento</th><th scope="col">Transformación</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Entidad</td><td>Tabla. El identificador pasa a clave primaria</td></tr>
+		<tr><td>Atributo multivaluado</td><td><strong>Tabla nueva</strong> con la clave de la entidad</td></tr>
+		<tr><td><strong>Relación N:M</strong></td><td><strong>Tabla nueva</strong>. Su clave primaria suele ser la unión de ambas claves</td></tr>
+		<tr><td><strong>Relación 1:N</strong></td><td>La clave del lado 1 <strong>se propaga</strong> al lado N como clave ajena</td></tr>
+		<tr><td>Relación 1:1</td><td>Se propaga una clave a la otra tabla (UNIQUE), según las cardinalidades</td></tr>
+		<tr><td>Entidad débil en identificación</td><td>Su clave incluye la de la entidad fuerte</td></tr>
+		<tr><td>Generalización</td><td>Una sola tabla, una por subtipo o supertipo más subtipos</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Ejemplo:</strong> un alumno se matricula en varias asignaturas, y cada asignatura tiene varios alumnos.</p>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+ALUMNO (dni, nombre)
+        ---
+ASIGNATURA (codigo, titulo)
+            ------
+MATRICULA (dni, codigo, curso, nota)
+           ------------------
+  dni    -&gt; ALUMNO
+  codigo -&gt; ASIGNATURA
+</code></pre>
+</div>
+<p>La clave incluye el curso porque un alumno puede repetir asignatura.</p>
+<h2>5. Normalización</h2>
+<p>Proceso que descompone tablas para eliminar <strong>redundancia</strong> y evitar <strong>anomalías de inserción, borrado y modificación</strong>.</p>
+<p><strong>Dependencia funcional (X → Y):</strong> a cada valor de X le corresponde un único valor de Y.</p>
+<ul>
+	<li><strong>Completa:</strong> Y depende de toda la clave, no de una parte.</li>
+	<li><strong>Transitiva:</strong> X → Y y Y → Z, luego X → Z.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Forma</th><th scope="col">Requisito</th><th scope="col">Elimina</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>1FN</strong></td><td>Todos los valores son <strong>atómicos</strong></td><td>Grupos repetitivos</td></tr>
+		<tr><td><strong>2FN</strong></td><td>1FN y los atributos no clave dependen de <strong>toda</strong> la clave</td><td>Dependencias <strong>parciales</strong></td></tr>
+		<tr><td><strong>3FN</strong></td><td>2FN y ningún atributo no clave depende de otro no clave</td><td>Dependencias <strong>transitivas</strong></td></tr>
+		<tr><td><strong>FNBC</strong> (Boyce-Codd)</td><td>Todo <strong>determinante es clave candidata</strong></td><td>Restos de la 3FN con claves solapadas</td></tr>
+		<tr><td><strong>4FN</strong></td><td>FNBC sin dependencias <strong>multivaluadas</strong> no triviales</td><td>Multivaluadas independientes</td></tr>
+		<tr><td><strong>5FN</strong></td><td>4FN sin dependencias <strong>de reunión</strong> no implicadas por las claves</td><td>Dependencias de reunión</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li>Si la clave primaria tiene <strong>un solo atributo</strong> y no hay otras claves candidatas compuestas, una tabla en 1FN ya está en 2FN.</li>
+	<li><strong>Desnormalizar</strong> es añadir redundancia de forma controlada para ganar rendimiento en las consultas.</li>
+</ul>
+<h3>5.1. Ejemplo</h3>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+Sin normalizar:
+PEDIDO (num, fecha, cod_cliente, nombre_cliente, {cod_prod, descripcion, cantidad})
+
+1FN: se elimina el grupo repetitivo
+PEDIDO (num, cod_prod, fecha, cod_cliente, nombre_cliente, descripcion, cantidad)
+Clave: num + cod_prod
+
+2FN: fecha y cliente dependen solo de num; descripcion, solo de cod_prod
+PEDIDO   (num, fecha, cod_cliente, nombre_cliente)
+PRODUCTO (cod_prod, descripcion)
+LINEA    (num, cod_prod, cantidad)
+
+3FN: nombre_cliente depende de cod_cliente, que no es clave
+PEDIDO   (num, fecha, cod_cliente)
+CLIENTE  (cod_cliente, nombre_cliente)
+PRODUCTO (cod_prod, descripcion)
+LINEA    (num, cod_prod, cantidad)
+</code></pre>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>E/R: Chen, 1976. Relacional: Codd, 1970.</li>
+	<li>Grado: columnas. Cardinalidad: filas.</li>
+	<li>N:M genera tabla; 1:N propaga la clave al lado N.</li>
+	<li>1FN: atómicos. 2FN: toda la clave. 3FN: sin transitivas. FNBC: todo determinante es clave.</li>
+	<li>Selección filtra filas y proyección, columnas.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://dl.acm.org/doi/10.1145/362384.362685" target="_blank" rel="noopener">E. F. Codd, A Relational Model of Data for Large Shared Data Banks (1970)</a></li>
+	<li><a href="https://dl.acm.org/doi/10.1145/320434.320440" target="_blank" rel="noopener">P. Chen, The Entity-Relationship Model (1976)</a></li>
+	<li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">PostgreSQL: restricciones</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

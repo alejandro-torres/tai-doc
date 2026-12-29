@@ -1,0 +1,58 @@
+{
+    "pageContent": [
+        {
+            "text": "1. Administración del sistema operativo",
+            "content": "component-bloque-4-tema-01"
+        },
+        {
+            "text": "2. Bases de datos, copias y virtualización",
+            "content": "component-bloque-4-tema-02"
+        },
+        {
+            "text": "3. Correo, contenedores y nube",
+            "content": "component-bloque-4-tema-03"
+        },
+        {
+            "text": "4. Administración de redes locales",
+            "content": "component-bloque-4-tema-04"
+        },
+        {
+            "text": "5. Seguridad de los sistemas",
+            "content": "component-bloque-4-tema-05"
+        },
+        {
+            "text": "6. Comunicaciones y redes",
+            "content": "component-bloque-4-tema-06"
+        },
+        {
+            "text": "7. Modelos OSI y TCP/IP",
+            "content": "component-bloque-4-tema-07"
+        },
+        {
+            "text": "8. Internet, HTTP y TLS",
+            "content": "component-bloque-4-tema-08"
+        },
+        {
+            "text": "9. Seguridad en redes y VPN",
+            "content": "component-bloque-4-tema-09"
+        },
+        {
+            "text": "10. Redes locales",
+            "content": "component-bloque-4-tema-10"
+        }
+    ],
+    "links": [
+        {
+            "text": "Convocatoria BOE 2026",
+            "href": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+        },
+        {
+            "text": "RFC Editor",
+            "href": "https://www.rfc-editor.org/"
+        },
+        {
+            "text": "INCIBE",
+            "href": "https://www.incibe.es/"
+        }
+    ]
+}

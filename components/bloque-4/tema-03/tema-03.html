@@ -1,0 +1,230 @@
+<h1 class="title">Correo, contenedores y computación en la nube</h1>
+
+<p><strong>Bloque IV · Tema 3.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.</div>
+
+<h2>1. Correo electrónico</h2>
+<h3>1.1. Componentes</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Agente</th><th scope="col">Función</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>MUA</strong></td><td>Programa del usuario</td><td>Outlook, Thunderbird</td></tr>
+		<tr><td><strong>MSA</strong></td><td>Recibe el correo del usuario y lo valida</td><td>Suele ir con el MTA</td></tr>
+		<tr><td><strong>MTA</strong></td><td>Transfiere correo entre servidores</td><td><strong>Postfix</strong>, Sendmail, Exim, Exchange</td></tr>
+		<tr><td><strong>MDA</strong></td><td>Lo entrega en el buzón</td><td>Dovecot, Procmail</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.2. Protocolos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Protocolo</th><th scope="col">Función</th><th scope="col">Puerto</th><th scope="col">Puerto seguro</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SMTP</strong></td><td><strong>Enviar</strong> y transferir</td><td><strong>25</strong> (entre servidores), <strong>587</strong> (envío del cliente con STARTTLS)</td><td><strong>465</strong> (TLS implícito)</td></tr>
+		<tr><td><strong>POP3</strong></td><td>Recibir. Descarga los mensajes y, por defecto, los borra del servidor</td><td><strong>110</strong></td><td><strong>995</strong></td></tr>
+		<tr><td><strong>IMAP4</strong></td><td>Recibir. Los mensajes <strong>permanecen</strong> en el servidor y se sincronizan</td><td><strong>143</strong></td><td><strong>993</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+S: 220 correo.ejemplo.es ESMTP
+C: EHLO cliente.ejemplo.es
+S: 250 correo.ejemplo.es
+C: MAIL FROM:&lt;ana@ejemplo.es&gt;
+S: 250 OK
+C: RCPT TO:&lt;luis@destino.es&gt;
+S: 250 OK
+C: DATA
+S: 354 Termina con una línea que solo tenga un punto
+C: Subject: Prueba
+C:
+C: Hola
+C: .
+S: 250 Aceptado
+C: QUIT
+</code></pre>
+</div>
+<ul>
+	<li><strong>MIME</strong> permite adjuntos y caracteres no ASCII. <strong>S/MIME</strong> y <strong>OpenPGP</strong> firman y cifran mensajes.</li>
+	<li><strong>Códigos SMTP:</strong> 2xx correcto, 3xx falta información, <strong>4xx error temporal</strong> y <strong>5xx error permanente</strong>.</li>
+	<li>El <strong>registro MX</strong> del DNS indica qué servidor recibe el correo de un dominio. Se usa antes el de <strong>menor</strong> número de preferencia.</li>
+</ul>
+<h3>1.3. Protección</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Mecanismo</th><th scope="col">Qué hace</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SPF</strong></td><td>Registro TXT con los <strong>servidores autorizados</strong> a enviar</td></tr>
+		<tr><td><strong>DKIM</strong></td><td><strong>Firma</strong> el mensaje con una clave cuya parte pública está en el DNS</td></tr>
+		<tr><td><strong>DMARC</strong></td><td>Indica qué hacer si fallan SPF y DKIM: <code>none</code>, <code>quarantine</code> o <code>reject</code></td></tr>
+		<tr><td>Listas negras (DNSBL) y listas grises</td><td>Filtran remitentes</td></tr>
+		<tr><td>MTA-STS y DANE</td><td>Exigen TLS entre servidores</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>2. Contenedores</h2>
+<p>Un contenedor empaqueta una aplicación con sus dependencias y <strong>comparte el núcleo</strong> del sistema anfitrión. En Linux se basa en <strong><em>namespaces</em></strong> (aislamiento) y <strong><em>cgroups</em></strong> (límites de recursos).</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">Máquina virtual</th><th scope="col">Contenedor</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Incluye</td><td>Sistema operativo completo</td><td>Aplicación y dependencias</td></tr>
+		<tr><td>Tamaño</td><td>GB</td><td>MB</td></tr>
+		<tr><td>Arranque</td><td>Minutos o segundos</td><td>Segundos o menos</td></tr>
+		<tr><td>Aislamiento</td><td>Mayor</td><td>Menor</td></tr>
+		<tr><td>Núcleo</td><td>Propio</td><td><strong>Compartido</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.1. Docker</h3>
+<ul>
+	<li><strong>Imagen:</strong> plantilla de solo lectura, formada por capas. <strong>Contenedor:</strong> imagen en ejecución.</li>
+	<li><strong><em>Dockerfile</em>:</strong> instrucciones para crear la imagen. <strong>Registro:</strong> almacén de imágenes (Docker Hub).</li>
+	<li><strong>Volumen:</strong> datos que persisten al borrar el contenedor.</li>
+	<li><strong>Docker Compose:</strong> varios contenedores definidos en un YAML.</li>
+	<li><strong>OCI:</strong> estándar abierto de imágenes y ejecución. Alternativas: <strong>Podman</strong> (sin demonio), containerd, CRI-O.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY target/app.jar app.jar
+EXPOSE 8080
+USER 1000
+ENTRYPOINT ["java", "-jar", "app.jar"]
+</code></pre>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+docker build -t mi-app:1.0 .
+docker run -d --name app -p 80:8080 mi-app:1.0   # puerto 80 del anfitrión al 8080 del contenedor
+docker ps -a
+docker logs -f app
+docker exec -it app sh
+</code></pre>
+</div>
+<h3>2.2. Kubernetes</h3>
+<p>Orquestador de contenedores creado por Google y mantenido por la <strong>CNCF</strong>.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Plano de control</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>kube-apiserver</strong></td><td>Punto de entrada</td></tr>
+		<tr><td><strong>etcd</strong></td><td>Base de datos clave-valor con el estado</td></tr>
+		<tr><td>kube-scheduler</td><td>Decide en qué nodo va cada <em>pod</em></td></tr>
+		<tr><td>kube-controller-manager</td><td>Mantiene el estado deseado</td></tr>
+	</tbody>
+</table>
+</div>
+<p>En cada <strong>nodo</strong> hay un <code>kubelet</code>, <code>kube-proxy</code> (opcional en algunas redes) y el motor de contenedores.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Objeto</th><th scope="col">Descripción</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong><em>Pod</em></strong></td><td>Unidad mínima: uno o más contenedores que comparten red</td></tr>
+		<tr><td><strong>Deployment</strong></td><td>Gestiona réplicas y actualizaciones</td></tr>
+		<tr><td><strong>Service</strong></td><td>Dirección estable para un conjunto de <em>pods</em></td></tr>
+		<tr><td><strong>Ingress</strong></td><td>Acceso HTTP desde el exterior</td></tr>
+		<tr><td>ConfigMap y Secret</td><td>Configuración y datos sensibles</td></tr>
+		<tr><td>StatefulSet</td><td>Aplicaciones con estado</td></tr>
+		<tr><td>DaemonSet</td><td>Un <em>pod</em> en cada nodo</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Otros: <strong>Helm</strong> (paquetes), <strong>OpenShift</strong> (plataforma de Red Hat) y Docker Swarm.</p>
+<h3>2.3. Microservicios</h3>
+<p>La aplicación se divide en servicios pequeños que se despliegan por separado y se comunican por API o mensajes.</p>
+<ul>
+	<li><strong>Ventajas:</strong> escalado y despliegue independientes, libertad tecnológica, aislamiento de fallos.</li>
+	<li><strong>Inconvenientes:</strong> complejidad, latencia, consistencia de datos y observabilidad.</li>
+	<li><strong>Patrones:</strong> <em>API gateway</em>, descubrimiento de servicios, <strong><em>circuit breaker</em></strong> (corta las llamadas a un servicio que falla), <strong>Saga</strong> (transacciones distribuidas) y malla de servicios (Istio).</li>
+</ul>
+<h2>3. Computación en la nube</h2>
+<p>Según el <strong>NIST (SP 800-145)</strong>, es un modelo de acceso por red, ubicuo y bajo demanda, a recursos compartidos que se aprovisionan rápidamente y con mínimo esfuerzo.</p>
+<p><strong>5 características esenciales:</strong></p>
+<ol>
+	<li>Autoservicio bajo demanda.</li>
+	<li>Acceso amplio por red.</li>
+	<li>Agrupación de recursos.</li>
+	<li>Elasticidad rápida.</li>
+	<li>Servicio medido.</li>
+</ol>
+<h3>3.1. Modelos de servicio</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo</th><th scope="col">El cliente gestiona</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>IaaS</strong></td><td>Sistema operativo, <em>middleware</em>, aplicaciones y datos</td><td>Amazon EC2, Azure Virtual Machines, Google Compute Engine</td></tr>
+		<tr><td><strong>PaaS</strong></td><td>Aplicaciones y datos</td><td>Google App Engine, Azure App Service, Heroku</td></tr>
+		<tr><td><strong>SaaS</strong></td><td>Sus datos, usuarios y configuración</td><td>Microsoft 365, Gmail, Salesforce</td></tr>
+	</tbody>
+</table>
+</div>
+<p>En <strong>FaaS</strong> (<em>serverless</em>), el cliente solo aporta funciones: AWS Lambda, Azure Functions.</p>
+<p><strong>Responsabilidad compartida:</strong> el proveedor asegura la infraestructura <strong>de</strong> la nube; el cliente, lo que pone <strong>en</strong> la nube. El cliente siempre responde de sus <strong>datos y accesos</strong>.</p>
+<h3>3.2. Modelos de despliegue</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo</th><th scope="col">Descripción</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Pública</strong></td><td>Infraestructura de un proveedor para el público general</td></tr>
+		<tr><td><strong>Privada</strong></td><td>Uso exclusivo de una organización, en su sede o en la de un tercero</td></tr>
+		<tr><td><strong>Comunitaria</strong></td><td>Compartida por organizaciones con intereses comunes</td></tr>
+		<tr><td><strong>Híbrida</strong></td><td>Dos o más nubes distintas unidas por tecnología que permite mover datos y aplicaciones</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Multinube</strong> es usar varios proveedores a la vez. En la Administración, <strong>NubeSARA</strong> es la nube privada para organismos públicos.</p>
+<h3>3.3. Ventajas y riesgos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ventajas</th><th scope="col">Riesgos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Pago por uso (de inversión a gasto corriente)</td><td>Dependencia del proveedor (<strong><em>vendor lock-in</em></strong>)</td></tr>
+		<tr><td>Escalabilidad</td><td>Ubicación y soberanía de los datos</td></tr>
+		<tr><td>Alta disponibilidad</td><td>Costes imprevistos</td></tr>
+		<tr><td>Despliegue rápido</td><td>Dependencia de la conexión</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>En el sector público</strong> el proveedor debe cumplir el <strong>ENS</strong> (medida op.nub.1) y el <strong>RGPD</strong>, incluidas las normas sobre transferencias internacionales. La guía <strong>CCN-STIC 823</strong> trata la seguridad en la nube.</p>
+<p><strong><em>Edge computing</em>:</strong> procesa los datos cerca de donde se generan, para reducir la latencia.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>SMTP envía; POP3 e IMAP reciben.</li>
+	<li>25, 587 y 465: SMTP. 110 y 995: POP3. 143 y 993: IMAP.</li>
+	<li>SPF: servidores. DKIM: firma. DMARC: política.</li>
+	<li>Un contenedor comparte el núcleo; una máquina virtual tiene el suyo.</li>
+	<li>NIST: 5 características, 3 modelos de servicio y 4 de despliegue.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener">NIST SP 800-145</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc5321" target="_blank" rel="noopener">RFC 5321: SMTP</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc9051" target="_blank" rel="noopener">RFC 9051: IMAP</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc8314" target="_blank" rel="noopener">RFC 8314: TLS en el correo</a></li>
+	<li><a href="https://docs.docker.com/" target="_blank" rel="noopener">Documentación de Docker</a></li>
+	<li><a href="https://kubernetes.io/es/docs/home/" target="_blank" rel="noopener">Documentación de Kubernetes</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

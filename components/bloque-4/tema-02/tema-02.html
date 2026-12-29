@@ -1,0 +1,191 @@
+<h1 class="title">Bases de datos, almacenamiento, copias y virtualización</h1>
+
+<p><strong>Bloque IV · Tema 2.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.</div>
+
+<h2>1. Administración de bases de datos</h2>
+<h3>1.1. Funciones del administrador (DBA)</h3>
+<p>Instalar y actualizar el SGBD, crear esquemas, gestionar usuarios y permisos, vigilar y ajustar el rendimiento, hacer copias y restaurarlas, garantizar la disponibilidad y planificar la capacidad.</p>
+<h3>1.2. Estructura de Oracle</h3>
+<ul>
+	<li><strong>Base de datos:</strong> ficheros de datos, de control y de <em>redo log</em>.</li>
+	<li><strong>Instancia:</strong> memoria (<strong>SGA</strong>, compartida, y <strong>PGA</strong>, privada) y procesos de fondo (DBWn, LGWR, CKPT, SMON, PMON).</li>
+	<li><strong>Estructura lógica:</strong> <em>tablespace</em> → segmento → extensión → bloque.</li>
+	<li><strong>Arranque:</strong> NOMOUNT (instancia), MOUNT (fichero de control) y OPEN (ficheros de datos).</li>
+</ul>
+<h3>1.3. Rendimiento</h3>
+<ul>
+	<li><strong>Índices:</strong> aceleran las lecturas y penalizan las escrituras. Tipos: árbol B, <em>bitmap</em> (pocos valores distintos) y <em>hash</em>.</li>
+	<li><strong>Índice agrupado (<em>clustered</em>):</strong> ordena físicamente la tabla. Solo puede haber <strong>uno</strong> por tabla.</li>
+	<li><strong>Plan de ejecución:</strong> <code>EXPLAIN</code>. Conviene evitar recorridos completos innecesarios.</li>
+	<li><strong>Particionado:</strong> por rango, lista o <em>hash</em>.</li>
+	<li><strong>Estadísticas</strong> actualizadas para el optimizador.</li>
+</ul>
+<h3>1.4. Alta disponibilidad</h3>
+<ul>
+	<li><strong>Replicación</strong> síncrona (sin pérdida, más latencia) o asíncrona.</li>
+	<li><strong>Clúster:</strong> Oracle RAC, SQL Server Always On.</li>
+	<li><strong>Base en espera (<em>standby</em>):</strong> Oracle Data Guard, réplicas de PostgreSQL.</li>
+</ul>
+<h2>2. Sistemas de almacenamiento</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col"><strong>DAS</strong></th><th scope="col"><strong>NAS</strong></th><th scope="col"><strong>SAN</strong></th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Conexión</td><td>Directa al servidor</td><td>Red local (LAN)</td><td>Red <strong>dedicada</strong></td></tr>
+		<tr><td>Acceso</td><td>Bloques</td><td><strong>Ficheros</strong></td><td><strong>Bloques</strong></td></tr>
+		<tr><td>Protocolos</td><td>SATA, SAS, NVMe</td><td><strong>NFS, SMB/CIFS</strong></td><td><strong>Fibre Channel, iSCSI, FCoE, NVMe-oF</strong></td></tr>
+		<tr><td>Coste</td><td>Bajo</td><td>Medio</td><td>Alto</td></tr>
+		<tr><td>Uso</td><td>Un servidor</td><td>Compartir ficheros</td><td>Bases de datos, virtualización</td></tr>
+	</tbody>
+</table>
+</div>
+<p>El <strong>almacenamiento de objetos</strong> guarda datos con metadatos e identificador, y se accede por HTTP (API S3). Es muy escalable.</p>
+<ul>
+	<li><strong>LUN:</strong> unidad lógica que la cabina presenta a un servidor.</li>
+	<li><strong><em>Zoning</em>:</strong> separa el tráfico en los conmutadores de fibra. <strong>LUN <em>masking</em>:</strong> limita qué servidor ve cada LUN.</li>
+	<li><strong>WWN:</strong> identificador único en Fibre Channel. <strong>IQN:</strong> nombre en iSCSI (puerto <strong>3260</strong>).</li>
+	<li><strong>Aprovisionamiento ligero (<em>thin</em>):</strong> asigna el espacio según se usa.</li>
+	<li><strong>Deduplicación:</strong> elimina bloques repetidos.</li>
+	<li><strong>Instantánea (<em>snapshot</em>):</strong> imagen en un momento dado. No sustituye a la copia.</li>
+	<li><strong>Niveles (<em>tiering</em>):</strong> mueve los datos según su uso.</li>
+</ul>
+<p>Los niveles RAID se estudian en el <strong>tema 2 del Bloque II</strong>.</p>
+<h2>3. Copias de seguridad</h2>
+<h3>3.1. Tipos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Qué copia</th><th scope="col">Restauración</th><th scope="col">Bit de archivo</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Completa</strong></td><td>Todo</td><td>Solo la última completa</td><td>Lo borra</td></tr>
+		<tr><td><strong>Diferencial</strong></td><td>Lo cambiado desde la <strong>última completa</strong></td><td>Completa + <strong>última</strong> diferencial</td><td>No lo borra</td></tr>
+		<tr><td><strong>Incremental</strong></td><td>Lo cambiado desde la <strong>última copia</strong> de cualquier tipo</td><td>Completa + <strong>todas</strong> las incrementales</td><td>Lo borra</td></tr>
+		<tr><td>Sintética</td><td>Construye una completa a partir de las anteriores</td><td>Como una completa</td><td></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Ejemplo:</strong> completa el domingo y fallo el jueves por la mañana, con copias nocturnas.</p>
+<ul>
+	<li>Con incrementales: domingo + lunes + martes + miércoles.</li>
+	<li>Con diferenciales: domingo + miércoles.</li>
+</ul>
+<h3>3.2. Estrategia</h3>
+<ul>
+	<li><strong>Regla 3-2-1:</strong> 3 copias, en 2 soportes distintos y 1 fuera de la sede. La versión <strong>3-2-1-1-0</strong> añade una copia <strong>inmutable o sin conexión</strong> y cero errores en la verificación.</li>
+	<li><strong>Abuelo-padre-hijo (GFS):</strong> rotación mensual, semanal y diaria.</li>
+	<li><strong>RPO:</strong> cuántos <strong>datos</strong> se pueden perder. <strong>RTO:</strong> cuánto <strong>tiempo</strong> se puede estar sin servicio.</li>
+	<li>En caliente (con el sistema en marcha) o en frío (parado).</li>
+	<li><strong>Hay que probar las restauraciones.</strong></li>
+</ul>
+<h3>3.3. Bases de datos</h3>
+<ul>
+	<li><strong>Física:</strong> copia de los ficheros. <strong>Lógica:</strong> exportación de los datos.</li>
+	<li><strong>Recuperación a un momento concreto (PITR):</strong> copia base más los registros de transacciones.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+# PostgreSQL
+pg_dump -Fc -f empleados.dump empleados
+pg_restore -d empleados_nueva empleados.dump
+
+# MySQL
+mysqldump --single-transaction -u copia -p empleados &gt; empleados.sql
+
+# Ficheros con rsync: -a conserva atributos, --delete borra lo que ya no existe en el origen
+rsync -a --delete /srv/datos/ copia@servidor:/copias/datos/
+</code></pre>
+</div>
+<p>En SQL Server hay tres modelos de recuperación: <strong>simple</strong>, <strong>completo</strong> y optimizado para cargas masivas. Oracle usa <strong>RMAN</strong> y el modo <strong>ARCHIVELOG</strong> para las copias en caliente.</p>
+<p><strong>Productos de copia:</strong> Veeam, Commvault, Veritas NetBackup, Bacula y Amanda.</p>
+<h2>4. Virtualización de sistemas</h2>
+<p>Permite ejecutar varias máquinas virtuales sobre un mismo equipo físico. Ventajas: consolidación, ahorro, aislamiento, despliegue rápido y recuperación sencilla.</p>
+<h3>4.1. Hipervisores</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Dónde se ejecuta</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Tipo 1</strong> (nativo o <em>bare metal</em>)</td><td>Directamente sobre el <em>hardware</em></td><td><strong>VMware ESXi, Hyper-V, Xen, KVM</strong>, Proxmox VE (usa KVM)</td></tr>
+		<tr><td><strong>Tipo 2</strong> (alojado)</td><td>Sobre un sistema operativo</td><td><strong>VirtualBox</strong>, VMware Workstation</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>KVM</strong> forma parte del núcleo Linux, por lo que algunos textos discuten su clasificación. Lo habitual es considerarlo de tipo 1.</p>
+<h3>4.2. Técnicas</h3>
+<ul>
+	<li><strong>Virtualización completa:</strong> el sistema invitado no se modifica.</li>
+	<li><strong>Paravirtualización:</strong> el invitado sabe que está virtualizado y colabora con el hipervisor.</li>
+	<li><strong>Asistida por <em>hardware</em>:</strong> Intel <strong>VT-x</strong> y AMD <strong>AMD-V</strong>.</li>
+	<li><strong>Emulación:</strong> imita otro <em>hardware</em> (QEMU).</li>
+</ul>
+<h3>4.3. Funciones</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Función</th><th scope="col">Descripción</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Migración en caliente</strong></td><td>Mover una máquina entre servidores <strong>sin parar</strong> (vMotion, Live Migration)</td></tr>
+		<tr><td><strong>Alta disponibilidad</strong></td><td><strong>Reinicia</strong> las máquinas en otro servidor si falla el suyo</td></tr>
+		<tr><td><strong>Tolerancia a fallos</strong></td><td>Una copia sincronizada toma el relevo sin interrupción</td></tr>
+		<tr><td><strong>Reparto de carga</strong></td><td>DRS en VMware</td></tr>
+		<tr><td><em>Overcommitment</em></td><td>Asignar más recursos virtuales que físicos</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Formatos de disco:</strong> VMDK (VMware), VHD y VHDX (Hyper-V), QCOW2 (QEMU/KVM) y VDI (VirtualBox). <strong>OVF/OVA</strong> es el formato abierto de intercambio.</p>
+<h2>5. Virtualización de puestos de trabajo</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo</th><th scope="col">Funcionamiento</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>VDI</strong></td><td>Cada usuario tiene una <strong>máquina virtual</strong> en el centro de datos</td></tr>
+		<tr><td><strong>Escritorio basado en sesión</strong></td><td>Varios usuarios comparten un <strong>mismo servidor</strong> (RDS)</td></tr>
+		<tr><td><strong>Virtualización de aplicaciones</strong></td><td>La aplicación se publica o se aísla, sin instalarse (App-V, Citrix)</td></tr>
+		<tr><td><strong>DaaS</strong></td><td>Escritorio como servicio en la nube (Azure Virtual Desktop)</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Persistente:</strong> conserva los cambios del usuario. <strong>No persistente:</strong> vuelve al estado inicial al cerrar sesión.</li>
+	<li><strong>Imagen maestra (<em>golden image</em>):</strong> plantilla común.</li>
+	<li><strong>Cliente ligero:</strong> equipo mínimo que se conecta al escritorio remoto.</li>
+	<li><strong>Protocolos:</strong> <strong>RDP</strong> (Microsoft), ICA/HDX (Citrix), Blast y PCoIP (Omnissa Horizon, antes VMware).</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ventajas de VDI</th><th scope="col">Inconvenientes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Datos centralizados</td><td>Dependencia de la red</td></tr>
+		<tr><td>Despliegue y soporte sencillos</td><td>Inversión en servidores y licencias</td></tr>
+		<tr><td>Acceso desde cualquier equipo</td><td>«Tormenta de arranque» a primera hora</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>NAS sirve ficheros; SAN, bloques.</li>
+	<li>Incremental: rápida de hacer y lenta de restaurar. Diferencial: al revés.</li>
+	<li>RPO: datos. RTO: tiempo.</li>
+	<li>Hipervisor de tipo 1: sobre el <em>hardware</em>. Tipo 2: sobre un sistema operativo.</li>
+	<li>Un solo índice agrupado por tabla.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener">PostgreSQL: copias de seguridad</a></li>
+	<li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/" target="_blank" rel="noopener">Conceptos de Oracle Database</a></li>
+	<li><a href="https://www.snia.org/education/online-dictionary" target="_blank" rel="noopener">SNIA: diccionario de almacenamiento</a></li>
+	<li><a href="https://www.incibe.es/empresas" target="_blank" rel="noopener">INCIBE: copias de seguridad</a></li>
+	<li><a href="https://learn.microsoft.com/es-es/windows-server/virtualization/hyper-v/hyper-v-overview" target="_blank" rel="noopener">Hyper-V</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

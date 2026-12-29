@@ -1,0 +1,257 @@
+<h1 class="title">Aplicaciones web: HTML, CSS, XML y JavaScript</h1>
+
+<p><strong>Bloque III · Tema 7.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Aplicaciones web. Desarrollo web front-end y en servidor, multiplataforma y multidispositivo. Lenguajes: HTML, XML y sus derivaciones. Navegadores y lenguajes de programación web. Lenguajes de script.</div>
+
+<h2>1. Desarrollo web <em>front-end</em> y en servidor</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col"><em>Front-end</em> (cliente)</th><th scope="col"><em>Back-end</em> (servidor)</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Se ejecuta en</td><td>El navegador</td><td>El servidor</td></tr>
+		<tr><td>Lenguajes</td><td>HTML, CSS, JavaScript, TypeScript</td><td>Java, C#, PHP, Python, JavaScript (Node.js)</td></tr>
+		<tr><td><em>Frameworks</em></td><td>React, Angular, Vue</td><td>Spring, ASP.NET Core, Laravel, Django, Express</td></tr>
+		<tr><td>El usuario ve el código</td><td>Sí</td><td>No</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Tipos de aplicación:</strong></p>
+<ul>
+	<li><strong>Estática:</strong> ficheros que no cambian.</li>
+	<li><strong>Dinámica en servidor (SSR):</strong> el HTML se genera en cada petición.</li>
+	<li><strong>SPA</strong> (<em>Single Page Application</em>): una página que se actualiza con JavaScript.</li>
+	<li><strong>PWA</strong> (<em>Progressive Web App</em>): instalable y capaz de funcionar sin conexión, con <em>service workers</em> y manifiesto.</li>
+</ul>
+<p><strong>Multiplataforma:</strong> diseño web adaptable (<em>responsive</em>), aplicaciones híbridas (Ionic, Cordova), de compilación nativa o renderizado propio (React Native, Flutter, .NET MAUI) y de escritorio (Electron).</p>
+<h2>2. HTML5</h2>
+<p>Lenguaje de <strong>marcado</strong> que da estructura al contenido. Lo mantiene el <strong>WHATWG</strong> como estándar vivo.</p>
+<div class="center-horizontal">
+<pre><code class="language-html">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Solicitud&lt;/title&gt;
+    &lt;link rel="stylesheet" href="estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;&lt;nav&gt;&lt;a href="/"&gt;Inicio&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Solicitud&lt;/h1&gt;
+        &lt;form action="/solicitudes" method="post"&gt;
+            &lt;label for="correo"&gt;Correo&lt;/label&gt;
+            &lt;input type="email" id="correo" name="correo" required&gt;
+            &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;Contacto&lt;/footer&gt;
+    &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</div>
+<h3>2.1. Etiquetas</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Grupo</th><th scope="col">Etiquetas</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Semánticas</strong></td><td><code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>, <code>figure</code></td></tr>
+		<tr><td>Texto</td><td><code>h1</code> a <code>h6</code>, <code>p</code>, <code>strong</code>, <code>em</code>, <code>ul</code>, <code>ol</code>, <code>li</code>, <code>blockquote</code></td></tr>
+		<tr><td>Tablas</td><td><code>table</code>, <code>caption</code>, <code>thead</code>, <code>tbody</code>, <code>tr</code>, <code>th</code>, <code>td</code> (<code>colspan</code>, <code>rowspan</code>)</td></tr>
+		<tr><td>Formularios</td><td><code>form</code>, <code>input</code>, <code>select</code>, <code>textarea</code>, <code>label</code>, <code>fieldset</code>, <code>legend</code></td></tr>
+		<tr><td>Multimedia</td><td><code>img</code>, <code>audio</code>, <code>video</code>, <code>canvas</code>, <code>svg</code></td></tr>
+		<tr><td>Genéricas</td><td><code>div</code> (bloque), <code>span</code> (en línea)</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Tipos de <code>input</code> de HTML5:</strong> <code>email</code>, <code>url</code>, <code>number</code>, <code>range</code>, <code>date</code>, <code>color</code>, <code>search</code>, <code>tel</code>.</li>
+	<li><strong>Etiquetas vacías</strong> (sin cierre): <code>br</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>meta</code>, <code>link</code>.</li>
+	<li><strong>Scripts:</strong> <code>async</code> ejecuta en cuanto se descarga; <strong><code>defer</code></strong> espera a que se analice el documento y respeta el orden.</li>
+</ul>
+<h3>2.2. Almacenamiento en el navegador</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">Cookies</th><th scope="col"><code>sessionStorage</code></th><th scope="col"><code>localStorage</code></th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Capacidad</td><td>Unos 4 KB</td><td>Unos 5 MB</td><td>Unos 5 MB</td></tr>
+		<tr><td>Duración</td><td>La que se fije</td><td>Hasta cerrar la pestaña</td><td>Permanente</td></tr>
+		<tr><td>Se envía al servidor</td><td><strong>Sí, en cada petición</strong></td><td>No</td><td>No</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>3. CSS</h2>
+<p>Define la <strong>presentación</strong>. Hay tres formas de aplicarlo: en línea (<code>style</code>), interno (<code>&lt;style&gt;</code>) y externo (<code>&lt;link&gt;</code>).</p>
+<h3>3.1. Selectores y especificidad</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Selector</th><th scope="col">Ejemplo</th><th scope="col">Peso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Estilo en línea</td><td><code>style="..."</code></td><td>1-0-0-0</td></tr>
+		<tr><td><strong>Identificador</strong></td><td><code>#menu</code></td><td>0-1-0-0</td></tr>
+		<tr><td><strong>Clase</strong>, atributo, pseudoclase</td><td><code>.activo</code>, <code>[type]</code>, <code>:hover</code></td><td>0-0-1-0</td></tr>
+		<tr><td><strong>Etiqueta</strong>, pseudoelemento</td><td><code>p</code>, <code>::before</code></td><td>0-0-0-1</td></tr>
+	</tbody>
+</table>
+</div>
+<p><code>!important</code> prevalece sobre todo lo anterior. A igual especificidad, gana la <strong>última</strong> regla.</p>
+<p>Combinadores: <code>A B</code> (descendiente), <code>A &gt; B</code> (hijo directo), <code>A + B</code> (hermano siguiente) y <code>A ~ B</code> (hermanos posteriores).</p>
+<h3>3.2. Modelo de caja y maquetación</h3>
+<p>De dentro afuera: <strong>contenido, relleno (<code>padding</code>), borde (<code>border</code>) y margen (<code>margin</code>)</strong>. Con <code>box-sizing: border-box</code>, el ancho incluye relleno y borde.</p>
+<div class="center-horizontal">
+<pre><code class="language-css">
+.rejilla {
+    display: grid;
+    grid-template-columns: 1fr 3fr;   /* dos dimensiones */
+    gap: 1rem;
+}
+.barra {
+    display: flex;                    /* una dimensión */
+    justify-content: space-between;   /* eje principal */
+    align-items: center;              /* eje transversal */
+}
+@media (max-width: 768px) {
+    .rejilla { grid-template-columns: 1fr; }
+}
+</code></pre>
+</div>
+<ul>
+	<li><strong>Posición:</strong> <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code> y <code>sticky</code>.</li>
+	<li><strong>Unidades relativas:</strong> <code>em</code> (tamaño de letra del elemento), <code>rem</code> (del elemento raíz), <code>%</code>, <code>vw</code> y <code>vh</code>.</li>
+	<li><strong>Preprocesadores:</strong> Sass, Less. <strong>Bibliotecas:</strong> Bootstrap, Tailwind CSS.</li>
+</ul>
+<h2>4. XML</h2>
+<p>Metalenguaje <strong>extensible</strong> para describir datos. Es recomendación del W3C desde 1998.</p>
+<p><strong>Un documento está bien formado si:</strong></p>
+<ul>
+	<li>Tiene un <strong>único elemento raíz</strong>.</li>
+	<li>Todas las etiquetas se cierran y se anidan correctamente.</li>
+	<li>Distingue mayúsculas y minúsculas.</li>
+	<li>Los atributos van entre comillas.</li>
+</ul>
+<p><strong>Es válido</strong> si, además, cumple un esquema <strong>DTD o XSD</strong>.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">DTD</th><th scope="col">XSD</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Sintaxis</td><td>Propia</td><td><strong>XML</strong></td></tr>
+		<tr><td>Tipos de datos</td><td>Muy limitados</td><td>Muchos</td></tr>
+		<tr><td>Espacios de nombres</td><td>No</td><td>Sí</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-xml">
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;expedientes&gt;
+    &lt;expediente id="E1"&gt;
+        &lt;titulo&gt;Beca&lt;/titulo&gt;
+        &lt;estado&gt;abierto&lt;/estado&gt;
+    &lt;/expediente&gt;
+&lt;/expedientes&gt;
+</code></pre>
+</div>
+<h3>4.1. Tecnologías asociadas</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tecnología</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>XPath</strong></td><td>Localizar nodos: <code>/expedientes/expediente[@id='E1']/titulo</code></td></tr>
+		<tr><td><strong>XSLT</strong></td><td><strong>Transformar</strong> XML en otro formato</td></tr>
+		<tr><td>XSL-FO</td><td>Dar formato para imprimir</td></tr>
+		<tr><td><strong>XQuery</strong></td><td>Consultar colecciones XML</td></tr>
+		<tr><td>XLink, XPointer</td><td>Enlazar</td></tr>
+		<tr><td>XML Signature, XML Encryption</td><td>Firmar y cifrar</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Analizadores:</strong> <strong>DOM</strong> carga todo el documento en memoria como un árbol. <strong>SAX</strong> lo lee secuencialmente y lanza eventos, con menos memoria.</p>
+<h2>5. Lenguajes de <em>script</em></h2>
+<h3>5.1. JavaScript</h3>
+<p>Lenguaje interpretado, <strong>débilmente tipado</strong>, dinámico y basado en <strong>prototipos</strong>. Lo normaliza <strong>ECMAScript</strong> (ECMA-262).</p>
+<div class="center-horizontal">
+<pre><code class="language-javascript">
+let contador = 0;            // ámbito de bloque, reasignable
+const MAX = 10;              // ámbito de bloque, no reasignable
+var antigua = 1;             // ámbito de función
+
+console.log(1 == "1");       // true: convierte tipos
+console.log(1 === "1");      // false: compara también el tipo
+console.log(typeof null);    // "object"
+console.log("5" + 1);        // "51"
+console.log("5" - 1);        // 4
+
+const pares = [1, 2, 3, 4].filter(n =&gt; n % 2 === 0).map(n =&gt; n * 10);  // [20, 40]
+</code></pre>
+</div>
+<p><strong>Manejo del DOM y peticiones asíncronas (AJAX):</strong></p>
+<div class="center-horizontal">
+<pre><code class="language-javascript">
+document.querySelector("#cargar").addEventListener("click", async () =&gt; {
+    try {
+        const respuesta = await fetch("/api/expedientes");
+        if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+        const datos = await respuesta.json();
+        document.querySelector("#total").textContent = datos.length;
+    } catch (error) {
+        console.error("No se pudo cargar:", error);
+    }
+});
+</code></pre>
+</div>
+<ul>
+	<li><strong>Promesas:</strong> estados pendiente, cumplida y rechazada.</li>
+	<li><code>JSON.parse()</code> convierte texto en objeto y <code>JSON.stringify()</code>, lo contrario.</li>
+	<li><strong>TypeScript</strong> añade tipos estáticos y se compila a JavaScript.</li>
+	<li><strong>Node.js</strong> ejecuta JavaScript en el servidor. Su gestor de paquetes es <strong>npm</strong>.</li>
+</ul>
+<h3>5.2. Otros lenguajes</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Lenguaje</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>PHP</strong></td><td>Servidor web. Variables con <code>$</code></td></tr>
+		<tr><td><strong>Python</strong></td><td>Servidor, datos, automatización. Bloques por <strong>sangrado</strong></td></tr>
+		<tr><td>Bash, PowerShell</td><td>Administración de sistemas</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>6. Conceptos relacionados</h2>
+<ul>
+	<li><strong>Política del mismo origen:</strong> un <em>script</em> solo lee respuestas de su mismo <strong>esquema, dominio y puerto</strong>. <strong>CORS</strong> permite excepciones controladas mediante cabeceras.</li>
+	<li><strong>WebAssembly:</strong> código binario que el navegador ejecuta casi a velocidad nativa.</li>
+	<li><strong>Web Components:</strong> elementos personalizados, <em>shadow DOM</em> y plantillas.</li>
+	<li><strong>W3C</strong> normaliza CSS, XML y accesibilidad. <strong>WHATWG</strong> mantiene HTML y DOM. <strong>Ecma International</strong>, JavaScript.</li>
+</ul>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>HTML estructura, CSS presenta y JavaScript da comportamiento.</li>
+	<li><code>==</code> convierte tipos y <code>===</code>, no.</li>
+	<li>Bien formado: sintaxis correcta. Válido: cumple un DTD o XSD.</li>
+	<li>DOM: todo en memoria. SAX: por eventos.</li>
+	<li>Especificidad: identificador, clase, etiqueta.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener">WHATWG: HTML</a></li>
+	<li><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+	<li><a href="https://www.w3.org/TR/xml/" target="_blank" rel="noopener">W3C: XML</a></li>
+	<li><a href="https://tc39.es/ecma262/" target="_blank" rel="noopener">ECMA-262</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

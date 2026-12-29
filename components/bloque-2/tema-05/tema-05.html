@@ -1,0 +1,213 @@
+<h1 class="title">Sistemas de gestión de bases de datos</h1>
+
+<p><strong>Bloque II · Tema 5.</strong> Tecnología básica</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL: características y componentes.</div>
+
+<h2>1. Conceptos</h2>
+<ul>
+	<li><strong>Base de datos (BD):</strong> colección de datos relacionados y almacenados de forma organizada.</li>
+	<li><strong>Sistema de gestión de bases de datos (SGBD):</strong> <em>software</em> que permite definirla, usarla y administrarla.</li>
+</ul>
+<p><strong>Ventajas frente a los ficheros:</strong> menos redundancia, consistencia, integridad, seguridad, concurrencia, recuperación ante fallos e <strong>independencia de los datos</strong>.</p>
+<h3>1.1. Arquitectura ANSI/SPARC</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Nivel</th><th scope="col">Describe</th><th scope="col">Quién lo ve</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Externo</strong></td><td>Vistas de los usuarios</td><td>Usuarios y programadores</td></tr>
+		<tr><td><strong>Conceptual</strong></td><td>Estructura lógica global: entidades, relaciones y restricciones</td><td>Administrador</td></tr>
+		<tr><td><strong>Interno</strong></td><td>Almacenamiento físico: ficheros, índices</td><td>Sistema</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Independencia lógica:</strong> cambiar el esquema conceptual sin afectar a los externos.</li>
+	<li><strong>Independencia física:</strong> cambiar el interno sin afectar al conceptual.</li>
+</ul>
+<h3>1.2. Componentes de un SGBD</h3>
+<ul>
+	<li><strong>Procesador de consultas:</strong> analizador, <strong>optimizador</strong> y motor de ejecución.</li>
+	<li><strong>Gestor de almacenamiento:</strong> ficheros, memoria intermedia (<em>buffer</em>) e índices.</li>
+	<li><strong>Gestor de transacciones:</strong> concurrencia y recuperación.</li>
+	<li><strong>Diccionario de datos o catálogo:</strong> metadatos (tablas, columnas, usuarios, permisos).</li>
+	<li><strong>Registro de transacciones (<em>log</em>).</strong></li>
+</ul>
+<h3>1.3. Lenguajes</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Lenguaje</th><th scope="col">Órdenes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>DDL</strong> (definición)</td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr>
+		<tr><td><strong>DML</strong> (manipulación)</td><td>SELECT, INSERT, UPDATE, DELETE, MERGE</td></tr>
+		<tr><td><strong>DCL</strong> (control)</td><td>GRANT, REVOKE</td></tr>
+		<tr><td><strong>TCL</strong> (transacciones)</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+	</tbody>
+</table>
+</div>
+<p>A SELECT se la clasifica a veces aparte, como DQL.</p>
+<h3>1.4. Usuarios</h3>
+<p>Administrador (<strong>DBA</strong>), diseñadores, programadores y usuarios finales.</p>
+<h2>2. Modelos de datos</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo</th><th scope="col">Estructura</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Jerárquico</td><td>Árbol. IMS de IBM</td></tr>
+		<tr><td>En red</td><td>Grafo. CODASYL</td></tr>
+		<tr><td><strong>Relacional</strong></td><td>Tablas. <strong>Edgar F. Codd, 1970</strong></td></tr>
+		<tr><td>Orientado a objetos</td><td>Objetos con estado y comportamiento</td></tr>
+		<tr><td>Objeto-relacional</td><td>Relacional con tipos y funciones definidos por el usuario</td></tr>
+		<tr><td>NoSQL</td><td>Documentos, clave-valor, columnas y grafos</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>3. SGBD relacionales</h2>
+<h3>3.1. Transacciones: propiedades ACID</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Propiedad</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Atomicidad</strong></td><td>Se ejecuta todo o nada</td></tr>
+		<tr><td><strong>Consistencia</strong></td><td>Pasa de un estado válido a otro válido</td></tr>
+		<tr><td><strong>Aislamiento</strong></td><td>Las transacciones simultáneas no interfieren entre sí</td></tr>
+		<tr><td><strong>Durabilidad</strong></td><td>Lo confirmado persiste aunque haya un fallo</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.2. Concurrencia</h3>
+<p><strong>Problemas:</strong> lectura sucia, lectura no repetible y lectura fantasma.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Nivel de aislamiento</th><th scope="col">Sucia</th><th scope="col">No repetible</th><th scope="col">Fantasma</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>READ UNCOMMITTED</td><td>Posible</td><td>Posible</td><td>Posible</td></tr>
+		<tr><td>READ COMMITTED</td><td>No</td><td>Posible</td><td>Posible</td></tr>
+		<tr><td>REPEATABLE READ</td><td>No</td><td>No</td><td>Posible</td></tr>
+		<tr><td><strong>SERIALIZABLE</strong></td><td>No</td><td>No</td><td>No</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Técnicas:</strong> bloqueos compartidos y exclusivos, <strong>bloqueo en dos fases (2PL)</strong>, marcas de tiempo, métodos optimistas y <strong>MVCC</strong> (control multiversión, el que usan PostgreSQL y Oracle).</p>
+<h3>3.3. Recuperación</h3>
+<ul>
+	<li><strong>Registro adelantado (WAL):</strong> se escribe en el <em>log</em> antes que en los datos.</li>
+	<li><strong>REDO</strong> rehace lo confirmado y <strong>UNDO</strong> deshace lo no confirmado.</li>
+	<li><strong><em>Checkpoint</em>:</strong> punto de control que reduce el trabajo de recuperación.</li>
+</ul>
+<h3>3.4. Reglas de Codd</h3>
+<p>Son 12 (numeradas también con una regla 0) y definen cuándo un SGBD es plenamente relacional: representación en tablas, acceso garantizado por tabla, clave y columna, tratamiento sistemático de nulos, catálogo relacional, sublenguaje completo, vistas actualizables, operaciones por conjuntos, independencia física, lógica, de integridad y de distribución, y no subversión.</p>
+<h3>3.5. Productos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">SGBD</th><th scope="col">Lenguaje procedimental</th><th scope="col">Puerto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Oracle Database</strong></td><td>PL/SQL</td><td><strong>1521</strong></td></tr>
+		<tr><td><strong>Microsoft SQL Server</strong></td><td>Transact-SQL</td><td><strong>1433</strong></td></tr>
+		<tr><td><strong>MySQL / MariaDB</strong></td><td>SQL/PSM</td><td><strong>3306</strong></td></tr>
+		<tr><td><strong>PostgreSQL</strong></td><td>PL/pgSQL</td><td><strong>5432</strong></td></tr>
+		<tr><td>IBM Db2</td><td>SQL PL</td><td>50000</td></tr>
+		<tr><td>SQLite</td><td>No tiene, es embebida</td><td>No usa red</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.6. Conexión desde aplicaciones</h3>
+<p><strong>ODBC</strong> (genérico), <strong>JDBC</strong> (Java), <strong>ADO.NET</strong> (.NET) y los ORM.</p>
+<h2>4. SGBD orientados a objetos</h2>
+<ul>
+	<li>Almacenan <strong>objetos</strong> con identidad propia (<strong>OID</strong>), clases, herencia, encapsulación y polimorfismo.</li>
+	<li>El estándar <strong>ODMG</strong> define <strong>ODL</strong> (definición) y <strong>OQL</strong> (consulta).</li>
+	<li>Ventaja: evitan el <strong>desajuste de impedancia</strong> entre objetos y tablas.</li>
+	<li>Ejemplos: db4o, ObjectDB, Versant, InterSystems Caché.</li>
+	<li>Las <strong>objeto-relacionales</strong> (Oracle, PostgreSQL) incorporan estas ideas desde SQL:1999.</li>
+</ul>
+<h2>5. SGBD NoSQL</h2>
+<p>«<em>Not only SQL</em>». Tienen <strong>esquema flexible</strong>, escalan en <strong>horizontal</strong> y suelen priorizar la disponibilidad y el rendimiento.</p>
+<h3>5.1. Tipos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Cómo guarda</th><th scope="col">Productos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Clave-valor</strong></td><td>Diccionario</td><td><strong>Redis</strong>, Memcached, Riak, DynamoDB</td></tr>
+		<tr><td><strong>Documental</strong></td><td>Documentos JSON o BSON</td><td><strong>MongoDB</strong> (puerto 27017), CouchDB</td></tr>
+		<tr><td><strong>Columnar</strong> (familias de columnas)</td><td>Filas con columnas variables</td><td><strong>Cassandra</strong>, HBase</td></tr>
+		<tr><td><strong>Grafos</strong></td><td>Nodos y relaciones</td><td><strong>Neo4j</strong> (lenguaje Cypher)</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Otros tipos especializados: series temporales (InfluxDB), búsqueda (Elasticsearch) y <strong>vectoriales</strong> para IA (Milvus, pgvector).</p>
+<h3>5.2. Teorema CAP</h3>
+<p>En un sistema distribuido, cuando hay una partición de red, hay que elegir entre <strong>consistencia</strong> y <strong>disponibilidad</strong>:</p>
+<ul>
+	<li><strong>C (<em>consistency</em>):</strong> todos ven los mismos datos a la vez.</li>
+	<li><strong>A (<em>availability</em>):</strong> toda petición recibe respuesta.</li>
+	<li><strong>P (<em>partition tolerance</em>):</strong> el sistema sigue funcionando aunque se corte la comunicación entre nodos.</li>
+</ul>
+<h3>5.3. BASE frente a ACID</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">ACID</th><th scope="col">BASE</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Consistencia inmediata</td><td><strong>Consistencia eventual</strong></td></tr>
+		<tr><td>Transacciones estrictas</td><td><em>Basically Available, Soft state</em></td></tr>
+		<tr><td>Típico de relacionales</td><td>Típico de NoSQL</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>5.4. Escalado y distribución</h3>
+<ul>
+	<li><strong>Vertical:</strong> más potencia en el mismo servidor. <strong>Horizontal:</strong> más servidores.</li>
+	<li><strong>Fragmentación (<em>sharding</em>):</strong> repartir los datos entre nodos.</li>
+	<li><strong>Replicación:</strong> maestro-réplica o multimaestro.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-javascript">
+// MongoDB: funcionarios del grupo C1, ordenados por apellido
+db.empleados.find({ grupo: "C1" }).sort({ apellido: 1 }).limit(10)
+</code></pre>
+</div>
+<h3>5.5. ¿Relacional o NoSQL?</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Relacional</th><th scope="col">NoSQL</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Datos estructurados y relaciones complejas</td><td>Datos variables o semiestructurados</td></tr>
+		<tr><td>Integridad y transacciones críticas</td><td>Grandes volúmenes y baja latencia</td></tr>
+		<tr><td>Nóminas, expedientes, contabilidad</td><td>Registros, cachés, IoT, catálogos</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>ANSI/SPARC: externo, conceptual e interno.</li>
+	<li>ACID: atomicidad, consistencia, aislamiento y durabilidad.</li>
+	<li>SERIALIZABLE evita todos los problemas de concurrencia.</li>
+	<li>Puertos: Oracle 1521, SQL Server 1433, MySQL 3306, PostgreSQL 5432, MongoDB 27017.</li>
+	<li>CAP: consistencia, disponibilidad y tolerancia a particiones.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener">Documentación de PostgreSQL</a></li>
+	<li><a href="https://docs.oracle.com/en/database/" target="_blank" rel="noopener">Documentación de Oracle Database</a></li>
+	<li><a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener">Documentación de MySQL</a></li>
+	<li><a href="https://www.mongodb.com/docs/" target="_blank" rel="noopener">Documentación de MongoDB</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

@@ -1,0 +1,239 @@
+<h1 class="title">Java EE, Jakarta EE y .NET</h1>
+
+<p><strong>Bloque III · Tema 5.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Arquitectura Java EE/Jakarta EE y plataforma.NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos. Desarrollo de interfaces.</div>
+
+<h2>1. La plataforma Java</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Edición</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Java SE</strong></td><td>Aplicaciones de escritorio y base del resto</td></tr>
+		<tr><td><strong>Java EE / Jakarta EE</strong></td><td>Aplicaciones empresariales</td></tr>
+		<tr><td>Java ME</td><td>Dispositivos con recursos limitados</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>JVM:</strong> ejecuta el <em>bytecode</em> (<code>.class</code>). <strong>JRE:</strong> JVM y bibliotecas. <strong>JDK:</strong> JRE y herramientas de desarrollo (<code>javac</code>, <code>jar</code>, <code>javadoc</code>).</li>
+	<li>Lema: «escribe una vez, ejecuta en cualquier lugar».</li>
+	<li>Versiones con soporte prolongado (LTS): <strong>8, 11, 17, 21 y 25</strong>.</li>
+</ul>
+<h3>1.1. De Java EE a Jakarta EE</h3>
+<ul>
+	<li><strong>J2EE → Java EE</strong> (Sun y Oracle) <strong>→ Jakarta EE</strong> (Fundación Eclipse, desde 2017 a 2019).</li>
+	<li><strong>Jakarta EE 8</strong> es equivalente a Java EE 8.</li>
+	<li>Desde <strong>Jakarta EE 9</strong> los paquetes cambian de <strong><code>javax.*</code></strong> a <strong><code>jakarta.*</code></strong>.</li>
+	<li><strong>Jakarta EE 10</strong> (2022) introduce el <em>Core Profile</em>, y <strong>Jakarta EE 11</strong> se publicó en 2025.</li>
+</ul>
+<div class="alert alert-warning" role="note">El cambio de <code>javax</code> a <code>jakarta</code> rompe la compatibilidad del código: es una pregunta clásica. Los paquetes de Java SE, como <code>javax.sql</code>, no cambian.</div>
+<h3>1.2. Arquitectura multicapa</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Capa</th><th scope="col">Componentes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Cliente</strong></td><td>Navegador, aplicación de escritorio</td></tr>
+		<tr><td><strong>Web</strong></td><td><em>Servlets</em>, JSP, JSF. Contenedor web</td></tr>
+		<tr><td><strong>Negocio</strong></td><td>EJB, CDI. Contenedor de EJB</td></tr>
+		<tr><td><strong>Datos (EIS)</strong></td><td>Bases de datos, sistemas heredados</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.3. Especificaciones principales</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Especificación</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Servlet</strong></td><td>Clases Java que atienden peticiones HTTP</td></tr>
+		<tr><td><strong>JSP</strong> (Pages)</td><td>HTML con código Java. Se <strong>compila a un servlet</strong></td></tr>
+		<tr><td><strong>JSF</strong> (Faces)</td><td><em>Framework</em> de interfaz basado en componentes</td></tr>
+		<tr><td><strong>EJB</strong> (Enterprise Beans)</td><td>Lógica de negocio con transacciones y seguridad</td></tr>
+		<tr><td><strong>CDI</strong></td><td>Contextos e inyección de dependencias</td></tr>
+		<tr><td><strong>JPA</strong> (Persistence)</td><td>Persistencia objeto-relacional. Implementaciones: <strong>Hibernate</strong>, EclipseLink</td></tr>
+		<tr><td><strong>JAX-RS</strong> (RESTful Web Services)</td><td>Servicios REST. Jersey, RESTEasy</td></tr>
+		<tr><td><strong>JAX-WS</strong></td><td>Servicios SOAP</td></tr>
+		<tr><td><strong>JMS</strong> (Messaging)</td><td>Mensajería asíncrona</td></tr>
+		<tr><td><strong>JTA</strong></td><td>Transacciones distribuidas</td></tr>
+		<tr><td><strong>JNDI</strong></td><td>Localizar recursos por su nombre (en Java SE)</td></tr>
+		<tr><td>Bean Validation</td><td>Validar datos con anotaciones</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Tipos de EJB:</strong></p>
+<ul>
+	<li><strong>De sesión:</strong> <em>stateless</em> (sin estado), <em>stateful</em> (con estado por cliente) y <em>singleton</em>.</li>
+	<li><strong>Dirigidos por mensajes (MDB):</strong> reciben mensajes de JMS.</li>
+</ul>
+<h3>1.4. Ciclo de vida de un servlet</h3>
+<p><code>init()</code> (una vez), <code>service()</code> (en cada petición, llama a <code>doGet()</code>, <code>doPost()</code>...) y <code>destroy()</code> (una vez).</p>
+<div class="center-horizontal">
+<pre><code class="language-java">
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+
+@WebServlet("/saludo")
+public class SaludoServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("text/plain;charset=UTF-8");
+        resp.getWriter().println("Hola desde un servlet");
+    }
+}
+</code></pre>
+</div>
+<p><strong>Ámbitos:</strong> página, petición (<em>request</em>), sesión (<em>session</em>) y aplicación (<em>application</em>).</p>
+<h3>1.5. Persistencia con JPA</h3>
+<div class="center-horizontal">
+<pre><code class="language-java">
+@Entity
+@Table(name = "empleado")
+public class Empleado {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String nombre;
+
+    @ManyToOne
+    private Departamento departamento;
+}
+
+// JPQL consulta entidades, no tablas
+List&lt;Empleado&gt; lista = em.createQuery(
+        "SELECT e FROM Empleado e WHERE e.departamento.nombre = :dep", Empleado.class)
+    .setParameter("dep", "Sistemas")
+    .getResultList();
+</code></pre>
+</div>
+<h3>1.6. Empaquetado y servidores</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Archivo</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>JAR</strong></td><td>Clases y recursos</td></tr>
+		<tr><td><strong>WAR</strong></td><td>Aplicación <strong>web</strong>. Contiene <code>WEB-INF/web.xml</code>, <code>classes</code> y <code>lib</code></td></tr>
+		<tr><td><strong>EAR</strong></td><td>Aplicación <strong>empresarial</strong>: agrupa varios WAR y JAR</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Contenedores de servlets:</strong> <strong>Tomcat</strong>, Jetty.</li>
+	<li><strong>Servidores de aplicaciones completos:</strong> WildFly (JBoss EAP), WebLogic, WebSphere / Open Liberty, Payara, GlassFish.</li>
+</ul>
+<h3>1.7. Spring</h3>
+<p><em>Framework</em> alternativo muy extendido, basado en <strong>inversión de control</strong> e <strong>inyección de dependencias</strong>. <strong>Spring Boot</strong> simplifica la configuración e incluye un servidor embebido. Otros módulos: Spring MVC, Spring Data y Spring Security. Desde Spring 6 usa <code>jakarta.*</code>.</p>
+<h2>2. La plataforma .NET</h2>
+<h3>2.1. Evolución</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Plataforma</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>.NET Framework</strong></td><td>Desde 2002, solo Windows. Última versión: <strong>4.8.1</strong></td></tr>
+		<tr><td><strong>.NET Core</strong></td><td>Desde 2016, multiplataforma y de código abierto</td></tr>
+		<tr><td><strong>.NET</strong> (5 y siguientes)</td><td>Unifica las anteriores. Una versión cada <strong>noviembre</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<p>Las versiones <strong>pares</strong> son <strong>LTS</strong> (3 años de soporte) y las impares, <strong>STS</strong> (24 meses). <strong>.NET 10</strong> es la LTS con soporte vigente, hasta noviembre de 2028. .NET 8 y .NET 9 terminaron el suyo el 10 de noviembre de 2026.</p>
+<h3>2.2. Arquitectura</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Componente</th><th scope="col">Función</th><th scope="col">Equivalente en Java</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>CLR</strong></td><td>Motor de ejecución: memoria, seguridad, excepciones</td><td>JVM</td></tr>
+		<tr><td><strong>CIL</strong> (o MSIL, IL)</td><td>Código intermedio</td><td><em>Bytecode</em></td></tr>
+		<tr><td><strong>BCL</strong></td><td>Biblioteca de clases base</td><td>API de Java SE</td></tr>
+		<tr><td><strong>CTS</strong></td><td>Sistema común de tipos</td><td></td></tr>
+		<tr><td><strong>CLS</strong></td><td>Reglas mínimas para que los lenguajes interoperen</td><td></td></tr>
+		<tr><td><strong>JIT</strong></td><td>Compila de CIL a código máquina al ejecutar</td><td>JIT</td></tr>
+		<tr><td><strong>Ensamblado</strong></td><td>Unidad de despliegue (<code>.dll</code>, <code>.exe</code>) con su manifiesto</td><td>JAR</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Lenguajes:</strong> C#, F# y Visual Basic .NET.</p>
+<h3>2.3. Tecnologías</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tecnología</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>ASP.NET Core</strong></td><td>Aplicaciones web y API: MVC, Razor Pages, Minimal API</td></tr>
+		<tr><td><strong>Blazor</strong></td><td>Interfaces web con C# (servidor o WebAssembly)</td></tr>
+		<tr><td>ASP.NET Web Forms</td><td>Modelo clásico, solo .NET Framework</td></tr>
+		<tr><td><strong>ADO.NET</strong></td><td>Acceso a datos: Connection, Command, DataReader (conectado) y DataSet (desconectado)</td></tr>
+		<tr><td><strong>Entity Framework Core</strong></td><td>ORM</td></tr>
+		<tr><td><strong>LINQ</strong></td><td>Consultas integradas en el lenguaje</td></tr>
+		<tr><td>WPF, Windows Forms</td><td>Escritorio Windows</td></tr>
+		<tr><td><strong>.NET MAUI</strong></td><td>Aplicaciones móviles y de escritorio</td></tr>
+		<tr><td>WCF</td><td>Servicios SOAP, en .NET Framework. Alternativa actual: gRPC, CoreWCF</td></tr>
+		<tr><td><strong>SignalR</strong></td><td>Comunicación en tiempo real</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Paquetes:</strong> <strong>NuGet</strong>. <strong>Servidores:</strong> Kestrel (multiplataforma) e IIS (Windows).</li>
+	<li><strong>Órdenes:</strong> <code>dotnet new</code>, <code>dotnet build</code>, <code>dotnet run</code>, <code>dotnet publish</code>.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-csharp">
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet("/saludo/{nombre}", (string nombre) =&gt; $"Hola, {nombre}");
+
+app.Run();
+
+// LINQ: nombres de los empleados con nivel superior a 15, ordenados
+// var nombres = empleados.Where(e =&gt; e.Nivel &gt; 15).OrderBy(e =&gt; e.Nombre).Select(e =&gt; e.Nombre);
+</code></pre>
+</div>
+<h2>3. Equivalencias</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Concepto</th><th scope="col">Java</th><th scope="col">.NET</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Lenguaje principal</td><td>Java</td><td>C#</td></tr>
+		<tr><td>Web</td><td>Servlet, JSP, Spring MVC</td><td>ASP.NET Core</td></tr>
+		<tr><td>ORM</td><td>JPA / Hibernate</td><td>Entity Framework</td></tr>
+		<tr><td>Acceso a datos</td><td>JDBC</td><td>ADO.NET</td></tr>
+		<tr><td>Construcción</td><td>Maven, Gradle</td><td>MSBuild</td></tr>
+		<tr><td>Paquetes</td><td>Maven Central</td><td>NuGet</td></tr>
+		<tr><td>Pruebas unitarias</td><td>JUnit</td><td>xUnit, NUnit, MSTest</td></tr>
+		<tr><td>Entorno</td><td>IntelliJ, Eclipse, NetBeans</td><td>Visual Studio, Rider</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>Jakarta EE 9: <code>javax</code> pasa a <code>jakarta</code>.</li>
+	<li>Una JSP se convierte en un servlet.</li>
+	<li>WAR: web. EAR: empresarial. JAR: biblioteca.</li>
+	<li>Tomcat no es un servidor Jakarta EE completo: es un contenedor de servlets.</li>
+	<li>CLR equivale a la JVM, y CIL, al <em>bytecode</em>.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://jakarta.ee/specifications/" target="_blank" rel="noopener">Especificaciones de Jakarta EE</a></li>
+	<li><a href="https://learn.microsoft.com/es-es/dotnet/" target="_blank" rel="noopener">Documentación de .NET</a></li>
+	<li><a href="https://dotnet.microsoft.com/es-es/platform/support/policy/dotnet-core" target="_blank" rel="noopener">Política de soporte de .NET</a></li>
+	<li><a href="https://spring.io/projects" target="_blank" rel="noopener">Documentación de Spring</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

@@ -1,0 +1,24 @@
+{
+    "common": {
+        "paths": {
+            "navbar": "components/common/navbar.html",
+            "sidebar": "components/common/sidebar.html"
+        }
+    },
+    "mainView": {
+        "topic": "I. Organización del Estado",
+        "basePath": "components/bloque-1"
+    },
+    "bloque2": {
+        "topic": "II. Tecnología básica",
+        "basePath": "components/bloque-2"
+    },
+    "bloque3": {
+        "topic": "III. Desarrollo de sistemas",
+        "basePath": "components/bloque-3"
+    },
+    "bloque4": {
+        "topic": "IV. Sistemas y comunicaciones",
+        "basePath": "components/bloque-4"
+    }
+}

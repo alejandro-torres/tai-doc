@@ -1,0 +1,208 @@
+<h1 class="title">Redes locales</h1>
+
+<p><strong>Bloque IV · Tema 10.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Redes locales. Tipología. Técnicas de transmisión. Métodos de acceso. Dispositivos de interconexión.</div>
+
+<h2>1. Concepto</h2>
+<p>Una <strong>red de área local (LAN)</strong> conecta equipos en un espacio reducido, con alta velocidad, baja tasa de errores y propiedad privada.</p>
+<p><strong>Elementos:</strong> equipos, tarjetas de red (NIC), medio de transmisión, dispositivos de interconexión, protocolos y servicios.</p>
+<p>La <strong>dirección MAC</strong> tiene <strong>48 bits</strong> en 6 pares hexadecimales. Los 3 primeros bytes identifican al fabricante (<strong>OUI</strong>). La de difusión es <code>FF:FF:FF:FF:FF:FF</code>.</p>
+<h2>2. Tipología</h2>
+<h3>2.1. Topologías</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Topología</th><th scope="col">Ventajas</th><th scope="col">Inconvenientes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Bus</strong></td><td>Barata, poco cable</td><td>Un corte la detiene. Necesita terminadores</td></tr>
+		<tr><td><strong>Anillo</strong></td><td>Sin colisiones</td><td>Un fallo afecta a todos, salvo con doble anillo</td></tr>
+		<tr><td><strong>Estrella</strong></td><td>Fácil de gestionar. Un fallo de cable solo afecta a un equipo</td><td>Depende del nodo central</td></tr>
+		<tr><td><strong>Estrella extendida o árbol</strong></td><td>Escalable, jerárquica</td><td>Depende de los nodos superiores</td></tr>
+		<tr><td><strong>Malla completa</strong></td><td>Máxima redundancia</td><td>Cara: <strong>n(n - 1) / 2</strong> enlaces</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Topología física:</strong> cómo se cablea. <strong>Lógica:</strong> cómo circulan los datos. Una red con concentrador es una estrella física y un bus lógico.</p>
+<h3>2.2. Normas IEEE 802</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Norma</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>802.1D</strong></td><td>Puentes y STP</td></tr>
+		<tr><td><strong>802.1Q</strong></td><td><strong>VLAN</strong></td></tr>
+		<tr><td><strong>802.1X</strong></td><td>Control de acceso por puerto</td></tr>
+		<tr><td><strong>802.2</strong></td><td>LLC</td></tr>
+		<tr><td><strong>802.3</strong></td><td><strong>Ethernet</strong></td></tr>
+		<tr><td>802.3ad (hoy 802.1AX)</td><td>Agregación de enlaces (LACP)</td></tr>
+		<tr><td>802.5</td><td><em>Token Ring</em></td></tr>
+		<tr><td><strong>802.11</strong></td><td><strong>Wi-Fi</strong></td></tr>
+		<tr><td>802.15</td><td>Redes personales</td></tr>
+		<tr><td>802.16</td><td>WiMAX</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.3. Diseño jerárquico</h3>
+<ul>
+	<li><strong>Acceso:</strong> conecta a los usuarios.</li>
+	<li><strong>Distribución:</strong> aplica políticas y encamina entre VLAN.</li>
+	<li><strong>Núcleo (<em>core</em>):</strong> transporte rápido.</li>
+</ul>
+<p>En los centros de datos se usa <strong><em>spine-leaf</em></strong>: cada conmutador <em>leaf</em> se conecta a todos los <em>spine</em>.</p>
+<h3>2.4. Cableado estructurado</h3>
+<p>Normas: <strong>ISO/IEC 11801</strong>, <strong>EN 50173</strong> y <strong>ANSI/TIA-568</strong>.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Subsistema</th><th scope="col">Une</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>De campus</strong></td><td>Edificios</td></tr>
+		<tr><td><strong>Vertical o troncal de edificio</strong></td><td>Plantas</td></tr>
+		<tr><td><strong>Horizontal</strong></td><td>El repartidor de planta con las tomas</td></tr>
+	</tbody>
+</table>
+</div>
+<p>El canal horizontal mide como máximo <strong>100 m</strong>: <strong>90 m</strong> de cable fijo y 10 m de latiguillos.</p>
+<h2>3. Técnicas de transmisión</h2>
+<ul>
+	<li><strong>Banda base:</strong> la señal digital ocupa todo el canal. Es la de Ethernet.</li>
+	<li><strong>Banda ancha:</strong> varias señales moduladas en distintas frecuencias.</li>
+</ul>
+<h3>3.1. Ethernet</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Norma</th><th scope="col">Nombre</th><th scope="col">Velocidad</th><th scope="col">Medio</th><th scope="col">Distancia</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>10BASE-T</td><td>Ethernet</td><td>10 Mbit/s</td><td>Par trenzado cat. 3</td><td>100 m</td></tr>
+		<tr><td><strong>100BASE-TX</strong></td><td>Fast Ethernet</td><td>100 Mbit/s</td><td>Cat. 5</td><td>100 m</td></tr>
+		<tr><td><strong>1000BASE-T</strong></td><td>Gigabit</td><td>1 Gbit/s</td><td>Cat. 5e</td><td>100 m</td></tr>
+		<tr><td>1000BASE-SX</td><td>Gigabit</td><td>1 Gbit/s</td><td>Multimodo</td><td>220 a 550 m</td></tr>
+		<tr><td>1000BASE-LX</td><td>Gigabit</td><td>1 Gbit/s</td><td>Monomodo</td><td>5 km</td></tr>
+		<tr><td>2.5G y 5GBASE-T</td><td>Multigigabit</td><td>2,5 y 5 Gbit/s</td><td>Cat. 5e y 6</td><td>100 m</td></tr>
+		<tr><td><strong>10GBASE-T</strong></td><td>10 Gigabit</td><td>10 Gbit/s</td><td>Cat. 6A</td><td>100 m</td></tr>
+		<tr><td>10GBASE-SR / LR</td><td>10 Gigabit</td><td>10 Gbit/s</td><td>Multimodo / monomodo</td><td>300 m / 10 km</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Cómo leer el nombre:</strong> velocidad, tipo de señal (BASE = banda base) y medio (T: par trenzado; S: onda corta; L: onda larga).</p>
+<h3>3.2. Trama Ethernet II</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Campo</th><th scope="col">Bytes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Preámbulo e inicio (SFD)</td><td>7 + 1</td></tr>
+		<tr><td><strong>MAC de destino</strong></td><td>6</td></tr>
+		<tr><td><strong>MAC de origen</strong></td><td>6</td></tr>
+		<tr><td><strong>Tipo</strong> (0x0800: IPv4, 0x0806: ARP, 0x86DD: IPv6)</td><td>2</td></tr>
+		<tr><td><strong>Datos</strong></td><td><strong>46 a 1500</strong></td></tr>
+		<tr><td><strong>FCS</strong> (CRC-32)</td><td>4</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Sin contar el preámbulo, una trama mide <strong>de 64 a 1518 bytes</strong> (1522 con etiqueta VLAN). La <strong>MTU</strong> es de <strong>1500 bytes</strong>; las <strong>tramas <em>jumbo</strong></em> llegan a unos 9000.</p>
+<h2>4. Métodos de acceso al medio</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Método</th><th scope="col">Funcionamiento</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>CSMA/CD</strong></td><td>Escucha, transmite y, si <strong>detecta</strong> colisión, para y espera un tiempo aleatorio</td><td>Ethernet <em>half-duplex</em></td></tr>
+		<tr><td><strong>CSMA/CA</strong></td><td>Trata de <strong>evitar</strong> la colisión: espera, confirmaciones y RTS/CTS opcional</td><td><strong>Wi-Fi</strong></td></tr>
+		<tr><td><strong>Paso de testigo</strong></td><td>Solo transmite quien tiene el testigo</td><td><em>Token Ring</em>, FDDI</td></tr>
+		<tr><td><strong>Sondeo</strong></td><td>Un equipo central da el turno</td><td>Sistemas industriales</td></tr>
+		<tr><td><strong>TDMA, FDMA, OFDMA</strong></td><td>Reparto por tiempo o frecuencia</td><td>Móviles, Wi-Fi 6</td></tr>
+		<tr><td>ALOHA</td><td>Transmite sin escuchar</td><td>Precursor histórico</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="alert alert-warning" role="note">En una red conmutada <strong><em>full-duplex</em> no hay colisiones</strong>, así que no se usa CSMA/CD.</div>
+<p>En Wi-Fi existe el problema del <strong>nodo oculto</strong>: dos equipos que no se oyen entre sí transmiten a la vez hacia el mismo punto de acceso. RTS/CTS lo reduce.</p>
+<h2>5. Dispositivos de interconexión</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Dispositivo</th><th scope="col">Capa</th><th scope="col">Dominios de colisión</th><th scope="col">Dominios de difusión</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Concentrador</strong></td><td>1</td><td>Uno en total</td><td>Uno</td></tr>
+		<tr><td><strong>Conmutador</strong></td><td>2</td><td><strong>Uno por puerto</strong></td><td>Uno (por VLAN)</td></tr>
+		<tr><td><strong><em>Router</em></strong></td><td>3</td><td>Uno por interfaz</td><td><strong>Uno por interfaz</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<h3>5.1. Funcionamiento del conmutador</h3>
+<p>Guarda en su <strong>tabla MAC (CAM)</strong> la dirección de <strong>origen</strong> y el puerto. Si conoce el destino, reenvía solo por ese puerto; si no, <strong>inunda</strong> todos menos el de entrada.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modo</th><th scope="col">Funcionamiento</th><th scope="col">Latencia</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong><em>Store-and-forward</em></strong></td><td>Recibe la trama completa y comprueba el CRC</td><td>Mayor</td></tr>
+		<tr><td><strong><em>Cut-through</em></strong></td><td>Reenvía al leer la MAC de destino</td><td>Menor</td></tr>
+		<tr><td><strong><em>Fragment-free</em></strong></td><td>Espera a los primeros 64 bytes</td><td>Intermedia</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>5.2. VLAN</h3>
+<p>Divide un conmutador en varias redes lógicas. Cada VLAN es un <strong>dominio de difusión</strong>.</p>
+<ul>
+	<li><strong>802.1Q</strong> añade una etiqueta de <strong>4 bytes</strong> con un identificador de <strong>12 bits</strong> (de 1 a 4094).</li>
+	<li><strong>Puerto de acceso:</strong> una VLAN, sin etiqueta. <strong>Puerto troncal:</strong> varias, con etiqueta.</li>
+	<li><strong>VLAN nativa:</strong> la que viaja sin etiquetar en un troncal.</li>
+	<li>Para comunicar VLAN hace falta <strong>capa 3</strong>: un <em>router</em> (<em>router-on-a-stick</em>) o un conmutador de capa 3.</li>
+	<li><strong>VXLAN</strong> amplía a 24 bits, unos 16 millones de redes.</li>
+</ul>
+<h3>5.3. Spanning Tree (STP)</h3>
+<p>Evita <strong>bucles</strong> bloqueando enlaces redundantes.</p>
+<ol>
+	<li>Se elige el <strong>puente raíz</strong>: el de <strong>menor</strong> identificador (prioridad y MAC). La prioridad por defecto es 32768.</li>
+	<li>Cada conmutador elige su <strong>puerto raíz</strong>, el de menor coste hacia la raíz.</li>
+	<li>Cada segmento tiene un <strong>puerto designado</strong>. Los demás se bloquean.</li>
+</ol>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Versión</th><th scope="col">Norma</th><th scope="col">Convergencia</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>STP</td><td>802.1D</td><td>30 a 50 segundos</td></tr>
+		<tr><td><strong>RSTP</strong></td><td>802.1w</td><td>Pocos segundos o menos</td></tr>
+		<tr><td>MSTP</td><td>802.1s</td><td>Varias VLAN por instancia</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Estados de STP:</strong> bloqueado, escucha, aprendizaje, reenvío y deshabilitado. En <strong>RSTP</strong> hay tres: descarte, aprendizaje y reenvío.</p>
+<h3>5.4. Redundancia</h3>
+<ul>
+	<li><strong>Agregación de enlaces (LACP):</strong> varios enlaces físicos como uno lógico.</li>
+	<li><strong>Puerta de enlace redundante:</strong> <strong>VRRP</strong> (estándar), HSRP y GLBP (Cisco).</li>
+</ul>
+<h2>6. Redes definidas por <em>software</em></h2>
+<p><strong>SDN</strong> separa el <strong>plano de control</strong> (decide) del <strong>plano de datos</strong> (reenvía) y lo centraliza en un controlador. <strong>OpenFlow</strong> es uno de sus protocolos. <strong>NFV</strong> virtualiza funciones de red, como cortafuegos o balanceadores.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>MAC: 48 bits. Trama: de 64 a 1518 bytes. MTU: 1500.</li>
+	<li>CSMA/CD: Ethernet <em>half-duplex</em>. CSMA/CA: Wi-Fi.</li>
+	<li>VLAN: 802.1Q, 12 bits.</li>
+	<li>STP: gana el identificador más bajo.</li>
+	<li>Cableado horizontal: 90 m más 10 m.</li>
+	<li>Malla completa: n(n - 1) / 2 enlaces.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.ieee802.org/3/" target="_blank" rel="noopener">IEEE 802.3: Ethernet</a></li>
+	<li><a href="https://1.ieee802.org/" target="_blank" rel="noopener">IEEE 802.1: puentes y VLAN</a></li>
+	<li><a href="https://www.ieee802.org/11/" target="_blank" rel="noopener">IEEE 802.11: Wi-Fi</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc7348" target="_blank" rel="noopener">RFC 7348: VXLAN</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

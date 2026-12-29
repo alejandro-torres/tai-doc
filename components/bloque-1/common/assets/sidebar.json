@@ -1,0 +1,58 @@
+{
+    "pageContent": [
+        {
+            "text": "1. Constitución, derechos y Corona",
+            "content": "component-bloque-1-tema-01"
+        },
+        {
+            "text": "2. Cortes, TC y Defensor del Pueblo",
+            "content": "component-bloque-1-tema-02"
+        },
+        {
+            "text": "3. El Gobierno y las Cortes",
+            "content": "component-bloque-1-tema-03"
+        },
+        {
+            "text": "4. EBEP, transparencia y Agenda 2030",
+            "content": "component-bloque-1-tema-04"
+        },
+        {
+            "text": "5. Igualdad, LGTBI y dependencia",
+            "content": "component-bloque-1-tema-05"
+        },
+        {
+            "text": "6. Firma electrónica, DNI y Agenda Digital",
+            "content": "component-bloque-1-tema-06"
+        },
+        {
+            "text": "7. Protección de datos e IA",
+            "content": "component-bloque-1-tema-07"
+        },
+        {
+            "text": "8. Procedimiento electrónico, ENS y ENI",
+            "content": "component-bloque-1-tema-08"
+        },
+        {
+            "text": "9. Sedes, identificación y servicios comunes",
+            "content": "component-bloque-1-tema-09"
+        }
+    ],
+    "links": [
+        {
+            "text": "Convocatoria BOE 2026",
+            "href": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839"
+        },
+        {
+            "text": "Código BOE",
+            "href": "https://www.boe.es/buscar/legislacion.php"
+        },
+        {
+            "text": "Portal Administración Electrónica",
+            "href": "https://administracionelectronica.gob.es/"
+        },
+        {
+            "text": "CCN-CERT",
+            "href": "https://www.ccn-cert.cni.es/"
+        }
+    ]
+}

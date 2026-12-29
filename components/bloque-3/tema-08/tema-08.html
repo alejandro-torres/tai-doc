@@ -1,0 +1,210 @@
+<h1 class="title">Accesibilidad, usabilidad y seguridad en el desarrollo</h1>
+
+<p><strong>Bloque III · Tema 8.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Accesibilidad, diseño universal y usabilidad. Acceso y usabilidad de las tecnologías, productos y servicios relacionados con la sociedad de la información. Confidencialidad y disponibilidad de la información en puestos de usuario final. Conceptos de seguridad en el desarrollo de los sistemas.</div>
+
+<h2>1. Accesibilidad</h2>
+<p>La accesibilidad web permite que cualquier persona, incluidas las que tienen discapacidad, pueda <strong>percibir, comprender, navegar e interactuar</strong> con la web.</p>
+<h3>1.1. Normativa</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Norma</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Directiva (UE) 2016/2102</td><td>Accesibilidad de webs y aplicaciones móviles del sector público</td></tr>
+		<tr><td><strong>Real Decreto 1112/2018</strong></td><td>Su transposición en España</td></tr>
+		<tr><td><strong>UNE-EN 301549</strong></td><td>Norma técnica armonizada. Incorpora las WCAG 2.1, nivel <strong>AA</strong></td></tr>
+		<tr><td>Directiva (UE) 2019/882</td><td>Ley Europea de Accesibilidad, para productos y servicios</td></tr>
+		<tr><td>Ley 11/2023</td><td>Transpone la anterior. Aplicable desde el 28 de junio de 2025</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Obligaciones del Real Decreto 1112/2018:</strong></p>
+<ul>
+	<li>Cumplir los requisitos y publicar una <strong>declaración de accesibilidad</strong> actualizada.</li>
+	<li>Ofrecer un <strong>mecanismo de comunicación</strong> para informar de problemas y pedir información accesible.</li>
+	<li>Contar con una <strong>unidad responsable de accesibilidad</strong>.</li>
+	<li>Revisar periódicamente el cumplimiento y someterse al seguimiento del ministerio competente.</li>
+	<li>Puede alegarse <strong>carga desproporcionada</strong>, justificándola en la declaración.</li>
+</ul>
+<h3>1.2. WCAG</h3>
+<p>Las <strong>Pautas de Accesibilidad para el Contenido Web</strong> las publica la iniciativa <strong>WAI del W3C</strong>. La versión vigente es la <strong>2.2</strong> (octubre de 2023), adoptada en 2025 como norma ISO/IEC 40500:2025.</p>
+<p><strong>Cuatro principios (POUR):</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Principio</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Perceptible</strong></td><td>Texto alternativo, subtítulos, contraste</td></tr>
+		<tr><td><strong>Operable</strong></td><td>Uso con teclado, tiempo suficiente, sin destellos</td></tr>
+		<tr><td><strong>Comprensible</strong></td><td>Idioma declarado, navegación coherente, ayuda con los errores</td></tr>
+		<tr><td><strong>Robusto</strong></td><td>Compatible con navegadores y productos de apoyo</td></tr>
+	</tbody>
+</table>
+</div>
+<p>La jerarquía es: <strong>principios, pautas (13), criterios de conformidad y técnicas</strong>. Los criterios tienen tres niveles: <strong>A, AA y AAA</strong>.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Criterio</th><th scope="col">Nivel</th><th scope="col">Requisito</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Contraste mínimo</td><td><strong>AA</strong></td><td><strong>4,5:1</strong> en texto normal y 3:1 en texto grande</td></tr>
+		<tr><td>Contraste mejorado</td><td>AAA</td><td>7:1 y 4,5:1</td></tr>
+		<tr><td>Contenido no textual</td><td>A</td><td>Alternativa textual</td></tr>
+		<tr><td>Teclado</td><td>A</td><td>Todo se puede usar sin ratón</td></tr>
+		<tr><td>Tamaño del objetivo (2.2)</td><td>AA</td><td>24 × 24 píxeles CSS</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.3. Buenas prácticas</h3>
+<ul>
+	<li><code>alt</code> descriptivo en las imágenes, y vacío (<code>alt=""</code>) si son decorativas.</li>
+	<li><code>label</code> asociado a cada campo y encabezados en orden.</li>
+	<li><code>lang</code> en la etiqueta <code>html</code>.</li>
+	<li>No transmitir información <strong>solo con el color</strong>.</li>
+	<li><strong>WAI-ARIA</strong> añade roles, estados y propiedades cuando HTML no basta. Primera regla: si existe un elemento HTML nativo, úsalo.</li>
+</ul>
+<p><strong>Herramientas:</strong> WAVE, axe, Lighthouse, TAW. Lectores de pantalla: <strong>NVDA</strong>, JAWS, VoiceOver, TalkBack. El <strong>Observatorio de Accesibilidad Web</strong> revisa los portales de las Administraciones.</p>
+<h2>2. Usabilidad</h2>
+<p>Según la <strong>ISO 9241-11</strong>, es el grado en que un producto puede ser usado por determinados usuarios para lograr objetivos con <strong>eficacia, eficiencia y satisfacción</strong> en un contexto de uso.</p>
+<p><strong>Las 10 heurísticas de Jakob Nielsen:</strong></p>
+<ol>
+	<li>Visibilidad del estado del sistema.</li>
+	<li>Correspondencia entre el sistema y el mundo real.</li>
+	<li>Control y libertad del usuario.</li>
+	<li>Consistencia y estándares.</li>
+	<li>Prevención de errores.</li>
+	<li>Reconocer antes que recordar.</li>
+	<li>Flexibilidad y eficiencia de uso.</li>
+	<li>Diseño estético y minimalista.</li>
+	<li>Ayudar a reconocer, diagnosticar y recuperarse de los errores.</li>
+	<li>Ayuda y documentación.</li>
+</ol>
+<p><strong>Técnicas de evaluación:</strong> pruebas con usuarios, evaluación heurística, <em>card sorting</em> (ordenar tarjetas), test A/B, mapas de calor y seguimiento ocular. <strong>Fases del diseño centrado en el usuario:</strong> investigar, definir, prototipar (<em>wireframe</em>, <em>mockup</em>, prototipo) y evaluar.</p>
+<div class="alert alert-warning" role="note">Accesibilidad no es lo mismo que usabilidad. La primera asegura que <strong>todos puedan</strong> usar el producto; la segunda, que sea <strong>fácil y eficaz</strong>.</div>
+<h2>3. Seguridad en el puesto del usuario final</h2>
+<h3>3.1. Confidencialidad</h3>
+<ul>
+	<li><strong>Cifrado del disco:</strong> BitLocker (Windows), FileVault (macOS), LUKS (Linux).</li>
+	<li><strong>Autenticación multifactor</strong>: algo que se <strong>sabe</strong>, que se <strong>tiene</strong> o que se <strong>es</strong>.</li>
+	<li><strong>Mínimo privilegio</strong> y bloqueo automático de la sesión.</li>
+	<li><strong>DLP:</strong> previene la fuga de datos.</li>
+	<li>Mesa limpia y borrado seguro de soportes.</li>
+</ul>
+<h3>3.2. Disponibilidad</h3>
+<ul>
+	<li>Copias de seguridad y sincronización con el servidor o la nube.</li>
+	<li>Actualizaciones y parches.</li>
+	<li>Antivirus y <strong>EDR</strong>.</li>
+	<li><strong>SAI</strong>, equipos de reserva e imágenes de despliegue.</li>
+	<li>Datos de trabajo en unidades de red, no en el disco local.</li>
+</ul>
+<h2>4. Seguridad en el desarrollo</h2>
+<h3>4.1. Desarrollo seguro</h3>
+<ul>
+	<li><strong>Seguridad desde el diseño</strong> y por defecto.</li>
+	<li><strong>DevSecOps:</strong> integra la seguridad en todo el ciclo (<em>shift left</em>).</li>
+	<li><strong>Modelado de amenazas STRIDE:</strong> suplantación, manipulación, repudio, revelación de información, denegación de servicio y elevación de privilegios.</li>
+	<li><strong>Principios:</strong> mínimo privilegio, defensa en profundidad, fallo seguro, no confiar en la entrada, separación de funciones.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Prueba</th><th scope="col">Cómo</th><th scope="col">Cuándo</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>SAST</strong></td><td>Analiza el <strong>código fuente</strong> (caja blanca)</td><td>Al programar</td></tr>
+		<tr><td><strong>DAST</strong></td><td>Ataca la aplicación <strong>en ejecución</strong> (caja negra)</td><td>En pruebas</td></tr>
+		<tr><td><strong>IAST</strong></td><td>Combina ambas con agentes internos</td><td>En pruebas</td></tr>
+		<tr><td><strong>SCA</strong></td><td>Revisa las <strong>dependencias</strong> de terceros</td><td>En todo el ciclo</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>4.2. OWASP Top 10</h3>
+<p>Lista de los riesgos más críticos en aplicaciones web. La edición de <strong>2025</strong> ha sustituido a la de 2021.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">2021</th><th scope="col">2025</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1</td><td>Pérdida del control de acceso</td><td>Pérdida del control de acceso</td></tr>
+		<tr><td>2</td><td>Fallos criptográficos</td><td>Configuración de seguridad incorrecta</td></tr>
+		<tr><td>3</td><td>Inyección</td><td>Fallos en la cadena de suministro de <em>software</em></td></tr>
+		<tr><td>4</td><td>Diseño inseguro</td><td>Fallos criptográficos</td></tr>
+		<tr><td>5</td><td>Configuración de seguridad incorrecta</td><td>Inyección</td></tr>
+		<tr><td>6</td><td>Componentes vulnerables y desactualizados</td><td>Diseño inseguro</td></tr>
+		<tr><td>7</td><td>Fallos de identificación y autenticación</td><td>Fallos de autenticación</td></tr>
+		<tr><td>8</td><td>Fallos de integridad del <em>software</em> y los datos</td><td>Fallos de integridad del <em>software</em> o los datos</td></tr>
+		<tr><td>9</td><td>Fallos en el registro y la monitorización</td><td>Fallos en el registro y las alertas</td></tr>
+		<tr><td>10</td><td>Falsificación de peticiones del servidor (SSRF)</td><td>Gestión incorrecta de condiciones excepcionales</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>4.3. Ataques habituales y su defensa</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ataque</th><th scope="col">En qué consiste</th><th scope="col">Defensa</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Inyección SQL</strong></td><td>Introducir SQL en los datos de entrada</td><td><strong>Consultas parametrizadas</strong></td></tr>
+		<tr><td><strong>XSS</strong></td><td>Ejecutar código en el navegador de la víctima. Reflejado, almacenado o basado en DOM</td><td><strong>Codificar la salida</strong>, política CSP</td></tr>
+		<tr><td><strong>CSRF</strong></td><td>Forzar una acción con la sesión de la víctima</td><td><strong><em>Token</em> anti-CSRF</strong>, cookies <code>SameSite</code></td></tr>
+		<tr><td><strong>SSRF</strong></td><td>Hacer que el servidor pida recursos internos</td><td>Listas de destinos permitidos</td></tr>
+		<tr><td>Secuestro de sesión</td><td>Robar el identificador de sesión</td><td>Cookies <code>Secure</code> y <code>HttpOnly</code>, regenerar el identificador</td></tr>
+		<tr><td>Recorrido de directorios</td><td>Acceder a ficheros con <code>../</code></td><td>Validar rutas</td></tr>
+		<tr><td>Desbordamiento de búfer</td><td>Escribir fuera de la memoria reservada</td><td>Comprobar límites, lenguajes seguros</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-java">
+// Vulnerable: la entrada pasa a formar parte de la consulta
+String mala = "SELECT * FROM usuario WHERE nombre = '" + nombre + "'";
+
+// Segura: la entrada se trata siempre como dato
+PreparedStatement ps = con.prepareStatement("SELECT * FROM usuario WHERE nombre = ?");
+ps.setString(1, nombre);
+ResultSet rs = ps.executeQuery();
+</code></pre>
+</div>
+<h3>4.4. Contraseñas y secretos</h3>
+<ul>
+	<li>Las contraseñas se guardan con una función <strong><em>hash</em> lenta y con sal</strong>: <strong>Argon2</strong>, bcrypt, scrypt o PBKDF2. Nunca en claro, ni con MD5 o SHA-1.</li>
+	<li>Los secretos no se guardan en el código ni en el repositorio. Se usan variables de entorno o gestores de secretos.</li>
+</ul>
+<h3>4.5. Cabeceras HTTP de seguridad</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Cabecera</th><th scope="col">Efecto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>Strict-Transport-Security</code></td><td>Obliga a usar HTTPS (HSTS)</td></tr>
+		<tr><td><code>Content-Security-Policy</code></td><td>Limita de dónde se carga el contenido</td></tr>
+		<tr><td><code>X-Content-Type-Options: nosniff</code></td><td>Evita que se adivine el tipo</td></tr>
+		<tr><td><code>X-Frame-Options</code></td><td>Evita el <em>clickjacking</em></td></tr>
+	</tbody>
+</table>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>WCAG: 4 principios y niveles A, AA y AAA. En el sector público se exige AA.</li>
+	<li>Contraste AA: 4,5:1.</li>
+	<li>Usabilidad: eficacia, eficiencia y satisfacción.</li>
+	<li>SAST mira el código; DAST ataca la aplicación.</li>
+	<li>Inyección SQL: consultas parametrizadas. XSS: codificar la salida.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699" target="_blank" rel="noopener">Real Decreto 1112/2018</a></li>
+	<li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a></li>
+	<li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Heurísticas de Nielsen</a></li>
+	<li><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

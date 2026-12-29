@@ -1,0 +1,307 @@
+<h1 class="title">Lenguajes de programación</h1>
+
+<p><strong>Bloque III · Tema 2.</strong> Desarrollo de sistemas</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Lenguajes de programación. Representación de tipos de datos. Operadores. Instrucciones condicionales. Bucles y recursividad. Procedimientos, funciones y parámetros. Vectores y registros. Estructura de un programa.</div>
+
+<h2>1. Clasificación</h2>
+<h3>1.1. Por nivel de abstracción</h3>
+<ul>
+	<li><strong>Bajo nivel:</strong> código máquina y <strong>ensamblador</strong>, ligados al procesador.</li>
+	<li><strong>Alto nivel:</strong> C, Java, Python... Portables y más legibles.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Generación</th><th scope="col">Lenguajes</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1.ª</td><td>Código máquina</td></tr>
+		<tr><td>2.ª</td><td>Ensamblador</td></tr>
+		<tr><td>3.ª</td><td>Alto nivel: C, Java, COBOL</td></tr>
+		<tr><td>4.ª</td><td>Orientados a un fin: SQL</td></tr>
+		<tr><td>5.ª</td><td>Basados en lógica e IA: Prolog</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.2. Por forma de ejecución</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Funcionamiento</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Compilado</strong></td><td>Se traduce entero a código máquina antes de ejecutar</td><td>C, C++, Go, Rust</td></tr>
+		<tr><td><strong>Interpretado</strong></td><td>Se traduce al ejecutarse</td><td>Python, PHP, JavaScript</td></tr>
+		<tr><td><strong>Intermedio</strong></td><td>Se compila a código intermedio que ejecuta una máquina virtual, normalmente con compilación <strong>JIT</strong></td><td>Java (<em>bytecode</em>, JVM), C# (CIL, CLR)</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Fases de compilación:</strong> análisis <strong>léxico</strong> (<em>tokens</em>), <strong>sintáctico</strong> (árbol), <strong>semántico</strong> (tipos), código intermedio, optimización y generación de código. El <strong>enlazador (<em>linker</em>)</strong> une los módulos objeto con las bibliotecas y el <strong>cargador</strong> los lleva a memoria.</p>
+<h3>1.3. Por paradigma</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Paradigma</th><th scope="col">Idea</th><th scope="col">Ejemplos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Imperativo</strong></td><td>Secuencia de órdenes que cambian el estado</td><td>C, Pascal</td></tr>
+		<tr><td>Estructurado</td><td>Secuencia, selección e iteración, sin GOTO</td><td>C, Pascal</td></tr>
+		<tr><td><strong>Orientado a objetos</strong></td><td>Objetos que colaboran</td><td>Java, C#, Smalltalk</td></tr>
+		<tr><td><strong>Declarativo</strong></td><td>Se dice qué se quiere, no cómo</td><td>SQL, Prolog</td></tr>
+		<tr><td><strong>Funcional</strong></td><td>Funciones puras, sin estado mutable</td><td>Haskell, Lisp, Erlang</td></tr>
+		<tr><td><strong>Lógico</strong></td><td>Hechos y reglas</td><td>Prolog</td></tr>
+	</tbody>
+</table>
+</div>
+<p>El <strong>teorema de Böhm-Jacopini</strong> demuestra que cualquier programa se puede escribir con tres estructuras: <strong>secuencia, selección e iteración</strong>.</p>
+<h3>1.4. Por sistema de tipos</h3>
+<ul>
+	<li><strong>Estático</strong> (se comprueba al compilar: Java, C) o <strong>dinámico</strong> (al ejecutar: Python, JavaScript).</li>
+	<li><strong>Fuerte</strong> (no mezcla tipos sin conversión: Python, Java) o <strong>débil</strong> (convierte implícitamente: JavaScript, C).</li>
+</ul>
+<h2>2. Tipos de datos, variables y operadores</h2>
+<h3>2.1. Tipos primitivos de Java</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Tamaño</th><th scope="col">Rango o uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>byte</code></td><td>8 bits</td><td>-128 a 127</td></tr>
+		<tr><td><code>short</code></td><td>16 bits</td><td>-32.768 a 32.767</td></tr>
+		<tr><td><code>int</code></td><td>32 bits</td><td>±2.147 millones aproximadamente</td></tr>
+		<tr><td><code>long</code></td><td>64 bits</td><td>Sufijo <code>L</code></td></tr>
+		<tr><td><code>float</code></td><td>32 bits</td><td>Sufijo <code>f</code></td></tr>
+		<tr><td><code>double</code></td><td>64 bits</td><td>Decimal por defecto</td></tr>
+		<tr><td><code>char</code></td><td>16 bits</td><td>Unidad UTF-16</td></tr>
+		<tr><td><code>boolean</code></td><td>Depende de la JVM</td><td><code>true</code> o <code>false</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p><code>String</code> <strong>no es primitivo</strong>: es una clase, y sus objetos son <strong>inmutables</strong>.</p>
+<h3>2.2. Variables y constantes</h3>
+<ul>
+	<li><strong>Ámbito (<em>scope</em>):</strong> zona del programa donde se conoce la variable. Local o global.</li>
+	<li><strong>Constante:</strong> su valor no cambia (<code>final</code> en Java, <code>const</code> en C# y JavaScript).</li>
+	<li><strong>Conversión:</strong> implícita, de menor a mayor capacidad, o explícita (<em>casting</em>), que puede perder información.</li>
+</ul>
+<h3>2.3. Operadores</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Operadores en C y Java</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Aritméticos</td><td><code>+ - * / %</code></td></tr>
+		<tr><td>Incremento</td><td><code>++i</code> (antes de usar), <code>i++</code> (después de usar)</td></tr>
+		<tr><td>Relacionales</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td></tr>
+		<tr><td>Lógicos</td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td></tr>
+		<tr><td>De bits</td><td><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&gt;&gt;&gt;</code></td></tr>
+		<tr><td>Asignación</td><td><code>= += -= *= /=</code></td></tr>
+		<tr><td>Ternario</td><td><code>condición ? a : b</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Precedencia, de mayor a menor:</strong> paréntesis, unarios, multiplicativos, aditivos, desplazamientos, relacionales, igualdad, bits, lógicos, ternario y asignación.</p>
+<p><code>&amp;&amp;</code> y <code>||</code> se evalúan <strong>en cortocircuito</strong>: si el primer operando decide el resultado, no se evalúa el segundo.</p>
+<div class="center-horizontal">
+<pre><code class="language-java">
+int a = 7 / 2;        // 3: división entera
+double b = 7 / 2.0;   // 3.5
+int c = 7 % 2;        // 1: resto
+int i = 5;
+int j = i++;          // j vale 5, i vale 6
+int k = ++i;          // i vale 7, k vale 7
+int d = 5 &lt;&lt; 1;       // 10: desplazar a la izquierda multiplica por 2
+</code></pre>
+</div>
+<h2>3. Estructuras de control</h2>
+<h3>3.1. Condicionales</h3>
+<div class="center-horizontal">
+<pre><code class="language-java">
+if (nota &gt;= 5) {
+    System.out.println("Aprobado");
+} else {
+    System.out.println("Suspenso");
+}
+
+switch (grupo) {
+    case "C1":
+        System.out.println("Bachiller o Técnico");
+        break;              // sin break, sigue ejecutando el caso siguiente
+    case "C2":
+        System.out.println("ESO");
+        break;
+    default:
+        System.out.println("Otro");
+}
+</code></pre>
+</div>
+<h3>3.2. Bucles</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Bucle</th><th scope="col">Comprueba la condición</th><th scope="col">Ejecuciones mínimas</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>while</code></td><td>Antes</td><td>0</td></tr>
+		<tr><td><strong><code>do-while</code></strong></td><td><strong>Después</strong></td><td><strong>1</strong></td></tr>
+		<tr><td><code>for</code></td><td>Antes</td><td>0</td></tr>
+		<tr><td><code>for-each</code></td><td>Recorre una colección</td><td>0</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-java">
+for (int n = 1; n &lt;= 5; n++) {
+    if (n == 2) continue;   // salta a la siguiente vuelta
+    if (n == 4) break;      // sale del bucle
+    System.out.println(n);  // imprime 1 y 3
+}
+</code></pre>
+</div>
+<h2>4. Funciones y procedimientos</h2>
+<ul>
+	<li><strong>Función:</strong> devuelve un valor. <strong>Procedimiento:</strong> no lo devuelve (<code>void</code>).</li>
+	<li><strong>Parámetros formales:</strong> los de la definición. <strong>Reales o argumentos:</strong> los de la llamada.</li>
+</ul>
+<h3>4.1. Paso de parámetros</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Forma</th><th scope="col">Qué recibe la función</th><th scope="col">¿Cambia el original?</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Por valor</strong></td><td>Una <strong>copia</strong></td><td>No</td></tr>
+		<tr><td><strong>Por referencia</strong></td><td>La <strong>dirección</strong></td><td>Sí</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="alert alert-warning" role="note"><strong>Java pasa siempre por valor.</strong> Con los objetos, lo que copia es la referencia: se puede modificar el objeto, pero no hacer que la variable original apunte a otro.</div>
+<div class="center-horizontal">
+<pre><code class="language-c">
+#include &lt;stdio.h&gt;
+
+void porValor(int x)       { x = 100; }
+void porReferencia(int *x) { *x = 100; }
+
+int main(void) {
+    int a = 1, b = 1;
+    porValor(a);
+    porReferencia(&amp;b);
+    printf("%d %d\n", a, b);   /* imprime: 1 100 */
+    return 0;
+}
+</code></pre>
+</div>
+<h3>4.2. Recursividad</h3>
+<p>Una función recursiva <strong>se llama a sí misma</strong>. Necesita un <strong>caso base</strong> que la detenga y un <strong>caso recursivo</strong> que se acerque a él. Cada llamada ocupa la pila, y sin caso base se produce un <strong>desbordamiento de pila (<em>stack overflow</em>)</strong>.</p>
+<div class="center-horizontal">
+<pre><code class="language-java">
+static long factorial(int n) {
+    if (n &lt;= 1) return 1;            // caso base
+    return n * factorial(n - 1);     // caso recursivo
+}
+
+static int fibonacci(int n) {
+    if (n &lt; 2) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+</code></pre>
+</div>
+<p>Tipos: directa o indirecta (dos funciones se llaman entre sí), simple o múltiple, y <strong>de cola</strong> (la llamada es lo último y algunos compiladores la convierten en bucle).</p>
+<h2>5. Vectores y registros</h2>
+<ul>
+	<li><strong>Vector (<em>array</em>):</strong> elementos del <strong>mismo tipo</strong> en posiciones contiguas. En C, Java, Python y JavaScript empiezan en el índice <strong>0</strong>.</li>
+	<li><strong>Matriz:</strong> <em>array</em> de dos dimensiones.</li>
+	<li><strong>Registro:</strong> campos de <strong>distinto tipo</strong> (<code>struct</code> en C, <code>record</code> en Java y C#).</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-java">
+int[] v = {10, 20, 30};
+System.out.println(v[0]);        // 10
+System.out.println(v.length);    // 3
+// v[3] lanza ArrayIndexOutOfBoundsException
+
+int[][] m = new int[2][3];       // 2 filas y 3 columnas
+
+record Empleado(String nombre, int nivel) {}
+</code></pre>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-c">
+struct Empleado {
+    char nombre[50];
+    int nivel;
+};
+struct Empleado e = {"Ana", 15};
+struct Empleado *p = &amp;e;
+/* e.nivel y p-&gt;nivel acceden al mismo campo */
+</code></pre>
+</div>
+<h2>6. Estructura de un programa</h2>
+<p>Un programa suele tener <strong>cabecera</strong> (bibliotecas), <strong>declaraciones</strong> y <strong>cuerpo</strong> (entrada, proceso y salida).</p>
+<p><strong>Memoria de un proceso:</strong> código, datos (variables globales y estáticas), <strong>pila</strong> (<em>stack</em>: variables locales y llamadas) y <strong>montículo</strong> (<em>heap</em>: memoria dinámica). En C se libera con <code>free</code>; en Java y C# lo hace el <strong>recolector de basura</strong>.</p>
+<p>El mismo programa en Java y en Python:</p>
+<div class="center-horizontal">
+<pre><code class="language-java">
+public class Suma {
+    public static void main(String[] args) {
+        int total = 0;
+        for (int i = 1; i &lt;= 10; i++) {
+            total += i;
+        }
+        System.out.println("Total: " + total);   // Total: 55
+    }
+}
+</code></pre>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-python">
+total = 0
+for i in range(1, 11):    # range no incluye el último valor
+    total += i
+print(f"Total: {total}")  # Total: 55
+</code></pre>
+</div>
+<h2>7. Errores y excepciones</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Error</th><th scope="col">Cuándo aparece</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Sintáctico</td><td>Al compilar o interpretar</td></tr>
+		<tr><td>De ejecución</td><td>Al ejecutar (dividir entre cero)</td></tr>
+		<tr><td>Lógico</td><td>El programa funciona, pero el resultado es incorrecto</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-java">
+try {
+    int r = 10 / divisor;
+} catch (ArithmeticException e) {
+    System.out.println("No se puede dividir entre cero");
+} finally {
+    System.out.println("Se ejecuta siempre");
+}
+</code></pre>
+</div>
+<h2>Repaso rápido</h2>
+<ul>
+	<li><code>do-while</code> se ejecuta al menos una vez.</li>
+	<li><code>i++</code> usa y luego suma; <code>++i</code> suma y luego usa.</li>
+	<li>Java pasa siempre por valor.</li>
+	<li>Recursividad: caso base y caso recursivo.</li>
+	<li>Vector: mismo tipo. Registro: tipos distintos.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://docs.oracle.com/javase/specs/" target="_blank" rel="noopener">The Java Language Specification</a></li>
+	<li><a href="https://en.cppreference.com/w/c/language" target="_blank" rel="noopener">cppreference: lenguaje C</a></li>
+	<li><a href="https://docs.python.org/es/3/" target="_blank" rel="noopener">Documentación de Python</a></li>
+	<li><a href="https://learn.microsoft.com/es-es/dotnet/csharp/" target="_blank" rel="noopener">Referencia de C#</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

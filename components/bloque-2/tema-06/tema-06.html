@@ -1,0 +1,256 @@
+<h1 class="title">Inteligencia artificial, inteligencia de negocio y OLAP</h1>
+
+<p><strong>Bloque II · Tema 6.</strong> Tecnología básica</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.</div>
+
+<div class="alert alert-warning" role="note">Este tema es <strong>nuevo</strong> en la convocatoria de 2026. No aparece en temarios anteriores ni hay exámenes previos con sus preguntas.</div>
+<h2>1. Fundamentos de inteligencia artificial</h2>
+<p>La IA es la rama de la informática que crea sistemas capaces de realizar tareas asociadas a la inteligencia humana: razonar, aprender, percibir, comprender el lenguaje o decidir. El Reglamento europeo define «sistema de IA» como un sistema basado en máquinas, con distintos niveles de autonomía, que <strong>infiere</strong> a partir de la información de entrada cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones).</p>
+<h3>1.1. Un poco de historia</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Año</th><th scope="col">Hito</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1950</td><td>Alan Turing propone el <strong>test de Turing</strong></td></tr>
+		<tr><td>1956</td><td>Conferencia de <strong>Dartmouth</strong>: John McCarthy acuña «inteligencia artificial»</td></tr>
+		<tr><td>1997</td><td>Deep Blue vence a Kaspárov al ajedrez</td></tr>
+		<tr><td>2012</td><td>AlexNet impulsa el aprendizaje profundo</td></tr>
+		<tr><td>2016</td><td>AlphaGo vence a Lee Sedol al go</td></tr>
+		<tr><td><strong>2017</strong></td><td>Se publica la arquitectura <strong><em>Transformer</em></strong> («Attention Is All You Need»)</td></tr>
+		<tr><td>2022</td><td>ChatGPT populariza la IA generativa</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>1.2. Clasificación</h3>
+<ul>
+	<li><strong>IA débil o estrecha:</strong> resuelve tareas concretas. Es la que existe hoy.</li>
+	<li><strong>IA fuerte o general (AGI):</strong> igualaría la capacidad humana en cualquier tarea. Es hipotética.</li>
+	<li><strong>IA simbólica:</strong> reglas y lógica, como los <strong>sistemas expertos</strong> (base de conocimiento y motor de inferencia).</li>
+	<li><strong>IA conexionista:</strong> redes neuronales que aprenden de datos.</li>
+</ul>
+<p>Relación entre conceptos: <strong>IA ⊃ aprendizaje automático ⊃ aprendizaje profundo ⊃ gran parte de la IA generativa actual</strong>.</p>
+<h2>2. Tecnologías asociadas</h2>
+<h3>2.1. Aprendizaje automático (<em>machine learning</em>)</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Datos</th><th scope="col">Tareas</th><th scope="col">Algoritmos</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Supervisado</strong></td><td><strong>Etiquetados</strong></td><td>Clasificación (categorías) y <strong>regresión</strong> (valores numéricos)</td><td>Regresión lineal y logística, árboles, <em>random forest</em>, SVM, k-NN</td></tr>
+		<tr><td><strong>No supervisado</strong></td><td>Sin etiquetar</td><td><strong>Agrupamiento</strong>, reducción de dimensiones, asociación</td><td><strong>k-means</strong>, DBSCAN, PCA, Apriori</td></tr>
+		<tr><td><strong>Por refuerzo</strong></td><td>Recompensas y penalizaciones</td><td>Aprender una política de actuación</td><td><em>Q-learning</em></td></tr>
+		<tr><td>Semisupervisado y autosupervisado</td><td>Pocas etiquetas, o generadas de los propios datos</td><td>Preentrenar modelos</td><td></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Proceso:</strong> definir el problema, reunir y preparar datos, dividirlos en <strong>entrenamiento, validación y prueba</strong>, entrenar, evaluar, desplegar y vigilar la <strong>deriva</strong> (<em>drift</em>). <strong>CRISP-DM</strong> es la metodología clásica; <strong>MLOps</strong> automatiza el ciclo.</p>
+<ul>
+	<li><strong>Sobreajuste (<em>overfitting</em>):</strong> el modelo memoriza y falla con datos nuevos.</li>
+	<li><strong>Subajuste (<em>underfitting</em>):</strong> es demasiado simple para captar el patrón.</li>
+</ul>
+<h3>2.2. Métricas de clasificación</h3>
+<p>A partir de la <strong>matriz de confusión</strong> (verdaderos y falsos, positivos y negativos):</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Métrica</th><th scope="col">Fórmula</th><th scope="col">Pregunta que responde</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Exactitud (<em>accuracy</em>)</td><td>(VP + VN) / total</td><td>¿Cuántos aciertos hay en total?</td></tr>
+		<tr><td><strong>Precisión</strong></td><td>VP / (VP + FP)</td><td>De los que dije positivos, ¿cuántos lo eran?</td></tr>
+		<tr><td><strong>Exhaustividad (<em>recall</em>)</strong></td><td>VP / (VP + FN)</td><td>De los positivos reales, ¿cuántos detecté?</td></tr>
+		<tr><td>F1</td><td>Media armónica de las dos anteriores</td><td>Equilibrio entre ambas</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.3. Redes neuronales y aprendizaje profundo</h3>
+<p>Una red tiene una capa de entrada, capas ocultas y una de salida. Cada neurona suma sus entradas ponderadas por <strong>pesos</strong> y aplica una <strong>función de activación</strong> (ReLU, sigmoide...). Aprende por <strong>retropropagación</strong> y descenso de gradiente.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Arquitectura</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>CNN</strong> (convolucional)</td><td>Imágenes</td></tr>
+		<tr><td><strong>RNN, LSTM</strong> (recurrentes)</td><td>Secuencias y series temporales</td></tr>
+		<tr><td><strong><em>Transformer</em></strong></td><td>Lenguaje y, cada vez más, cualquier dato. Usa <strong>mecanismo de atención</strong></td></tr>
+		<tr><td>GAN</td><td>Generación mediante dos redes que compiten</td></tr>
+		<tr><td>Modelos de difusión</td><td>Generación de imágenes</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>2.4. IA generativa y grandes modelos de lenguaje</h3>
+<ul>
+	<li><strong>LLM:</strong> modelo entrenado con enormes cantidades de texto que predice el siguiente <strong><em>token</em></strong>.</li>
+	<li><strong>Modelo fundacional o de uso general:</strong> sirve de base para muchas tareas.</li>
+	<li><strong><em>Prompt</em>:</strong> instrucción que se le da al modelo. <strong>Ventana de contexto:</strong> cantidad de <em>tokens</em> que puede considerar a la vez.</li>
+	<li><strong>Ajuste fino (<em>fine-tuning</em>):</strong> reentrenarlo con datos propios.</li>
+	<li><strong>RAG (generación aumentada por recuperación):</strong> busca documentos relevantes y los añade al contexto. Reduce errores y permite citar fuentes.</li>
+	<li><strong>Incrustaciones (<em>embeddings</em>):</strong> vectores que representan el significado. Se guardan en bases de datos vectoriales.</li>
+	<li><strong>Agentes:</strong> sistemas que planifican y usan herramientas para completar tareas.</li>
+	<li><strong>Alucinación:</strong> respuesta falsa, pero verosímil.</li>
+</ul>
+<h2>3. Áreas de aplicación</h2>
+<ul>
+	<li><strong>Procesamiento del lenguaje natural (PLN):</strong> traducción, resumen, <em>chatbots</em>, análisis de sentimiento.</li>
+	<li><strong>Visión artificial:</strong> OCR, reconocimiento de objetos, diagnóstico por imagen.</li>
+	<li><strong>Voz:</strong> transcripción y síntesis.</li>
+	<li><strong>Sistemas de recomendación.</strong></li>
+	<li><strong>Robótica</strong> y vehículos autónomos.</li>
+	<li><strong>Predicción y detección de anomalías:</strong> fraude, mantenimiento, ciberseguridad.</li>
+	<li><strong>Administración pública:</strong> atención ciudadana, clasificación de documentos, detección de fraude, anonimización.</li>
+</ul>
+<p>No confundir con la <strong>RPA</strong> (automatización robótica de procesos), que repite reglas fijas y no necesariamente usa IA.</p>
+<h2>4. Uso responsable y riesgos</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Riesgo</th><th scope="col">Descripción</th><th scope="col">Mitigación</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>Sesgo y discriminación</strong></td><td>Reproduce prejuicios de los datos</td><td>Datos representativos y auditorías</td></tr>
+		<tr><td><strong>Opacidad</strong> («caja negra»)</td><td>No se sabe por qué decide</td><td><strong>Explicabilidad (XAI)</strong>, documentación</td></tr>
+		<tr><td><strong>Privacidad</strong></td><td>Uso o filtración de datos personales</td><td>Minimización, evaluación de impacto</td></tr>
+		<tr><td>Desinformación</td><td><em>Deepfakes</em> y noticias falsas</td><td>Etiquetado, verificación</td></tr>
+		<tr><td>Seguridad</td><td>Envenenamiento de datos, ejemplos adversarios, <strong><em>prompt injection</em></strong></td><td>Pruebas y controles de acceso</td></tr>
+		<tr><td>Propiedad intelectual</td><td>Entrenamiento con obras protegidas</td><td>Licencias y transparencia</td></tr>
+		<tr><td>Dependencia</td><td>Exceso de confianza en la máquina</td><td><strong>Supervisión humana</strong></td></tr>
+		<tr><td>Medio ambiente</td><td>Consumo de energía y agua</td><td>Modelos eficientes</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Directrices éticas para una IA fiable (Comisión Europea, 2019).</strong> Son siete requisitos:</p>
+<ol>
+	<li>Acción y supervisión humanas.</li>
+	<li>Solidez técnica y seguridad.</li>
+	<li>Gestión de la privacidad y de los datos.</li>
+	<li>Transparencia.</li>
+	<li>Diversidad, no discriminación y equidad.</li>
+	<li>Bienestar social y ambiental.</li>
+	<li>Rendición de cuentas.</li>
+</ol>
+<p><strong>Buenas prácticas para un empleado público:</strong> no introducir datos personales ni información reservada en herramientas no autorizadas, verificar siempre los resultados, informar de que se usa IA cuando proceda y mantener la decisión en manos de una persona.</p>
+<p>El marco legal (Reglamento (UE) 2024/1689, niveles de riesgo y calendario) se estudia en el <strong>tema 7 del Bloque I</strong>.</p>
+<h2>5. Inteligencia de negocio</h2>
+<p>La <strong>inteligencia de negocio (BI)</strong> reúne las técnicas y herramientas que convierten los datos de una organización en información útil para decidir.</p>
+<h3>5.1. Tipos de analítica</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Pregunta</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Descriptiva</td><td>¿Qué ha pasado?</td></tr>
+		<tr><td>Diagnóstica</td><td>¿Por qué ha pasado?</td></tr>
+		<tr><td>Predictiva</td><td>¿Qué pasará?</td></tr>
+		<tr><td>Prescriptiva</td><td>¿Qué conviene hacer?</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>5.2. Arquitectura</h3>
+<ol>
+	<li><strong>Fuentes:</strong> sistemas operacionales, ficheros, API.</li>
+	<li><strong>ETL:</strong> extraer, transformar y cargar. En <strong>ELT</strong> se carga primero y se transforma en el destino.</li>
+	<li><strong>Almacén de datos.</strong></li>
+	<li><strong>Explotación:</strong> informes, OLAP, minería de datos y cuadros de mando.</li>
+</ol>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Repositorio</th><th scope="col">Características</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong><em>Data warehouse</em></strong></td><td>Datos estructurados e integrados de toda la organización</td></tr>
+		<tr><td><strong><em>Data mart</em></strong></td><td>Subconjunto para un departamento</td></tr>
+		<tr><td><strong><em>Data lake</em></strong></td><td>Datos en bruto de cualquier formato (<em>schema-on-read</em>)</td></tr>
+		<tr><td><em>Lakehouse</em></td><td>Combina el lago con las garantías del almacén</td></tr>
+	</tbody>
+</table>
+</div>
+<p>Según <strong>Bill Inmon</strong>, un almacén de datos es <strong>orientado a temas, integrado, no volátil y variable en el tiempo</strong>. Inmon propone un diseño descendente (primero el almacén corporativo) y <strong>Ralph Kimball</strong>, ascendente (primero los <em>data marts</em>).</p>
+<h3>5.3. Cuadros de mando</h3>
+<ul>
+	<li><strong><em>Dashboard</em> (operativo):</strong> muestra indicadores en tiempo casi real.</li>
+	<li><strong>Cuadro de mando integral (<em>Balanced Scorecard</em>, Kaplan y Norton, 1992):</strong> herramienta estratégica con <strong>cuatro perspectivas</strong>: <strong>financiera, clientes, procesos internos, y aprendizaje y crecimiento</strong>.</li>
+	<li><strong>KPI:</strong> indicador clave de rendimiento. Debe ser <strong>SMART</strong>: específico, medible, alcanzable, relevante y con plazo.</li>
+</ul>
+<p><strong>Herramientas:</strong> Power BI, Tableau, Qlik, MicroStrategy, SAP BusinessObjects, Pentaho y Apache Superset.</p>
+<h2>6. OLTP y OLAP</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col"><strong>OLTP</strong></th><th scope="col"><strong>OLAP</strong></th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Finalidad</td><td>Operativa diaria</td><td>Análisis y decisión</td></tr>
+		<tr><td>Operaciones</td><td>Muchas y cortas: inserciones y actualizaciones</td><td>Pocas y complejas: consultas agregadas</td></tr>
+		<tr><td>Datos</td><td>Actuales y detallados</td><td>Históricos y resumidos</td></tr>
+		<tr><td>Diseño</td><td><strong>Normalizado</strong></td><td><strong>Desnormalizado</strong>, multidimensional</td></tr>
+		<tr><td>Usuarios</td><td>Muchos, operativos</td><td>Pocos, analistas y directivos</td></tr>
+		<tr><td>Rendimiento</td><td>Transacciones por segundo</td><td>Tiempo de respuesta de la consulta</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>6.1. Modelo multidimensional</h3>
+<ul>
+	<li><strong>Hechos:</strong> lo que se mide (importe, número de expedientes).</li>
+	<li><strong>Dimensiones:</strong> ejes de análisis (tiempo, provincia, tipo).</li>
+	<li><strong>Jerarquías:</strong> niveles dentro de una dimensión (año, trimestre, mes, día).</li>
+	<li><strong>Esquema en estrella:</strong> tabla de hechos con dimensiones <strong>sin normalizar</strong>.</li>
+	<li><strong>Copo de nieve:</strong> dimensiones <strong>normalizadas</strong> en varias tablas.</li>
+	<li><strong>Constelación:</strong> varias tablas de hechos que comparten dimensiones.</li>
+</ul>
+<h3>6.2. Operaciones sobre el cubo</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Operación</th><th scope="col">Efecto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong><em>Drill-down</em></strong></td><td>Más detalle (de año a mes)</td></tr>
+		<tr><td><strong><em>Roll-up</em></strong></td><td>Más agregado (de mes a año)</td></tr>
+		<tr><td><strong><em>Slice</em></strong></td><td>Fija el valor de <strong>una</strong> dimensión</td></tr>
+		<tr><td><strong><em>Dice</em></strong></td><td>Subcubo con valores de <strong>varias</strong> dimensiones</td></tr>
+		<tr><td><strong><em>Pivot</em></strong></td><td>Rota los ejes</td></tr>
+		<tr><td><em>Drill-through</em></td><td>Baja a los datos de origen</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>6.3. Tipos de servidores OLAP</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Almacenamiento</th><th scope="col">Ventaja</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>ROLAP</strong></td><td>Tablas relacionales</td><td>Más volumen</td></tr>
+		<tr><td><strong>MOLAP</strong></td><td>Cubos multidimensionales</td><td>Más rapidez</td></tr>
+		<tr><td><strong>HOLAP</strong></td><td>Híbrido</td><td>Equilibrio</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>MDX</strong> es un lenguaje de consulta de cubos, y <strong>DAX</strong> es el de Power BI.</p>
+<h3>6.4. Minería de datos</h3>
+<p>Busca patrones no evidentes en grandes volúmenes: clasificación, agrupamiento, asociación y predicción. Se integra en el proceso <strong>KDD</strong>: selección, preprocesado, transformación, minería e interpretación. Los <strong>macrodatos (<em>big data</em>)</strong> se caracterizan por las «V»: volumen, velocidad, variedad, veracidad y valor.</p>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>Supervisado: con etiquetas. No supervisado: sin ellas.</li>
+	<li>k-means agrupa; k-NN clasifica.</li>
+	<li>RAG añade documentos al contexto. <em>Fine-tuning</em> cambia el modelo.</li>
+	<li><em>Drill-down</em>: más detalle. <em>Roll-up</em>: menos.</li>
+	<li>Estrella: dimensiones sin normalizar. Copo de nieve: normalizadas.</li>
+	<li>Cuadro de mando integral: 4 perspectivas.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/spa" target="_blank" rel="noopener">Reglamento (UE) 2024/1689, de IA</a></li>
+	<li><a href="https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai" target="_blank" rel="noopener">Directrices éticas para una IA fiable</a></li>
+	<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework</a></li>
+	<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></li>
+	<li><a href="https://aesia.digital.gob.es/" target="_blank" rel="noopener">AESIA</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>

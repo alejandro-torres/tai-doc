@@ -1,0 +1,238 @@
+<h1 class="title">Internet, HTTP y TLS</h1>
+
+<p><strong>Bloque IV · Tema 8.</strong> Sistemas y comunicaciones</p>
+<div class="alert alert-secondary" role="note"><strong>Programa oficial:</strong> Internet: arquitectura de red. Origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS.</div>
+
+<h2>1. Origen y evolución</h2>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Año</th><th scope="col">Hito</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>1969</strong></td><td><strong>ARPANET</strong> conecta sus primeros nodos</td></tr>
+		<tr><td>1971-1972</td><td>Primer correo electrónico en red (Ray Tomlinson) y demostración pública de ARPANET</td></tr>
+		<tr><td>1974</td><td>Vinton Cerf y Robert Kahn publican el diseño de TCP</td></tr>
+		<tr><td><strong>1983</strong></td><td>ARPANET adopta <strong>TCP/IP</strong>. Se diseña el DNS</td></tr>
+		<tr><td><strong>1989-1991</strong></td><td><strong>Tim Berners-Lee</strong> crea la <strong>World Wide Web</strong> en el CERN</td></tr>
+		<tr><td>1993</td><td>Navegador Mosaic</td></tr>
+		<tr><td>1994</td><td>Se funda el W3C</td></tr>
+		<tr><td>1998</td><td>Se crea la ICANN</td></tr>
+		<tr><td>2015</td><td>HTTP/2</td></tr>
+		<tr><td>2022</td><td>HTTP/3</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="alert alert-warning" role="note">Internet es la <strong>red</strong> y la Web es <strong>un servicio</strong> que funciona sobre ella.</div>
+<p><strong>Generaciones de la Web:</strong> 1.0 (solo lectura), 2.0 (participación) y 3.0 (datos enlazados y web semántica: <strong>RDF</strong>, <strong>OWL</strong>, <strong>SPARQL</strong>). «Web3» se refiere, en cambio, a servicios sobre cadenas de bloques.</p>
+<h3>1.1. Organismos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Organismo</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>ICANN</strong></td><td>Coordina nombres y direcciones. <strong>IANA</strong> gestiona los registros</td></tr>
+		<tr><td><strong>RIR</strong></td><td>Reparten direcciones IP por regiones. <strong>RIPE NCC</strong> en Europa</td></tr>
+		<tr><td><strong>IETF</strong></td><td>Elabora los estándares (<strong>RFC</strong>)</td></tr>
+		<tr><td><strong>W3C</strong></td><td>Estándares web</td></tr>
+		<tr><td><strong>ISOC</strong></td><td>Promueve Internet</td></tr>
+		<tr><td><strong>Red.es</strong></td><td>Gestiona los dominios <strong>.es</strong></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Intranet:</strong> red privada con tecnología de Internet. <strong>Extranet:</strong> parte accesible a terceros autorizados.</p>
+<h2>2. Servicios</h2>
+<h3>2.1. DNS</h3>
+<p>Traduce nombres en direcciones. Es una base de datos <strong>jerárquica y distribuida</strong>. Usa el <strong>puerto 53</strong>: UDP en las consultas habituales y TCP en transferencias de zona y respuestas grandes.</p>
+<p><strong>Jerarquía:</strong> raíz (13 identidades de servidor, de la A a la M), dominios de nivel superior (<strong>TLD</strong>: genéricos como .com y territoriales como .es), segundo nivel y subdominios. Un <strong>FQDN</strong> es el nombre completo: <code>www.ejemplo.es.</code></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Registro</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>A</strong></td><td>Nombre a <strong>IPv4</strong></td></tr>
+		<tr><td><strong>AAAA</strong></td><td>Nombre a <strong>IPv6</strong></td></tr>
+		<tr><td><strong>CNAME</strong></td><td>Alias de otro nombre</td></tr>
+		<tr><td><strong>MX</strong></td><td>Servidor de <strong>correo</strong></td></tr>
+		<tr><td><strong>NS</strong></td><td>Servidores de nombres de la zona</td></tr>
+		<tr><td><strong>PTR</strong></td><td>De IP a nombre (<strong>resolución inversa</strong>)</td></tr>
+		<tr><td><strong>SOA</strong></td><td>Datos de la zona: servidor primario, número de serie, tiempos</td></tr>
+		<tr><td><strong>TXT</strong></td><td>Texto: SPF, verificaciones</td></tr>
+		<tr><td><strong>SRV</strong></td><td>Localización de servicios</td></tr>
+		<tr><td>CAA</td><td>Autoridades que pueden emitir certificados</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Consulta recursiva:</strong> el servidor devuelve la respuesta final. <strong>Iterativa:</strong> devuelve a quién preguntar.</li>
+	<li><strong>Servidores:</strong> primario, secundario, de caché y autoritativo. El <strong>TTL</strong> indica cuánto se guarda en caché.</li>
+	<li><strong>DNSSEC:</strong> firma las respuestas. <strong>DoH</strong> (443) y <strong>DoT</strong> (853) las cifran.</li>
+</ul>
+<div class="center-horizontal">
+<pre><code class="language-bash">
+dig www.ejemplo.es A +short
+dig ejemplo.es MX
+dig -x 192.0.2.10
+</code></pre>
+</div>
+<h3>2.2. Transferencia de ficheros</h3>
+<ul>
+	<li><strong>FTP:</strong> puerto <strong>21</strong> (control) y <strong>20</strong> (datos en modo activo). Va sin cifrar.
+	<ul>
+		<li><strong>Activo:</strong> el servidor abre la conexión de datos hacia el cliente.</li>
+		<li><strong>Pasivo:</strong> la abre el cliente. Funciona mejor tras un cortafuegos.</li>
+	</ul>
+	</li>
+	<li><strong>TFTP:</strong> UDP 69, sin autenticación. Arranque por red.</li>
+	<li><strong>SFTP</strong> (sobre SSH) y <strong>FTPS</strong> (sobre TLS) son las opciones seguras.</li>
+</ul>
+<h3>2.3. Otros</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Servicio</th><th scope="col">Protocolo</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Hora</td><td><strong>NTP</strong> (UDP 123). El estrato 0 son los relojes de referencia</td></tr>
+		<tr><td>Acceso remoto</td><td>SSH, Telnet</td></tr>
+		<tr><td>Mensajería</td><td>XMPP, Matrix</td></tr>
+		<tr><td>Internet de las cosas</td><td><strong>MQTT</strong> (publicación y suscripción, 1883 y 8883), CoAP</td></tr>
+	</tbody>
+</table>
+</div>
+<p>El correo se estudia en el <strong>tema 3 de este bloque</strong>.</p>
+<h2>3. HTTP</h2>
+<p>Protocolo de aplicación <strong>sin estado</strong>, de petición y respuesta. Puerto <strong>80</strong>. El estado se mantiene con <strong>cookies</strong> o <em>tokens</em>.</p>
+<p><strong>Partes de una URL:</strong></p>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+https://www.ejemplo.es:443/tramites/lista?tipo=beca&amp;pagina=2#resultados
+esquema  servidor     puerto  ruta          consulta          fragmento
+</code></pre>
+</div>
+<p>El <strong>fragmento</strong> no se envía al servidor.</p>
+<h3>3.1. Mensajes</h3>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+GET /tramites HTTP/1.1
+Host: www.ejemplo.es
+Accept: text/html
+Accept-Language: es
+</code></pre>
+</div>
+<div class="center-horizontal">
+<pre><code class="language-plaintext">
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Content-Length: 1256
+Cache-Control: max-age=3600
+Set-Cookie: sesion=abc; Secure; HttpOnly; SameSite=Lax
+</code></pre>
+</div>
+<p>La cabecera <strong><code>Host</code> es obligatoria</strong> desde HTTP/1.1 y permite alojar varios sitios en una misma IP.</p>
+<p><strong>Métodos:</strong> GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS, TRACE y CONNECT. Su uso en API está en el <strong>tema 6 del Bloque III</strong>.</p>
+<h3>3.2. Códigos de estado</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Grupo</th><th scope="col">Significado</th><th scope="col">Más preguntados</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>1xx</strong></td><td>Informativo</td><td>100 Continue, 101 Switching Protocols</td></tr>
+		<tr><td><strong>2xx</strong></td><td>Correcto</td><td><strong>200</strong> OK, <strong>201</strong> Created, 202 Accepted, <strong>204</strong> No Content</td></tr>
+		<tr><td><strong>3xx</strong></td><td>Redirección</td><td><strong>301</strong> permanente, <strong>302</strong> temporal, <strong>304</strong> Not Modified, 307 y 308 (conservan el método)</td></tr>
+		<tr><td><strong>4xx</strong></td><td>Error del <strong>cliente</strong></td><td><strong>400</strong> Bad Request, <strong>401</strong> Unauthorized, <strong>403</strong> Forbidden, <strong>404</strong> Not Found, 405 Method Not Allowed, 409 Conflict, 429 Too Many Requests</td></tr>
+		<tr><td><strong>5xx</strong></td><td>Error del <strong>servidor</strong></td><td><strong>500</strong> Internal Server Error, 501 Not Implemented, <strong>502</strong> Bad Gateway, <strong>503</strong> Service Unavailable, 504 Gateway Timeout</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>401:</strong> falta autenticarse. <strong>403:</strong> autenticado o no, no tiene permiso.</p>
+<h3>3.3. Versiones</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Versión</th><th scope="col">Transporte</th><th scope="col">Novedades</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1.0</td><td>TCP</td><td>Una conexión por petición</td></tr>
+		<tr><td><strong>1.1</strong></td><td>TCP</td><td>Conexiones persistentes, <code>Host</code>, <em>pipelining</em></td></tr>
+		<tr><td><strong>2</strong></td><td>TCP</td><td><strong>Binario</strong>, multiplexación, compresión de cabeceras (HPACK)</td></tr>
+		<tr><td><strong>3</strong></td><td><strong>QUIC (UDP)</strong></td><td>TLS 1.3 integrado, sin bloqueo entre flujos en el transporte</td></tr>
+	</tbody>
+</table>
+</div>
+<h2>4. HTTPS, SSL y TLS</h2>
+<p><strong>HTTPS</strong> es HTTP sobre <strong>TLS</strong>. Usa el puerto <strong>443</strong>. Aporta <strong>confidencialidad, integridad y autenticación del servidor</strong> (y del cliente, si se le pide certificado).</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Versión</th><th scope="col">Año</th><th scope="col">Estado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>SSL 2.0 y 3.0</td><td>1995 y 1996</td><td>Prohibidos</td></tr>
+		<tr><td>TLS 1.0 y 1.1</td><td>1999 y 2006</td><td>Obsoletos desde 2021 (RFC 8996)</td></tr>
+		<tr><td><strong>TLS 1.2</strong></td><td>2008</td><td>Admitido</td></tr>
+		<tr><td><strong>TLS 1.3</strong></td><td><strong>2018</strong></td><td>Recomendado (RFC 8446)</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>4.1. Negociación (<em>handshake</em>)</h3>
+<ol>
+	<li><strong>ClientHello:</strong> el cliente envía versiones, algoritmos admitidos y un número aleatorio.</li>
+	<li><strong>ServerHello:</strong> el servidor elige, y envía su <strong>certificado</strong>.</li>
+	<li>El cliente <strong>comprueba el certificado</strong>: cadena de confianza, fechas, nombre y revocación.</li>
+	<li>Ambos <strong>acuerdan claves de sesión</strong> con Diffie-Hellman efímero.</li>
+	<li>Los datos viajan con <strong>cifrado simétrico</strong>.</li>
+</ol>
+<p><strong>Mejoras de TLS 1.3:</strong></p>
+<ul>
+	<li>Negociación en <strong>1 RTT</strong> (y 0-RTT al reanudar).</li>
+	<li>Elimina algoritmos débiles: RSA para intercambio de claves, RC4, 3DES, CBC y SHA-1.</li>
+	<li><strong>Secreto perfecto hacia adelante (PFS)</strong> obligatorio en el intercambio con certificados: robar la clave privada no permite descifrar sesiones pasadas.</li>
+</ul>
+<h3>4.2. Certificados de servidor</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Validación</th><th scope="col">Comprueba</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>DV</strong></td><td>Control del dominio</td></tr>
+		<tr><td><strong>OV</strong></td><td>Además, la organización</td></tr>
+		<tr><td><strong>EV</strong></td><td>Validación reforzada de la organización</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Comodín (<em>wildcard</em>):</strong> <code>*.ejemplo.es</code> cubre un solo nivel de subdominios. <strong>SAN:</strong> varios nombres.</li>
+	<li><strong>Let's Encrypt</strong> los emite gratis mediante el protocolo <strong>ACME</strong>.</li>
+	<li><strong>SNI:</strong> indica el nombre del sitio al iniciar la conexión, para alojar varios certificados en una IP.</li>
+	<li><strong>HSTS:</strong> obliga al navegador a usar HTTPS.</li>
+</ul>
+<h2>5. Servidores web y buscadores</h2>
+<ul>
+	<li><strong>Servidores:</strong> <strong>Apache</strong> (<code>httpd.conf</code>, <code>.htaccess</code>), <strong>Nginx</strong>, IIS y Caddy.</li>
+	<li><strong><code>robots.txt</code>:</strong> orienta a los rastreadores. No es una medida de seguridad.</li>
+	<li><strong><code>sitemap.xml</code>:</strong> lista de páginas del sitio.</li>
+</ul>
+<h2>Repaso rápido</h2>
+<ul>
+	<li>ARPANET, 1969. TCP/IP, 1983. Web, 1989.</li>
+	<li>MX: correo. PTR: inversa. CNAME: alias.</li>
+	<li>301 permanente y 302 temporal. 401 sin autenticar y 403 sin permiso.</li>
+	<li>4xx: cliente. 5xx: servidor.</li>
+	<li>HTTP/3 va sobre QUIC y UDP.</li>
+	<li>TLS: intercambio asimétrico y datos con cifrado simétrico.</li>
+</ul>
+<h2>Fuentes</h2>
+<ul>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110: semántica de HTTP</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc9114" target="_blank" rel="noopener">RFC 9114: HTTP/3</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener">RFC 8446: TLS 1.3</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener">RFC 1034: DNS</a></li>
+	<li><a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/" target="_blank" rel="noopener">Internet Society: breve historia de Internet</a></li>
+</ul>
+
+<p><small>Última revisión: 29 de diciembre de 2026.</small></p>
