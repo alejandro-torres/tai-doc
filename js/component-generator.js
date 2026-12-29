@@ -53,6 +53,8 @@ export function createComponent(tagName, htmlFilePath)
 
             setTimeout(function () 
             {
+                if(!this.isConnected) return; // ya se ha cambiado de tema
+
                 hljs.highlightAll();
 
                 const options = {
