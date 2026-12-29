@@ -2,7 +2,7 @@
 
 Web con el temario de la oposición al Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado: 34 temas en 4 bloques, según el programa de la convocatoria [BOE-A-2026-24839](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839).
 
-> Primera versión, en revisión. Los bloques II, III y IV aún no están contrastados con sus fuentes. No es material oficial.
+> Primera versión, en revisión. Los datos principales de los cuatro bloques se han contrastado con sus fuentes, pero no cada frase. No es material oficial.
 
 **Para verla en local** hace falta un servidor HTTP. Por ejemplo, `npx http-server` en la raíz del proyecto.
 

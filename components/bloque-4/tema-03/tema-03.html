@@ -64,7 +64,7 @@ C: QUIT
 	<tbody>
 		<tr><td><strong>SPF</strong></td><td>Registro TXT con los <strong>servidores autorizados</strong> a enviar</td></tr>
 		<tr><td><strong>DKIM</strong></td><td><strong>Firma</strong> el mensaje con una clave cuya parte pública está en el DNS</td></tr>
-		<tr><td><strong>DMARC</strong></td><td>Indica qué hacer si fallan SPF y DKIM: <code>none</code>, <code>quarantine</code> o <code>reject</code></td></tr>
+		<tr><td><strong>DMARC</strong></td><td>Indica qué hacer si ni SPF ni DKIM validan el dominio del remitente visible: <code>none</code>, <code>quarantine</code> o <code>reject</code>. RFC 9989 (2026), que sustituye a la 7489</td></tr>
 		<tr><td>Listas negras (DNSBL) y listas grises</td><td>Filtran remitentes</td></tr>
 		<tr><td>MTA-STS y DANE</td><td>Exigen TLS entre servidores</td></tr>
 	</tbody>
@@ -138,7 +138,7 @@ docker exec -it app sh
 		<tr><td><strong><em>Pod</em></strong></td><td>Unidad mínima: uno o más contenedores que comparten red</td></tr>
 		<tr><td><strong>Deployment</strong></td><td>Gestiona réplicas y actualizaciones</td></tr>
 		<tr><td><strong>Service</strong></td><td>Dirección estable para un conjunto de <em>pods</em></td></tr>
-		<tr><td><strong>Ingress</strong></td><td>Acceso HTTP desde el exterior</td></tr>
+		<tr><td><strong>Ingress</strong></td><td>Acceso HTTP desde el exterior. Está congelado; se recomienda <strong>Gateway API</strong></td></tr>
 		<tr><td>ConfigMap y Secret</td><td>Configuración y datos sensibles</td></tr>
 		<tr><td>StatefulSet</td><td>Aplicaciones con estado</td></tr>
 		<tr><td>DaemonSet</td><td>Un <em>pod</em> en cada nodo</td></tr>
@@ -223,6 +223,7 @@ docker exec -it app sh
 	<li><a href="https://www.rfc-editor.org/rfc/rfc5321" target="_blank" rel="noopener">RFC 5321: SMTP</a></li>
 	<li><a href="https://www.rfc-editor.org/rfc/rfc9051" target="_blank" rel="noopener">RFC 9051: IMAP</a></li>
 	<li><a href="https://www.rfc-editor.org/rfc/rfc8314" target="_blank" rel="noopener">RFC 8314: TLS en el correo</a></li>
+	<li><a href="https://www.rfc-editor.org/rfc/rfc9989" target="_blank" rel="noopener">RFC 9989: DMARC</a></li>
 	<li><a href="https://docs.docker.com/" target="_blank" rel="noopener">Documentación de Docker</a></li>
 	<li><a href="https://kubernetes.io/es/docs/home/" target="_blank" rel="noopener">Documentación de Kubernetes</a></li>
 </ul>
