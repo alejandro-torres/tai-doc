@@ -102,8 +102,8 @@
 <h3>5.3. Permisos NTFS</h3>
 <p>Control total, modificar, lectura y ejecución, mostrar contenido, lectura y escritura.</p>
 <ul>
-	<li>Se <strong>acumulan</strong> entre los grupos del usuario, pero <strong>Denegar prevalece</strong> sobre Permitir.</li>
-	<li>Los permisos <strong>explícitos</strong> prevalecen sobre los heredados.</li>
+	<li>Se <strong>acumulan</strong> entre los grupos del usuario, pero, en el mismo nivel, <strong>Denegar prevalece</strong> sobre Permitir.</li>
+	<li>Los permisos <strong>explícitos</strong> prevalecen sobre los heredados: un Permitir explícito gana a un Denegar heredado.</li>
 	<li>Al acceder por red se combinan con los del recurso compartido, y se aplica <strong>el más restrictivo</strong>.</li>
 	<li><strong>Copiar</strong> hereda los permisos del destino. <strong>Mover dentro del mismo volumen</strong> conserva los explícitos.</li>
 </ul>
@@ -139,7 +139,7 @@ Get-ChildItem C:\Datos -Recurse -Filter *.log
 <h3>6.1. Historia y licencias</h3>
 <ul>
 	<li><strong>Unix:</strong> Bell Labs, 1969, Ken Thompson y Dennis Ritchie. Ramas System V y BSD.</li>
-	<li><strong>GNU:</strong> Richard Stallman, 1983. <strong>Linux:</strong> Linus Torvalds, 1991, licencia GPL v2.</li>
+	<li><strong>GNU:</strong> Richard Stallman, 1983. <strong>Linux:</strong> Linus Torvalds, 1991. Adoptó la licencia GPL en 1992 (hoy, GPL v2).</li>
 	<li><strong>POSIX:</strong> estándar del IEEE para la portabilidad.</li>
 </ul>
 <div class="table-responsive">
@@ -194,7 +194,7 @@ umask 022                # ficheros 644 y directorios 755 por defecto
 	<tbody>
 		<tr><td>SUID</td><td>4000</td><td>Se ejecuta con los permisos del <strong>propietario</strong></td></tr>
 		<tr><td>SGID</td><td>2000</td><td>Con los del <strong>grupo</strong>. En directorios, los ficheros nuevos heredan el grupo</td></tr>
-		<tr><td><em>Sticky bit</em></td><td>1000</td><td>En directorios, solo el propietario borra sus ficheros (<code>/tmp</code>)</td></tr>
+		<tr><td><em>Sticky bit</em></td><td>1000</td><td>En directorios, solo pueden borrar un fichero su propietario, el propietario del directorio y root (<code>/tmp</code>)</td></tr>
 	</tbody>
 </table>
 </div>
@@ -254,7 +254,7 @@ umask 022                # ficheros 644 y directorios 755 por defecto
 <ul>
 	<li>Linux: monolítico modular. Windows NT: híbrido.</li>
 	<li>Paginación: fragmentación interna. Segmentación: externa.</li>
-	<li>NTFS: Denegar prevalece; con el recurso compartido, manda el más restrictivo.</li>
+	<li>NTFS: lo explícito gana a lo heredado y, en el mismo nivel, Denegar prevalece; con el recurso compartido, manda el más restrictivo.</li>
 	<li>755 = rwxr-xr-x. SUID = 4000.</li>
 	<li>Las contraseñas de Linux están en <code>/etc/shadow</code>.</li>
 </ul>

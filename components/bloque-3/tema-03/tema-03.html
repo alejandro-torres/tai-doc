@@ -181,7 +181,7 @@ SELECT * FROM salarios WHERE puesto &lt;= 3;
 <div class="center-horizontal">
 <pre><code class="language-sql">
 GRANT SELECT, INSERT ON empleado TO ana WITH GRANT OPTION;
-REVOKE INSERT ON empleado FROM ana CASCADE;
+REVOKE INSERT ON empleado FROM ana CASCADE;   -- estándar; MySQL no admite CASCADE aquí
 
 START TRANSACTION;
 UPDATE cuenta SET saldo = saldo - 100 WHERE id = 1;
