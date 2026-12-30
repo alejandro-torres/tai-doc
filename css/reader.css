@@ -1,0 +1,125 @@
+/* Lectura en voz alta (ver js/reader.js) */
+:root {
+    --lector-fondo: #212529;
+    --lector-texto: #ffffff;
+    --lector-boton: #ffc107;
+    --lector-boton-texto: #000000;
+    --lector-enlace: #0a5a8c;
+    --lector-resaltado: #fff0b8;
+}
+
+:root[data-theme] {
+    --lector-fondo: var(--superficie);
+    --lector-texto: var(--texto);
+    --lector-boton: var(--acento-claro);
+    --lector-boton-texto: #000000;
+    --lector-enlace: var(--acento-claro);
+    --lector-resaltado: var(--resaltado);
+}
+
+#content .reader-start {
+    display: block;
+    margin: -20px auto 40px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background-color: var(--lector-boton);
+    color: var(--lector-boton-texto);
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+#content .reader-from-here {
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--lector-enlace);
+    font-size: 1.25rem;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+#content .reader-current:not(tr) {
+    background-color: var(--lector-resaltado);
+    box-shadow: 0 0 0 6px var(--lector-resaltado);
+    border-radius: 2px;
+}
+
+#content tr.reader-current > * {
+    background-color: var(--lector-resaltado);
+    box-shadow: none;
+}
+
+.reader-start:focus-visible,
+.reader-from-here:focus-visible,
+#reader-bar button:focus-visible {
+    outline: 3px solid var(--lector-boton);
+    outline-offset: 2px;
+}
+
+#reader-bar {
+    position: fixed;
+    z-index: 5;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 50%;
+    width: min(440px, calc(100% - 24px));
+    padding: 10px 14px;
+    transform: translateX(-50%);
+    border: 1px solid var(--borde, #495057);
+    border-radius: 16px;
+    background-color: var(--lector-fondo);
+    color: var(--lector-texto);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+#reader-bar[hidden] {
+    display: none;
+}
+
+#reader-bar .reader-status {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+#reader-bar .reader-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#reader-bar button {
+    min-width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+#reader-bar button:first-child {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#reader-bar .reader-play {
+    width: 56px;
+    height: 56px;
+    background-color: var(--lector-boton);
+    color: var(--lector-boton-texto);
+    font-size: 1.8rem;
+}
+
+/* Hueco para que la barra no tape el final del tema */
+.reader-open #content > * {
+    display: block;
+    padding-bottom: 150px;
+}
