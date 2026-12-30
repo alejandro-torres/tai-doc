@@ -20,10 +20,15 @@
 	</tbody>
 </table>
 </div>
+<ul>
+	<li><strong>README.md:</strong> fichero de presentación del repositorio. Explica para qué sirve el proyecto y cómo instalarlo y arrancarlo.</li>
+	<li><strong>Prettier:</strong> formatea el código automáticamente. ESLint, en cambio, busca errores y malas prácticas.</li>
+</ul>
 <h3>1.1. Maven</h3>
 <p>Usa un fichero <strong><code>pom.xml</code></strong> y sigue el principio de convención sobre configuración. Identifica cada artefacto por <strong>groupId, artifactId y version</strong>.</p>
 <p><strong>Fases principales del ciclo de vida:</strong> <code>validate</code>, <code>compile</code>, <code>test</code>, <code>package</code>, <code>verify</code>, <code>install</code> (repositorio <strong>local</strong>) y <code>deploy</code> (repositorio <strong>remoto</strong>). Ejecutar una fase ejecuta también las anteriores.</p>
 <p><strong>Versionado semántico:</strong> <strong>MAYOR.MENOR.PARCHE</strong>. Se incrementa la mayor si hay cambios incompatibles, la menor si se añaden funciones compatibles y el parche al corregir errores.</p>
+<p>Los plugins añaden objetivos. <code>mvn spring-boot:run</code> arranca una aplicación Spring Boot sin empaquetarla.</p>
 <h2>2. Metodologías de desarrollo</h2>
 <h3>2.1. Ciclos de vida</h3>
 <div class="table-responsive">
@@ -58,6 +63,32 @@
 	<li><strong>MSI:</strong> Mantenimiento de Sistemas de Información.</li>
 </ol>
 <p><strong>Cuatro interfaces:</strong> gestión de proyectos, seguridad, gestión de la configuración y aseguramiento de la calidad.</p>
+<p><strong>Diagrama de flujo de datos (DFD).</strong> Muestra cómo circulan los datos por el sistema:</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Elemento</th><th scope="col">Qué representa</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Entidad externa</td><td>Quien da o recibe información desde fuera: personas, departamentos u otros sistemas</td></tr>
+		<tr><td>Proceso</td><td>Una función que transforma los datos</td></tr>
+		<tr><td>Almacén</td><td>Datos en reposo. Puede repetirse en el diagrama para evitar cruces</td></tr>
+		<tr><td>Flujo</td><td>Datos en movimiento</td></tr>
+		<tr><td>Proceso de control</td><td>Coordina y sincroniza a otros procesos</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li>Se descompone por niveles. El más alto es el <strong>diagrama de contexto</strong>: un solo proceso y las entidades externas, que marca la frontera del sistema.</li>
+	<li>Al explotar un proceso, los flujos de entrada y salida deben coincidir con los del nivel superior. Las entidades externas no se descomponen.</li>
+</ul>
+<p><strong>Pruebas en Métrica v3:</strong> unitarias, de integración, del sistema, de implantación, de aceptación y de regresión.</p>
+<ul>
+	<li>Las de <strong>implantación</strong> comprueban que hardware y software funcionan juntos en el entorno de operación.</li>
+	<li>Las de <strong>rendimiento</strong> comprueban que los tiempos de respuesta están dentro de los intervalos fijados.</li>
+</ul>
+<p>Los manuales de usuario los elabora el <strong>equipo de proyecto</strong>.</p>
+<p><strong>Matriz RACI:</strong> asigna a cada tarea quién la ejecuta (Responsible), quién rinde cuentas (Accountable), a quién se consulta (Consulted) y a quién se informa (Informed).</p>
 <h3>2.3. Metodologías ágiles</h3>
 <p>El <strong>Manifiesto Ágil</strong> (2001) tiene <strong>4 valores y 12 principios</strong>. Valora más:</p>
 <ul>
@@ -87,6 +118,7 @@
 	<li><strong>Lean:</strong> eliminar lo que no aporta valor.</li>
 	<li><strong>SAFe y LeSS:</strong> agilidad a gran escala.</li>
 </ul>
+<p><strong>De los 12 principios</strong> conviene recordar dos que se preguntan: se aceptan cambios en los requisitos, incluso en etapas tardías, y la simplicidad es esencial, entendida como maximizar el trabajo que <strong>no</strong> se hace.</p>
 <h2>3. Pruebas</h2>
 <ul>
 	<li><strong>Verificación:</strong> ¿construimos <strong>bien</strong> el producto? <strong>Validación:</strong> ¿construimos el producto <strong>correcto</strong>?</li>
@@ -137,6 +169,30 @@ void sumaDosNumeros() {
 }
 </code></pre>
 </div>
+<p><strong>Comprobar que se lanza una excepción</strong> con JUnit 5:</p>
+<pre><code class="language-java">
+@Test
+void rechazaNegativos() {
+    Calculadora c = new Calculadora();
+    assertThrows(IllegalArgumentException.class, () -&gt; c.raiz(-1));
+}
+</code></pre>
+<p><strong>Una clase de pruebas con NUnit:</strong></p>
+<pre><code class="language-csharp">
+[TestFixture]
+public class CalculadoraTests
+{
+    [Test]
+    public void SumaDosNumeros()
+    {
+        Assert.That(new Calculadora().Sumar(2, 3), Is.EqualTo(5));
+    }
+}
+</code></pre>
+<ul>
+	<li>En Angular, las pruebas de un componente van en un fichero <code>.spec.ts</code>.</li>
+	<li>En Postman, el cuerpo JSON de una petición se envía con la opción <strong>raw</strong> y el tipo JSON.</li>
+</ul>
 <h2>4. Integración continua</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -165,6 +221,7 @@ void sumaDosNumeros() {
 	</tbody>
 </table>
 </div>
+<p>En <strong>Subversion</strong> el repositorio se organiza en <code>trunk</code> (línea principal), <code>branches</code> (ramas) y <code>tags</code> (versiones etiquetadas). Una función nueva se desarrolla en una rama y después se mezcla con <code>trunk</code>.</p>
 <h3>5.1. Git</h3>
 <p>Lo creó <strong>Linus Torvalds en 2005</strong>. Identifica cada <em>commit</em> con un <em>hash</em> (SHA-1 por defecto; Git 3.0, aún sin publicar, pasará a SHA-256).</p>
 <p><strong>Zonas:</strong> directorio de trabajo, <strong>área de preparación (<em>staging</em> o índice)</strong>, repositorio local y repositorio remoto.</p>
@@ -202,6 +259,21 @@ git push -u origin correccion-login
 </div>
 <div class="alert alert-warning" role="note">No uses <code>rebase</code> ni <code>reset --hard</code> sobre ramas compartidas: reescriben o eliminan historial. Para deshacer algo ya publicado, usa <code>revert</code>.</div>
 <p><strong>Flujos de trabajo:</strong> <strong>Git Flow</strong> (<code>main</code>, <code>develop</code>, <code>feature</code>, <code>release</code>, <code>hotfix</code>), GitHub Flow (ramas cortas y <em>pull request</em>) y <em>trunk-based</em> (integración continua en la rama principal).</p>
+<p><strong>Modelo de datos de Git:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Parte</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Objetos</td><td>Blob (contenido de un fichero), tree (directorio), commit y tag</td></tr>
+		<tr><td>Referencias</td><td>Ramas, etiquetas y HEAD, que apuntan a commits</td></tr>
+		<tr><td>Índice</td><td>Lo preparado para el siguiente commit</td></tr>
+		<tr><td>Reflogs</td><td>Historial de los cambios de cada referencia</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Repositorio bare:</strong> no tiene directorio de trabajo, solo el historial. Se usa como repositorio central. Se crea con <code>git init --bare</code>.</p>
 <h2>6. Plataformas de desarrollo colaborativo</h2>
 <ul>
 	<li><strong>GitHub</strong> (Microsoft), <strong>GitLab</strong> (también autoalojado), <strong>Bitbucket</strong> (Atlassian) y Azure DevOps.</li>
@@ -212,6 +284,9 @@ git push -u origin correccion-login
 	<li>En la Administración, el <strong>CTT</strong> ofrece un directorio de soluciones reutilizables.</li>
 </ul>
 <p><strong>Licencias de <em>software</em> libre:</strong> con <strong><em>copyleft</em></strong> (GPL, AGPL; LGPL y MPL, más débiles; <strong>EUPL</strong>, de la Unión Europea) y permisivas (MIT, Apache 2.0, BSD).</p>
+<ul>
+	<li><strong>Team Foundation Server</strong> era la plataforma de Microsoft en servidores propios. Hoy se llama Azure DevOps Server. Admite Git y su control de versiones centralizado, TFVC.</li>
+</ul>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>Métrica v3: PSI, desarrollo (EVS, ASI, DSI, CSI, IAS) y MSI.</li>

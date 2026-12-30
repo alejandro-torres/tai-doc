@@ -25,6 +25,9 @@
 	<li><strong>PWA</strong> (<em>Progressive Web App</em>): instalable y capaz de funcionar sin conexión, con <em>service workers</em> y manifiesto.</li>
 </ul>
 <p><strong>Multiplataforma:</strong> diseño web adaptable (<em>responsive</em>), aplicaciones híbridas (Ionic, Cordova), de compilación nativa o renderizado propio (React Native, Flutter, .NET MAUI) y de escritorio (Electron).</p>
+<p><strong>Tipos de aplicación móvil:</strong> nativa (hecha para un sistema), híbrida (web dentro de una aplicación), multiplataforma y web progresiva (PWA).</p>
+<p><strong>Notificaciones push:</strong> el servidor avisa al móvil a través del servicio de cada plataforma: APNs en Apple y Firebase Cloud Messaging en Android.</p>
+<p>Go y Ruby también se usan en el servidor.</p>
 <h2>2. HTML5</h2>
 <p>Lenguaje de <strong>marcado</strong> que da estructura al contenido. Lo mantiene el <strong>WHATWG</strong> como estándar vivo.</p>
 <div class="center-horizontal">
@@ -74,6 +77,54 @@
 	<li><strong>Etiquetas vacías</strong> (sin cierre): <code>br</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>meta</code>, <code>link</code>.</li>
 	<li><strong>Scripts:</strong> <code>async</code> ejecuta en cuanto se descarga; <strong><code>defer</code></strong> espera a que se analice el documento y respeta el orden.</li>
 </ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">Etiquetas</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Nuevas en HTML5</td><td><code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>mark</code>, <code>details</code>, <code>summary</code>, <code>progress</code>, <code>meter</code>, <code>time</code>, <code>datalist</code>, <code>output</code>, <code>audio</code>, <code>video</code>, <code>canvas</code></td></tr>
+		<tr><td>Eliminadas en HTML5</td><td><code>big</code>, <code>center</code>, <code>font</code>, <code>strike</code>, <code>tt</code>, <code>acronym</code>, <code>applet</code>, <code>frame</code>, <code>frameset</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p>La etiqueta <code>caption</code> ya existía en HTML 4.</p>
+<p><strong>Atributos útiles:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Atributo</th><th scope="col">Efecto</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>autofocus</code></td><td>Pone el foco en el campo al cargar la página</td></tr>
+		<tr><td><code>maxlength="100"</code></td><td>Limita los caracteres que se pueden escribir</td></tr>
+		<tr><td><code>pattern</code></td><td>Valida el valor con una expresión regular</td></tr>
+		<tr><td><code>required</code>, <code>placeholder</code></td><td>Campo obligatorio y texto de ayuda</td></tr>
+		<tr><td><code>hidden</code></td><td>Oculta el elemento. No es una medida de seguridad: sigue en el código</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Eventos:</strong> <code>onchange</code> (cambia el valor de un campo), <code>oninput</code> (en cada pulsación), <code>onclick</code>, <code>onmouseover</code> (el puntero entra), <code>onmouseout</code>, <code>onfocus</code>, <code>onblur</code>, <code>onsubmit</code> y <code>onload</code>.</p>
+<pre><code class="language-html">
+&lt;!-- Imagen que funciona como enlace --&gt;
+&lt;a href="https://www.boe.es"&gt;&lt;img src="logo.png" alt="Ir al BOE"&gt;&lt;/a&gt;
+
+&lt;!-- Audio con controles. Muchos navegadores bloquean la reproducción automática con sonido --&gt;
+&lt;audio controls autoplay&gt;
+    &lt;source src="aviso.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;!-- Lista anidada: la interior va dentro del li --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Ana
+        &lt;ul&gt;
+            &lt;li&gt;Primer ejercicio: 30&lt;/li&gt;
+            &lt;li&gt;Segundo ejercicio: 27&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p><strong>XHTML</strong> es HTML escrito con las reglas de XML: etiquetas y atributos en minúscula, valores entre comillas, todos los elementos cerrados (también los vacíos: <code>&lt;br /&gt;</code>) y <code>html</code>, <code>head</code>, <code>title</code> y <code>body</code> obligatorios. En HTML se pueden omitir las etiquetas <code>head</code> y <code>body</code>.</p>
 <h3>2.2. Almacenamiento en el navegador</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -129,6 +180,12 @@
 	<li><strong>Unidades relativas:</strong> <code>em</code> (tamaño de letra del elemento), <code>rem</code> (del elemento raíz), <code>%</code>, <code>vw</code> y <code>vh</code>.</li>
 	<li><strong>Preprocesadores:</strong> Sass, Less. <strong>Bibliotecas:</strong> Bootstrap, Tailwind CSS.</li>
 </ul>
+<ul>
+	<li><strong>Unidades absolutas:</strong> <code>px</code>, <code>cm</code>, <code>mm</code>, <code>Q</code> (un cuarto de milímetro), <code>in</code>, <code>pt</code> y <code>pc</code>.</li>
+	<li><strong>Listas:</strong> <code>list-style-type</code> elige la viñeta: <code>disc</code>, <code>square</code>, <code>decimal</code>, <code>lower-alpha</code> (letras minúsculas), <code>upper-roman</code> o <code>none</code>.</li>
+	<li><strong>Cajas:</strong> <code>border-radius</code> redondea las esquinas y <code>box-shadow</code> añade una sombra (desplazamiento horizontal, vertical, desenfoque y color).</li>
+</ul>
+<p><strong>Bootstrap</strong> aporta rejilla, estilos y componentes interactivos (menús, ventanas modales, carruseles). <strong>jQuery</strong> es una biblioteca de JavaScript, no un lenguaje.</p>
 <h2>4. XML</h2>
 <p>Metalenguaje <strong>extensible</strong> para describir datos. Es recomendación del W3C desde 1998.</p>
 <p><strong>Un documento está bien formado si:</strong></p>
@@ -162,6 +219,18 @@
 &lt;/expedientes&gt;
 </code></pre>
 </div>
+<p>Los <strong>comentarios</strong> se escriben <code>&lt;!-- texto --&gt;</code>, no pueden contener dos guiones seguidos y no van antes de la declaración XML.</p>
+<p><strong>Orden de los elementos en XSD:</strong> <code>xs:sequence</code> (en el orden indicado), <code>xs:all</code> (en cualquier orden) y <code>xs:choice</code> (solo uno de ellos).</p>
+<pre><code class="language-xml">
+&lt;xs:element name="direccion"&gt;
+    &lt;xs:complexType&gt;
+        &lt;xs:sequence&gt;
+            &lt;xs:element name="via" type="xs:string"/&gt;
+            &lt;xs:element name="numero" type="xs:integer"/&gt;
+        &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;
+</code></pre>
 <h3>4.1. Tecnologías asociadas</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -179,6 +248,7 @@
 </table>
 </div>
 <p><strong>Analizadores:</strong> <strong>DOM</strong> carga todo el documento en memoria como un árbol. <strong>SAX</strong> lo lee secuencialmente y lanza eventos, con menos memoria.</p>
+<p>En Java hay una tercera opción, <strong>StAX</strong>: también lee en secuencia, pero es el programa quien pide el siguiente evento (pull), mientras que SAX se los envía (push). JAXP es la API que reúne DOM, SAX, StAX y XSLT.</p>
 <h2>5. Lenguajes de <em>script</em></h2>
 <h3>5.1. JavaScript</h3>
 <p>Lenguaje interpretado, <strong>débilmente tipado</strong>, dinámico y basado en <strong>prototipos</strong>. Lo normaliza <strong>ECMAScript</strong> (ECMA-262).</p>
@@ -218,6 +288,37 @@ document.querySelector("#cargar").addEventListener("click", async () =&gt; {
 	<li><strong>TypeScript</strong> añade tipos estáticos y se compila a JavaScript.</li>
 	<li><strong>Node.js</strong> ejecuta JavaScript en el servidor. Su gestor de paquetes es <strong>npm</strong>.</li>
 </ul>
+<ul>
+	<li><strong>Precedencia:</strong> la potencia (<code>**</code>) va antes que la multiplicación: <code>2 * 3 ** 2</code> es 18.</li>
+	<li><strong>Texto de un elemento:</strong> <code>document.getElementById("titulo").textContent</code>. También sirve <code>firstChild.nodeValue</code>, si el primer hijo es texto.</li>
+	<li><strong>Propagación:</strong> los tres puntos despliegan los elementos. <code>[...a, ...b]</code> crea un array nuevo con los elementos de los dos, repetidos incluidos.</li>
+</ul>
+<p><strong>Expresiones regulares:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Patrón</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>[0-9]{8}</code></td><td>Ocho cifras</td></tr>
+		<tr><td><code>*</code>, <code>+</code>, <code>?</code></td><td>Cero o más, una o más, cero o una</td></tr>
+		<tr><td><code>^</code> y <code>$</code></td><td>Principio y final</td></tr>
+		<tr><td><code>(a|b)</code></td><td>Una alternativa u otra</td></tr>
+		<tr><td><code>[ab]</code></td><td>Un solo carácter, a o b. Dentro de los corchetes, <code>|</code> es un carácter más</td></tr>
+		<tr><td><code>(?=...)</code></td><td>Comprueba lo que sigue sin avanzar</td></tr>
+	</tbody>
+</table>
+</div>
+<pre><code class="language-javascript">
+// Al menos 6 caracteres, con una cifra, una minúscula y una mayúscula
+const clave = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+console.log(clave.test("Tai2026"));   // true
+console.log(clave.test("tai2026"));   // false: falta la mayúscula
+
+// Móvil español con prefijo opcional
+const movil = /^(\+34|34)?[ -]?[67][0-9]{8}$/;
+console.log(movil.test("+34 612345678"));   // true
+</code></pre>
 <h3>5.2. Otros lenguajes</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -231,6 +332,50 @@ document.querySelector("#cargar").addEventListener("click", async () =&gt; {
 	</tbody>
 </table>
 </div>
+<h3>5.3. PHP</h3>
+<pre><code class="language-php">
+&lt;?php
+session_start();
+$_SESSION['usuario'] = 'ana';     // datos de sesión, guardados en el servidor
+
+$notas = [27, 36, 12];
+$cuantas = count($notas);         // 3
+foreach ($notas as $i =&gt; $nota) {
+    echo "Posición $i: $nota\n";
+}
+echo substr("oposición", 0, 3);   // opo
+echo str_shuffle("abc123");       // los mismos caracteres, en otro orden
+</code></pre>
+<div class="alert alert-warning" role="note"><code>str_shuffle</code> no es seguro para generar contraseñas. Se usan <code>random_int</code> o <code>random_bytes</code>.</div>
+<ul>
+	<li><strong>Laravel:</strong> framework MVC. Su ORM es <strong>Eloquent</strong>, sus plantillas son Blade y su consola, Artisan. Se crea un proyecto con <code>composer create-project laravel/laravel miapp</code>.</li>
+	<li><strong>Symfony</strong> y CodeIgniter son otros frameworks de PHP. El ORM habitual de Symfony es Doctrine.</li>
+	<li><strong>Composer</strong> gestiona las dependencias. La extensión <code>gender</code> incluye una clase, <code>Gender</code>, que deduce el género a partir del nombre y el país.</li>
+</ul>
+<p><strong>Ruby on Rails</strong> es un framework web en Ruby basado en MVC. Sigue la convención sobre configuración y no repetirse (DRY).</p>
+<h3>5.4. Python</h3>
+<pre><code class="language-python">
+alumno = {"nombre": "Ana", "notas": [27, 36, 12]}
+print(alumno["notas"][1])                          # 36
+print([n * n for n in [3, 2, 1] if n &gt; 1])         # [9, 4]
+print("ja" * 3 + "!")                              # jajaja!
+</code></pre>
+<h3>5.5. Angular</h3>
+<p>Framework de Google que usa TypeScript.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Enlace</th><th scope="col">Sintaxis</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Interpolación</td><td><code>{{ nombre }}</code></td></tr>
+		<tr><td>De propiedad</td><td><code>[disabled]="bloqueado"</code></td></tr>
+		<tr><td>De evento</td><td><code>(click)="guardar()"</code></td></tr>
+		<tr><td>Bidireccional</td><td><code>[(ngModel)]="correo"</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p>Las tuberías (pipes) dan formato: <code>{{ alta | date:'dd/MM/yyyy HH:mm' }}</code>. En ese patrón, <code>MM</code> es el mes y <code>mm</code>, los minutos.</p>
 <h2>6. Conceptos relacionados</h2>
 <ul>
 	<li><strong>Política del mismo origen:</strong> un <em>script</em> solo lee respuestas de su mismo <strong>esquema, dominio y puerto</strong>. <strong>CORS</strong> permite excepciones controladas mediante cabeceras.</li>
@@ -238,6 +383,18 @@ document.querySelector("#cargar").addEventListener("click", async () =&gt; {
 	<li><strong>Web Components:</strong> elementos personalizados, <em>shadow DOM</em> y plantillas.</li>
 	<li><strong>W3C</strong> normaliza CSS, XML y accesibilidad. <strong>WHATWG</strong> mantiene HTML y DOM. <strong>Ecma International</strong>, JavaScript.</li>
 </ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Motor de navegador</th><th scope="col">Navegadores</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Gecko (Mozilla)</td><td>Firefox</td></tr>
+		<tr><td>Blink (Google)</td><td>Chrome, Edge, Opera</td></tr>
+		<tr><td>WebKit (Apple)</td><td>Safari</td></tr>
+	</tbody>
+</table>
+</div>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>HTML estructura, CSS presenta y JavaScript da comportamiento.</li>

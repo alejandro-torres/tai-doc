@@ -55,6 +55,24 @@ C: QUIT
 	<li><strong>Códigos SMTP:</strong> 2xx correcto, 3xx falta información, <strong>4xx error temporal</strong> y <strong>5xx error permanente</strong>.</li>
 	<li>El <strong>registro MX</strong> del DNS indica qué servidor recibe el correo de un dominio. Se usa antes el de <strong>menor</strong> número de preferencia.</li>
 </ul>
+<p><strong>Órdenes de POP3:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Orden</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>USER y PASS</td><td>Identificarse</td></tr>
+		<tr><td>STAT</td><td>Número de mensajes y tamaño total en bytes</td></tr>
+		<tr><td>LIST</td><td>Tamaño de cada mensaje</td></tr>
+		<tr><td>RETR n</td><td>Descargar un mensaje</td></tr>
+		<tr><td>DELE n</td><td>Marcarlo para borrar</td></tr>
+		<tr><td>QUIT</td><td>Terminar y aplicar los borrados</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Exchange ActiveSync:</strong> protocolo de Microsoft que sincroniza correo, calendario, contactos y tareas con móviles. Funciona sobre HTTP y usa <strong>XML</strong> en formato binario (WBXML). También permite aplicar políticas y borrar el dispositivo a distancia.</p>
+<p><strong>Postfix:</strong> se configura en <code>/etc/postfix/main.cf</code>. <code>myhostname</code> es el nombre del servidor, <code>smtp_helo_name</code> es el nombre con el que se presenta (HELO o EHLO) al enviar, y <code>smtpd_banner</code>, el saludo que muestra al recibir una conexión. Los cambios se aplican con <code>postfix reload</code>.</p>
 <h3>1.3. Protección</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -113,6 +131,22 @@ docker logs -f app
 docker exec -it app sh
 </code></pre>
 </div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Orden</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>docker search jenkins</code></td><td>Busca imágenes en Docker Hub</td></tr>
+		<tr><td><code>docker pull nginx</code></td><td>Descarga una imagen</td></tr>
+		<tr><td><code>docker images</code></td><td>Lista las imágenes que hay en el equipo</td></tr>
+		<tr><td><code>docker stop ID</code></td><td>Detiene el contenedor: envía SIGTERM y, si no termina, SIGKILL</td></tr>
+		<tr><td><code>docker kill ID</code></td><td>Lo detiene de inmediato con SIGKILL</td></tr>
+		<tr><td><code>docker rm ID</code></td><td>Elimina un contenedor detenido. <code>docker rmi</code> elimina una imagen</td></tr>
+		<tr><td><code>docker info</code></td><td>Resumen de la instalación: contenedores, imágenes, almacenamiento</td></tr>
+	</tbody>
+</table>
+</div>
 <h3>2.2. Kubernetes</h3>
 <p>Orquestador de contenedores creado por Google y mantenido por la <strong>CNCF</strong>.</p>
 <div class="table-responsive">
@@ -146,6 +180,25 @@ docker exec -it app sh
 </table>
 </div>
 <p>Otros: <strong>Helm</strong> (paquetes), <strong>OpenShift</strong> (plataforma de Red Hat) y Docker Swarm.</p>
+<ul>
+	<li><strong>Objetos básicos:</strong> Pod, Service, Volume (almacenamiento) y Namespace (división lógica del clúster).</li>
+	<li><strong>Campos de un objeto:</strong> <code>apiVersion</code>, <code>kind</code>, <code>metadata</code> (lo identifica: nombre, UID y espacio de nombres) y <code>spec</code> (estado deseado). Kubernetes añade <code>status</code> con el estado real.</li>
+	<li><strong>Protocolos de un Service:</strong> TCP (por defecto), UDP y SCTP.</li>
+	<li><strong>Qué no hace:</strong> no compila el código, no incluye bases de datos ni middleware propios, no impone un sistema de registros o alertas y no gestiona el mantenimiento completo de las máquinas. Sí reinicia y sustituye los contenedores que fallan.</li>
+</ul>
+<pre><code class="language-yaml">
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+</code></pre>
 <h3>2.3. Microservicios</h3>
 <p>La aplicación se divide en servicios pequeños que se despliegan por separado y se comunican por API o mensajes.</p>
 <ul>
@@ -153,6 +206,7 @@ docker exec -it app sh
 	<li><strong>Inconvenientes:</strong> complejidad, latencia, consistencia de datos y observabilidad.</li>
 	<li><strong>Patrones:</strong> <em>API gateway</em>, descubrimiento de servicios, <strong><em>circuit breaker</em></strong> (corta las llamadas a un servicio que falla), <strong>Saga</strong> (transacciones distribuidas) y malla de servicios (Istio).</li>
 </ul>
+<p><strong>Composición de microservicios:</strong> con <strong>orquestación</strong>, un componente central dirige a los demás. Con <strong>coreografía</strong>, cada servicio reacciona a los eventos de los otros sin director.</p>
 <h2>3. Computación en la nube</h2>
 <p>Según el <strong>NIST (SP 800-145)</strong>, es un modelo de acceso por red, ubicuo y bajo demanda, a recursos compartidos que se aprovisionan rápidamente y con mínimo esfuerzo.</p>
 <p><strong>5 características esenciales:</strong></p>
@@ -193,6 +247,7 @@ docker exec -it app sh
 </table>
 </div>
 <p><strong>Multinube</strong> es usar varios proveedores a la vez. En la Administración, <strong>NubeSARA</strong> es la nube privada para organismos públicos.</p>
+<p><strong>OpenStack</strong> es una plataforma de software libre para montar nubes, sobre todo IaaS. Otras son Apache CloudStack y OpenNebula.</p>
 <h3>3.3. Ventajas y riesgos</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">

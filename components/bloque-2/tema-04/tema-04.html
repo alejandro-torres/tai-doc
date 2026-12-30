@@ -37,6 +37,25 @@
 <h2>2. Gestión de procesos</h2>
 <p>Un <strong>proceso</strong> es un programa en ejecución. Un <strong>hilo (<em>thread</em>)</strong> es una unidad de ejecución dentro de un proceso: comparte memoria y recursos con los demás hilos, pero tiene pila y registros propios.</p>
 <p><strong>Estados:</strong> nuevo, listo, en ejecución, bloqueado y terminado. El <strong>bloque de control de proceso (PCB)</strong> guarda su información, y el <strong>cambio de contexto</strong> guarda y restaura su estado.</p>
+<p><strong>Identificadores en Unix y Linux:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Identificador</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>PID</td><td>El proceso</td></tr>
+		<tr><td>PPID</td><td>Su proceso padre</td></tr>
+		<tr><td>TID (o LWP)</td><td>Un hilo</td></tr>
+		<tr><td>UID y GID</td><td>El usuario y el grupo que lo ejecutan</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li>El proceso con PID 1 es <code>init</code> (hoy, normalmente <code>systemd</code>). Arranca con el sistema y es el antepasado de los demás procesos de usuario.</li>
+	<li><strong>Proceso zombi:</strong> ha terminado, pero sigue en la tabla de procesos porque su padre aún no ha leído su estado de salida. En <code>ps</code> aparece con la letra Z.</li>
+	<li><strong>Proceso huérfano:</strong> su padre ha terminado antes. Lo adopta el proceso 1.</li>
+</ul>
 <h3>2.1. Planificación de la CPU</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -50,6 +69,18 @@
 		<tr><td><strong><em>Round Robin</em></strong></td><td>Turnos con un <strong><em>quantum</em></strong></td><td>Sí</td></tr>
 		<tr><td>Prioridades</td><td>La mayor prioridad. Riesgo de <strong>inanición</strong>, que se evita con envejecimiento</td><td>Ambos</td></tr>
 		<tr><td>Colas multinivel</td><td>Varias colas con distinta política</td><td>Ambos</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Planificador</th><th scope="col">Qué decide</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>A largo plazo</td><td>Qué trabajos entran en el sistema</td></tr>
+		<tr><td>A medio plazo</td><td>Qué procesos se llevan a disco o vuelven a memoria (swapping)</td></tr>
+		<tr><td>A corto plazo</td><td>Qué proceso listo pasa a usar la CPU</td></tr>
 	</tbody>
 </table>
 </div>
@@ -99,6 +130,10 @@
 	<li><strong>Arranque con UEFI:</strong> <code>bootmgfw.efi</code>, BCD, <code>winload.efi</code>, <code>ntoskrnl.exe</code>.</li>
 	<li><strong>Servicios:</strong> <code>services.msc</code>. <strong>Eventos:</strong> <code>eventvwr.msc</code>.</li>
 </ul>
+<ul>
+	<li><strong>Ficheros .ini:</strong> texto con secciones entre corchetes y pares clave=valor. Es el formato clásico de configuración, que aún usan algunos programas.</li>
+	<li><strong>32 y 64 bits:</strong> Windows de 64 bits ejecuta programas de 32 mediante la capa WOW64. Un proceso de 64 bits no puede cargar una DLL de 32, ni al revés. Sí pueden comunicarse por RPC, en el mismo equipo o entre equipos distintos.</li>
+</ul>
 <h3>5.3. Permisos NTFS</h3>
 <p>Control total, modificar, lectura y ejecución, mostrar contenido, lectura y escritura.</p>
 <ul>
@@ -135,6 +170,7 @@ Get-Service -Name spooler | Restart-Service
 Get-ChildItem C:\Datos -Recurse -Filter *.log
 </code></pre>
 </div>
+<p>Para cambiar la extensión de todos los ficheros de una carpeta desde <code>cmd</code> se usan comodines: <code>ren *.txt *.bak</code>.</p>
 <h2>6. Sistemas Unix y Linux</h2>
 <h3>6.1. Historia y licencias</h3>
 <ul>
@@ -198,6 +234,12 @@ umask 022                # ficheros 644 y directorios 755 por defecto
 	</tbody>
 </table>
 </div>
+<p><strong>Listas de control de acceso (ACL):</strong> permiten dar permisos a más de un usuario o grupo sobre un mismo fichero.</p>
+<pre><code class="language-bash">
+getfacl informe.txt                 # muestra nombre, propietario, grupo y permisos
+setfacl -m u:ana:rw informe.txt     # da lectura y escritura a ana
+setfacl -x u:ana informe.txt        # quita esa entrada
+</code></pre>
 <h3>6.4. Ficheros importantes</h3>
 <ul>
 	<li><code>/etc/passwd</code>: usuarios. Campos: nombre, contraseña (x), UID, GID, comentario, directorio y <em>shell</em>.</li>
@@ -232,6 +274,25 @@ umask 022                # ficheros 644 y directorios 755 por defecto
 </code></pre>
 </div>
 <p><strong>Enlace duro:</strong> otro nombre para el mismo <strong>inodo</strong>, solo en el mismo sistema de archivos. <strong>Enlace simbólico:</strong> apunta a una ruta; se rompe si se borra el original.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Orden</th><th scope="col">Muestra</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>pwd</code></td><td>El directorio de trabajo actual</td></tr>
+		<tr><td><code>id ana</code></td><td>UID, GID y grupos de un usuario</td></tr>
+		<tr><td><code>uname -r</code></td><td>La versión del núcleo</td></tr>
+		<tr><td><code>uname -a</code></td><td>Toda la información del sistema</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Copias con tar:</strong> <code>c</code> crea, <code>x</code> extrae, <code>t</code> lista, <code>v</code> muestra detalles, <code>z</code> comprime con gzip y <code>f</code> indica el fichero. La <code>f</code> va seguida del nombre del archivo que se crea.</p>
+<pre><code class="language-bash">
+tar -czf copia.tar.gz /srv/datos/     # crea una copia comprimida
+tar -tvf copia.tar                    # lista el contenido sin extraer
+tar -xzf copia.tar.gz -C /tmp         # extrae en /tmp
+</code></pre>
 <h2>7. Sistemas operativos móviles</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -250,6 +311,33 @@ umask 022                # ficheros 644 y directorios 755 por defecto
 </table>
 </div>
 <p><strong>Gestión corporativa:</strong> <strong>MDM</strong> (dispositivos), <strong>MAM</strong> (aplicaciones) y <strong>UEM/EMM</strong> (gestión unificada). Modelos de uso: BYOD, COPE y COBO.</p>
+<h3>7.1. Android</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Versión</th><th scope="col">Nombre comercial</th><th scope="col">Año</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>9</td><td>Pie (el último con nombre de dulce público)</td><td>2018</td></tr>
+		<tr><td>10 a 12</td><td>Sin nombre de dulce</td><td>2019 a 2021</td></tr>
+		<tr><td>13 a 15</td><td>Sin nombre de dulce</td><td>2022 a 2024</td></tr>
+		<tr><td>16</td><td>Sin nombre de dulce</td><td>2025</td></tr>
+		<tr><td>17 (API 37)</td><td>Sin nombre de dulce</td><td>2026</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>Ficheros .dex:</strong> contienen el bytecode de Dalvik y ART. Van dentro del APK.</li>
+	<li><strong>NDK:</strong> herramientas para escribir partes de una aplicación en C y C++. Permite reutilizar bibliotecas nativas existentes.</li>
+	<li><strong>Capas de personalización:</strong> One UI (Samsung), HyperOS (Xiaomi, antes MIUI), ColorOS (OPPO), OxygenOS (OnePlus) y EMUI (Huawei).</li>
+	<li><strong>HAL:</strong> capa de abstracción de hardware. Desde Android 14, la Wi-Fi tiene tres: Vendor (órdenes propias de Android), Supplicant (modo cliente) y Hostapd (punto de acceso).</li>
+</ul>
+<h3>7.2. Apple</h3>
+<ul>
+	<li><strong>Sandboxing:</strong> cada aplicación se ejecuta aislada y solo accede a sus propios datos y a los recursos que se le autorizan.</li>
+	<li><strong>SwiftUI:</strong> framework declarativo para crear interfaces en todas las plataformas de Apple.</li>
+	<li><strong>Versiones de macOS:</strong> Ventura (13), Sonoma (14), Sequoia (15), Tahoe (26) y Golden Gate (27), la más reciente, de septiembre de 2026. La numeración saltó de 15 a 26.</li>
+</ul>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>Linux: monolítico modular. Windows NT: híbrido.</li>
@@ -265,6 +353,7 @@ umask 022                # ficheros 644 y directorios 755 por defecto
 	<li><a href="https://refspecs.linuxfoundation.org/fhs.shtml" target="_blank" rel="noopener">Filesystem Hierarchy Standard</a></li>
 	<li><a href="https://docs.kernel.org/" target="_blank" rel="noopener">Documentación del núcleo Linux</a></li>
 	<li><a href="https://source.android.com/" target="_blank" rel="noopener">Android Open Source Project</a></li>
+	<li><a href="https://developer.android.com/blog/posts/android-17-is-here" target="_blank" rel="noopener">Android 17 (Android Developers)</a></li>
 </ul>
 
 <p><small>Última revisión: 29 de diciembre de 2026.</small></p>

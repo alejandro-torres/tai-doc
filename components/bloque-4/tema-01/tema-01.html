@@ -25,6 +25,7 @@
 	</tbody>
 </table>
 </div>
+<p><strong>Herramientas de gestión de servicios (ITSM):</strong> BMC Helix ITSM (antes Remedy), ServiceNow, Jira Service Management y GLPI.</p>
 <h2>2. Administración de Windows Server</h2>
 <h3>2.1. Active Directory</h3>
 <p>Servicio de directorio basado en <strong>LDAP, Kerberos y DNS</strong>.</p>
@@ -58,6 +59,20 @@
 </table>
 </div>
 <p><strong>Grupos:</strong> de seguridad o de distribución. <strong>Ámbitos:</strong> local de dominio, global y universal. Estrategia <strong>AGDLP</strong>: cuentas en grupos globales, estos en locales de dominio, y los permisos se dan a estos últimos.</p>
+<ul>
+	<li>La herramienta gráfica es <strong>Usuarios y equipos de Active Directory</strong> (<code>dsa.msc</code>).</li>
+	<li>Un <strong>PSO</strong> (Password Settings Object) aplica una política de contraseñas distinta a ciertos usuarios o grupos globales de seguridad del mismo dominio.</li>
+</ul>
+<pre><code class="language-plaintext">
+# Instalar el rol de servicios de dominio
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+
+# Crear un sitio
+New-ADReplicationSite -Name "Sevilla"
+
+# Resumen del estado de la replicación entre controladores
+repadmin /replsummary
+</code></pre>
 <h3>2.2. Directivas de grupo (GPO)</h3>
 <p>Se aplican en este orden: <strong>local, sitio, dominio y unidad organizativa (LSDOU)</strong>. Prevalece <strong>la última aplicada</strong>, salvo que una directiva superior esté marcada como <strong>exigida</strong>.</p>
 <div class="center-horizontal">
@@ -73,6 +88,14 @@ gpresult /h informe.html
 	<li><strong>DHCP, DNS, IIS, Hyper-V</strong> y servicios de archivos e impresión.</li>
 	<li><strong>AD CS:</strong> autoridad de certificación.</li>
 </ul>
+<p><strong>Internet Information Services (IIS):</strong></p>
+<pre><code class="language-plaintext">
+iisreset                              reinicia IIS
+appcmd add backup "AntesDelCambio"    copia de la configuración
+appcmd list backup                    lista las copias
+appcmd restore backup "AntesDelCambio"
+</code></pre>
+<p><code>appcmd</code> está en <code>%windir%\system32\inetsrv</code>.</p>
 <h3>2.4. Usuarios y tareas con PowerShell</h3>
 <div class="center-horizontal">
 <pre><code class="language-plaintext">
@@ -81,6 +104,31 @@ Add-ADGroupMember -Identity "G_Soporte" -Members aruiz
 Get-ADUser -Filter {Enabled -eq $false}
 Get-WinEvent -LogName System -MaxEvents 20
 </code></pre>
+</div>
+<p><strong>PowerShell 7</strong> es de código abierto y funciona en Windows, Linux y macOS. Se ejecuta con <code>pwsh</code>. Windows PowerShell 5.1 (<code>powershell.exe</code>) solo funciona en Windows.</p>
+<pre><code class="language-plaintext">
+# Copia la carpeta entera dentro de un destino que ya existe
+Copy-Item "informes" -Destination "D:\copia" -Recurse
+
+# Copia solo el contenido
+Copy-Item -Path "C:\informes\*" -Destination "D:\copia" -Recurse
+
+# Crea un alias
+Set-Alias -Name listar -Value Get-ChildItem
+</code></pre>
+<p><strong>Cuentas y servicios desde la línea de órdenes:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Orden</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>net user ana *</code></td><td>Cambia la contraseña y la pide por teclado</td></tr>
+		<tr><td><code>net localgroup Administradores</code></td><td>Muestra los miembros de un grupo local</td></tr>
+		<tr><td><code>net accounts</code></td><td>Muestra la política local de contraseñas y bloqueo</td></tr>
+		<tr><td><code>net start</code></td><td>Lista los servicios en ejecución</td></tr>
+	</tbody>
+</table>
 </div>
 <h2>3. Administración de Linux</h2>
 <h3>3.1. Arranque</h3>
@@ -113,6 +161,13 @@ systemctl set-default multi-user.target
 journalctl -u nginx --since today
 </code></pre>
 </div>
+<pre><code class="language-bash">
+journalctl -u nginx -n 50    # las 50 últimas líneas de un servicio
+pidof nginx                  # PID a partir del nombre
+hostname                     # nombre de la máquina
+hostname -f                  # nombre completo (FQDN)
+</code></pre>
+<p><strong>Conocer la versión instalada:</strong> <code>lsb_release -a</code> en Debian y Ubuntu, <code>cat /etc/redhat-release</code> en RHEL, y <code>cat /etc/os-release</code> en casi todas.</p>
 <h3>3.3. Usuarios</h3>
 <div class="center-horizontal">
 <pre><code class="language-bash">
@@ -152,12 +207,35 @@ lvextend -r -L +5G /dev/datos/web     # amplía el volumen y el sistema de archi
 	</tbody>
 </table>
 </div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Consulta</th><th scope="col">Debian / Ubuntu</th><th scope="col">RHEL / Fedora</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Buscar un paquete</td><td><code>apt-cache search nginx</code></td><td><code>dnf search nginx</code></td></tr>
+		<tr><td>Ver sus datos y versión</td><td><code>apt-cache show nginx</code></td><td><code>dnf info nginx</code></td></tr>
+		<tr><td>Versión instalada</td><td><code>dpkg -s nginx</code></td><td><code>rpm -q nginx</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Versiones de Debian:</strong> la estable es Debian 13 «trixie» (agosto de 2025) y la antigua estable, Debian 12 «bookworm». Las anteriores que citan los exámenes son 11 «bullseye», 10 «buster» y 9 «stretch».</p>
 <h3>3.6. Seguridad</h3>
 <ul>
 	<li><strong>SELinux</strong> (familia Red Hat; modos <em>enforcing</em>, <em>permissive</em> y <em>disabled</em>) y <strong>AppArmor</strong> (Ubuntu, SUSE) aplican control de acceso obligatorio.</li>
 	<li><strong>PAM:</strong> módulos de autenticación.</li>
 	<li><strong>Cortafuegos:</strong> nftables, <code>iptables</code>, <code>firewalld</code>, <code>ufw</code>.</li>
 </ul>
+<ul>
+	<li><strong>auditd:</strong> registra accesos y cambios en ficheros según reglas. Se consulta con <code>ausearch</code> y <code>aureport</code>.</li>
+	<li><strong>sealert:</strong> explica los bloqueos de SELinux y propone soluciones. <code>restorecon</code> devuelve a un fichero su contexto correcto.</li>
+</ul>
+<pre><code class="language-bash">
+auditctl -w /etc/passwd -p wa -k cuentas    # vigila escrituras y cambios de atributos
+ausearch -k cuentas
+sealert -a /var/log/audit/audit.log
+restorecon -Rv /var/www/html
+</code></pre>
 <h2>4. Automatización</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -173,6 +251,12 @@ lvextend -r -L +5G /dev/datos/web     # amplía el volumen y el sistema de archi
 </table>
 </div>
 <p>Programación de tareas: <code>cron</code>, <code>at</code> (una sola vez) y temporizadores de systemd en Linux; Programador de tareas (<code>schtasks</code>) en Windows.</p>
+<p><strong>Salt:</strong> un servidor maestro (master) ordena tareas a los equipos gestionados (minions). También puede trabajar sin agente, por SSH (<code>salt-ssh</code>).</p>
+<pre><code class="language-bash">
+salt '*' test.ping                       # ¿responden todos?
+salt '*' disk.usage                      # uso de disco de todos los minions
+salt-cp '*' fichero.txt /tmp/fichero.txt # copia un fichero
+</code></pre>
 <h2>5. Actualización, mantenimiento y reparación</h2>
 <ul>
 	<li><strong>Tipos de mantenimiento:</strong> <strong>preventivo</strong> (evitar fallos), <strong>correctivo</strong> (repararlos), <strong>adaptativo</strong> (cambios del entorno) y <strong>perfectivo</strong> (mejoras).</li>
@@ -208,6 +292,7 @@ lvextend -r -L +5G /dev/datos/web     # amplía el volumen y el sistema de archi
 	<li><a href="https://docs.redhat.com/" target="_blank" rel="noopener">Documentación de Red Hat</a></li>
 	<li><a href="https://docs.ansible.com/" target="_blank" rel="noopener">Documentación de Ansible</a></li>
 	<li><a href="https://www.first.org/cvss/" target="_blank" rel="noopener">FIRST: CVSS</a></li>
+	<li><a href="https://www.debian.org/releases/" target="_blank" rel="noopener">Versiones de Debian</a></li>
 </ul>
 
 <p><small>Última revisión: 29 de diciembre de 2026.</small></p>

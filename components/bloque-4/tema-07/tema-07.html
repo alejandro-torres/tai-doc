@@ -23,6 +23,7 @@
 </div>
 <p><strong>Encapsulación:</strong> cada capa añade su cabecera a los datos de la superior. El enlace añade también una cola con el control de errores (FCS).</p>
 <p>La capa de enlace se divide en <strong>LLC</strong> (802.2, control lógico) y <strong>MAC</strong> (acceso al medio).</p>
+<p><strong>Primitivas de servicio.</strong> Una capa pide servicios a la inferior con cuatro primitivas: petición (request), indicación (indication), respuesta (response) y confirmación (confirm). Un servicio <strong>confirmado</strong> usa las cuatro. Uno no confirmado, solo petición e indicación.</p>
 <h2>2. El modelo TCP/IP</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -111,6 +112,7 @@ Subredes    = .0, .64, .128, .192
 </ul>
 <h3>3.3. NAT</h3>
 <p>Traduce direcciones privadas en públicas. <strong>Estático</strong> (una a una), <strong>dinámico</strong> (de un conjunto) y <strong>PAT o sobrecarga</strong> (muchas a una, distinguidas por el puerto).</p>
+<p><strong>NAT y VoIP:</strong> SIP incluye direcciones IP dentro del mensaje, y NAT solo cambia las de la cabecera. Por eso las llamadas al exterior pueden cortarse o quedarse sin audio. Se resuelve con STUN, TURN e ICE, o con un controlador de borde (SBC).</p>
 <h2>4. IPv6</h2>
 <p>Direcciones de <strong>128 bits</strong> en 8 grupos de 4 cifras hexadecimales. Cabecera <strong>fija de 40 bytes</strong>, sin suma de control. Los <em>routers</em> <strong>no fragmentan</strong>: solo lo hace el origen.</p>
 <p><strong>Abreviar:</strong> se quitan los ceros a la izquierda de cada grupo y una <strong>única</strong> secuencia de grupos a cero se sustituye por <code>::</code>.</p>
@@ -141,6 +143,40 @@ Subredes    = .0, .64, .128, .192
 	<li><strong>SLAAC:</strong> autoconfiguración sin servidor. <strong>DHCPv6:</strong> con servidor.</li>
 	<li><strong>Transición:</strong> doble pila, túneles (6in4) y traducción (NAT64 con DNS64).</li>
 </ul>
+<p><strong>Cabecera de IPv6 (RFC 8200):</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Campo</th><th scope="col">Bits</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Versión</td><td>4</td><td>Vale 6</td></tr>
+		<tr><td>Clase de tráfico</td><td>8</td><td>Prioridad (DSCP y ECN)</td></tr>
+		<tr><td>Etiqueta de flujo</td><td>20</td><td>Identifica paquetes de un mismo flujo</td></tr>
+		<tr><td>Longitud de carga útil</td><td>16</td><td>Datos y cabeceras de extensión</td></tr>
+		<tr><td>Siguiente cabecera</td><td>8</td><td>Tipo de la cabecera que sigue</td></tr>
+		<tr><td>Límite de saltos</td><td>8</td><td>Baja en 1 en cada router. Al llegar a 0 se descarta el paquete. Equivale al TTL</td></tr>
+		<tr><td>Origen y destino</td><td>128 + 128</td><td>Direcciones</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Mensajes de ICMPv6:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Mensaje</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1</td><td>Destino inalcanzable</td></tr>
+		<tr><td>2</td><td>Paquete demasiado grande</td></tr>
+		<tr><td>3</td><td>Tiempo excedido</td></tr>
+		<tr><td>4</td><td>Problema de parámetros</td></tr>
+		<tr><td>128 y 129</td><td>Petición y respuesta de eco</td></tr>
+		<tr><td>133 y 134</td><td>Solicitud y anuncio de router</td></tr>
+		<tr><td>135 y 136</td><td>Solicitud y anuncio de vecino</td></tr>
+	</tbody>
+</table>
+</div>
 <h2>5. Protocolos auxiliares</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -154,6 +190,9 @@ Subredes    = .0, .64, .128, .192
 	</tbody>
 </table>
 </div>
+<ul>
+	<li><strong>RARP:</strong> al revés que ARP, obtiene la IP a partir de la MAC. Lo sustituyeron BOOTP y después DHCP.</li>
+</ul>
 <h2>6. Encaminamiento</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -170,6 +209,22 @@ Subredes    = .0, .64, .128, .192
 </table>
 </div>
 <p>El <em>router</em> elige la ruta con el <strong>prefijo más largo</strong>. A igualdad de prefijo decide la distancia administrativa y después, la métrica.</p>
+<p><strong>RIPng</strong> es la versión de RIP para IPv6. Usa UDP 521 y la dirección multicast FF02::9.</p>
+<p><strong>Cómo evitan los bucles los protocolos de vector distancia:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Mecanismo</th><th scope="col">Funcionamiento</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Cuenta máxima</td><td>16 saltos en RIP equivalen a infinito</td></tr>
+		<tr><td>Horizonte dividido (split horizon)</td><td>No se anuncia una ruta por la interfaz por la que se aprendió</td></tr>
+		<tr><td>Envenenamiento de ruta</td><td>La ruta caída se anuncia con métrica infinita</td></tr>
+		<tr><td>Temporizador de espera (hold down)</td><td>Durante un tiempo no se aceptan rutas peores hacia un destino caído. Si no se recupera, se elimina</td></tr>
+		<tr><td>Actualizaciones inmediatas (triggered)</td><td>Se avisa del cambio sin esperar al siguiente envío</td></tr>
+	</tbody>
+</table>
+</div>
 <h2>7. Transporte: TCP y UDP</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">

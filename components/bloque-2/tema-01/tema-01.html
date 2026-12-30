@@ -99,6 +99,10 @@ Ejemplo: 1010 1111 en binario
 </table>
 </div>
 <p>Después vienen zetta (10^21), yotta (10^24), ronna (10^27) y quetta (10^30).</p>
+<ul>
+	<li><strong>Nibble</strong> (cuarteto): grupo de 4 bits. Equivale a una cifra hexadecimal. Un byte son 8 bits.</li>
+	<li><strong>FLOPS:</strong> operaciones de coma flotante por segundo. Mide la potencia de cálculo de un procesador o de un supercomputador.</li>
+</ul>
 <h3>2.6. Lógica booleana y detección de errores</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -118,6 +122,9 @@ Ejemplo: 1010 1111 en binario
 	<li><strong>Bit de paridad:</strong> detecta un número impar de errores, pero no los corrige.</li>
 	<li><strong>CRC:</strong> detecta errores en ráfaga.</li>
 	<li><strong>Código Hamming:</strong> detecta y <strong>corrige</strong> errores. Una distancia <em>d</em> permite detectar <em>d - 1</em> errores y corregir la <strong>parte entera</strong> de <em>(d - 1) / 2</em>. Con <em>d</em> = 4 se detectan 3 y se corrige 1.</li>
+</ul>
+<ul>
+	<li><strong>XNOR:</strong> es la negación de XOR. Vale 1 cuando las dos entradas son iguales: 0 XNOR 0 = 1 y 1 XNOR 1 = 1.</li>
 </ul>
 <h2>3. Arquitectura de ordenadores</h2>
 <h3>3.1. Modelos</h3>
@@ -269,6 +276,7 @@ Ejemplo: 1010 1111 en binario
 	</tbody>
 </table>
 </div>
+<p>El <strong>controlador de un periférico</strong> es la electrónica que hay entre el dispositivo y el bus. Tiene registros de datos, de estado y de control, y adapta la velocidad y el formato de ambos lados. No hay que confundirlo con el driver, que es software.</p>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>UTF-8 usa de 1 a 4 bytes y es compatible con ASCII.</li>

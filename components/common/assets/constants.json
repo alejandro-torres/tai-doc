@@ -20,5 +20,9 @@
     "bloque4": {
         "topic": "IV. Sistemas y comunicaciones",
         "basePath": "components/bloque-4"
+    },
+    "bloque5": {
+        "topic": "V. Exámenes anteriores",
+        "basePath": "components/bloque-5"
     }
 }

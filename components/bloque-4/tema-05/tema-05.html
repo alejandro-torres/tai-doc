@@ -41,6 +41,8 @@
 	</tbody>
 </table>
 </div>
+<p><strong>Otras metodologías de análisis de riesgos:</strong> OCTAVE, CRAMM, MEHARI y NIST SP 800-30.</p>
+<p><strong>Bases de datos de vulnerabilidades:</strong> la lista CVE da un identificador a cada una y la <strong>NVD</strong> del NIST las amplía con puntuación y productos afectados. CWE clasifica los tipos de debilidad.</p>
 <h2>2. Seguridad física y lógica</h2>
 <ul>
 	<li><strong>Física:</strong> control de acceso, videovigilancia, protección contra incendios, SAI, cerraduras.</li>
@@ -59,7 +61,7 @@
 		<tr><td><strong>Gusano</strong></td><td>Se propaga <strong>solo</strong> por la red</td></tr>
 		<tr><td><strong>Troyano</strong></td><td>Parece legítimo</td></tr>
 		<tr><td><strong><em>Ransomware</em></strong></td><td>Cifra los datos y pide un rescate</td></tr>
-		<tr><td><strong><em>Spyware</em> y <em>keylogger</strong></em></td><td>Espían, registran las pulsaciones</td></tr>
+		<tr><td><strong><em>Spyware</em> y <em>keylogger</em></strong></td><td>Espían, registran las pulsaciones</td></tr>
 		<tr><td><strong><em>Rootkit</em></strong></td><td>Se oculta con privilegios altos</td></tr>
 		<tr><td><strong><em>Botnet</em></strong></td><td>Red de equipos controlados a distancia</td></tr>
 		<tr><td>Bomba lógica</td><td>Se activa con una condición</td></tr>
@@ -83,6 +85,39 @@
 		<tr><td><strong>Día cero</strong></td><td>Vulnerabilidad sin parche disponible</td></tr>
 		<tr><td><strong>APT</strong></td><td>Ataque avanzado, dirigido y persistente</td></tr>
 		<tr><td><strong>Ingeniería social</strong></td><td>Manipular a las personas</td></tr>
+	</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Ataque</th><th scope="col">Descripción</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Defacement</td><td>Cambiar el aspecto de una web tras entrar en su servidor</td></tr>
+		<tr><td>Pharming</td><td>Alterar la resolución de nombres (fichero hosts o caché DNS) para llevar a una web falsa aunque se escriba bien la dirección</td></tr>
+		<tr><td>Tailgating o piggybacking</td><td>Entrar en una zona restringida detrás de una persona autorizada</td></tr>
+		<tr><td>Escaneo de puertos</td><td>Averiguar qué servicios ofrece un sistema. Suele ser el paso previo a un ataque</td></tr>
+		<tr><td>Smurf</td><td>Enviar eco ICMP a la dirección de difusión con la IP de la víctima como origen</td></tr>
+		<tr><td>Fraggle</td><td>Como Smurf, pero con tráfico UDP (puertos 7, eco, y 19)</td></tr>
+	</tbody>
+</table>
+</div>
+<h3>3.3. Herramientas del CCN-CERT</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Herramienta</th><th scope="col">Función</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>ADA</td><td>Plataforma de análisis avanzado de malware</td></tr>
+		<tr><td>MARTA</td><td>Análisis automatizado de ficheros sospechosos</td></tr>
+		<tr><td>MARIA</td><td>Análisis estático con varios motores antivirus</td></tr>
+		<tr><td>CLAUDIA</td><td>Detección de amenazas complejas en el puesto de usuario</td></tr>
+		<tr><td>EMMA</td><td>Visibilidad y control de acceso a la red</td></tr>
+		<tr><td>GLORIA y MONICA</td><td>Gestión y correlación de eventos de seguridad</td></tr>
+		<tr><td>REYES</td><td>Intercambio de información sobre ciberamenazas</td></tr>
+		<tr><td>ELENA</td><td>Simulador de técnicas de cibervigilancia</td></tr>
 	</tbody>
 </table>
 </div>
@@ -147,6 +182,7 @@
 </table>
 </div>
 <p>La regulación de la firma y sus formatos está en el <strong>tema 6 del Bloque I</strong>.</p>
+<p><strong>Algoritmos de firma:</strong> RSA, DSA, ECDSA (con curvas elípticas) y EdDSA. ECDSA da la misma seguridad que RSA con claves mucho más cortas: 256 bits equivalen a unos 3072 de RSA.</p>
 <h2>5. Técnicas criptográficas y protocolos seguros</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -165,6 +201,7 @@
 	</tbody>
 </table>
 </div>
+<p><strong>Intercambio de claves:</strong> el CCN solo autoriza métodos con una fortaleza de seguridad de al menos <strong>112 bits</strong>, que es la de un RSA de 2048.</p>
 <h2>6. Infraestructura física de un CPD</h2>
 <h3>6.1. Acondicionamiento y equipamiento</h3>
 <ul>
@@ -176,6 +213,23 @@
 	<li><strong>Control de acceso</strong> biométrico o por tarjeta, y videovigilancia.</li>
 </ul>
 <p><strong>PUE</strong> = energía total / energía de los equipos de TI. El ideal es <strong>1</strong>.</p>
+<p>La climatización del CPD debe ser propia, no una derivación de la del edificio: funciona todo el año a todas horas, con redundancia y con control preciso de temperatura y humedad.</p>
+<p><strong>Zonas según ANSI/TIA-942:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Zona</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Sala de entrada (ER)</td><td>Llegada de los operadores</td></tr>
+		<tr><td>MDA</td><td>Distribución principal: núcleo de la red</td></tr>
+		<tr><td>HDA</td><td>Distribución horizontal hacia los equipos</td></tr>
+		<tr><td>ZDA</td><td>Punto de consolidación opcional</td></tr>
+		<tr><td>EDA</td><td>Los equipos finales: servidores y armarios</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Plénum:</strong> espacio al que se conectan uno o más conductos de aire y que forma parte del sistema de distribución. Puede ser el hueco bajo el suelo técnico o sobre el falso techo.</p>
 <h3>6.2. Tipos de SAI</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -258,6 +312,7 @@
 	<li><a href="https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Magerit.html" target="_blank" rel="noopener">MAGERIT v3</a></li>
 	<li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST: criptografía poscuántica</a></li>
 	<li><a href="https://uptimeinstitute.com/tiers" target="_blank" rel="noopener">Uptime Institute: niveles TIER</a></li>
+	<li><a href="https://www.ccn-cert.cni.es/" target="_blank" rel="noopener">CCN-CERT</a></li>
 </ul>
 
 <p><small>Última revisión: 29 de diciembre de 2026.</small></p>

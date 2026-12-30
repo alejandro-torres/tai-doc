@@ -58,6 +58,10 @@
 	</tbody>
 </table>
 </div>
+<ul>
+	<li><strong>FireWire (IEEE 1394):</strong> bus serie de 400 y 800 Mbit/s. Se usó para videocámaras digitales y para discos duros externos. Está en desuso.</li>
+	<li><strong>Lightning:</strong> conector propio de Apple para carga y datos, reversible y de 8 contactos. Desde el iPhone 15, Apple lo sustituye por USB-C.</li>
+</ul>
 <h3>2.3. Administración</h3>
 <ul>
 	<li><strong>Windows:</strong> Administrador de dispositivos (<code>devmgmt.msc</code>), Administración de impresión (<code>printmanagement.msc</code>), <code>pnputil</code>.</li>
@@ -215,6 +219,20 @@
 	<li><strong>Códigos:</strong> lineales (EAN-13, Code 128) y bidimensionales (<strong>QR</strong>, Data Matrix, PDF417).</li>
 	<li><strong>Digitalización certificada o de administraciones:</strong> la NTI exige una resolución mínima de <strong>200 ppp</strong>.</li>
 </ul>
+<p><strong>Profundidad de color:</strong> con n bits por píxel se representan 2ⁿ colores.</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Bits por píxel</th><th scope="col">Colores</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>1</td><td>2 (blanco y negro)</td></tr>
+		<tr><td>8</td><td>256</td></tr>
+		<tr><td>16</td><td>65.536</td></tr>
+		<tr><td>24</td><td>16,7 millones</td></tr>
+	</tbody>
+</table>
+</div>
 <h2>6. Videoconferencia</h2>
 <h3>6.1. Elementos</h3>
 <p>Cámara (incluidas las PTZ, con giro, inclinación y <em>zoom</em>), micrófonos, altavoces, pantalla, <strong>códec</strong> y red. En reuniones de varios participantes interviene una <strong>MCU</strong> (mezcla los flujos) o un <strong>SFU</strong> (los reenvía sin mezclar).</p>
@@ -235,6 +253,7 @@
 </table>
 </div>
 <p><strong>Calidad:</strong> se recomienda una latencia de extremo a extremo inferior a 150 ms (UIT-T G.114), poca variación (<em>jitter</em>) y pérdida de paquetes por debajo del 1 %. Se prioriza con <strong>QoS</strong>.</p>
+<p>Dentro de H.323, <strong>H.225</strong> se ocupa de la señalización de la llamada y <strong>H.245</strong> es el protocolo de control de la comunicación multimedia: negocia las capacidades de cada extremo y abre y cierra los canales lógicos.</p>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>RAID 5: 3 discos, tolera 1. RAID 6: 4 discos, tolera 2.</li>

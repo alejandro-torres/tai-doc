@@ -39,6 +39,23 @@ iptables -A INPUT -p tcp -s 192.168.10.0/24 --dport 22 -j ACCEPT
 	<li><strong>Cadenas:</strong> INPUT, OUTPUT, FORWARD, PREROUTING y POSTROUTING.</li>
 	<li><strong>DROP</strong> descarta sin avisar. <strong>REJECT</strong> responde con un error.</li>
 </ul>
+<p>La <strong>inspección profunda de paquetes (DPI)</strong> analiza el contenido completo, no solo las cabeceras. La usan los NGFW.</p>
+<p><strong>firewalld (RHEL y Fedora).</strong> Agrupa las reglas por zonas. Con <code>--permanent</code>, el cambio se guarda, pero no se aplica hasta recargar:</p>
+<pre><code class="language-bash">
+firewall-cmd --zone=public --list-services
+firewall-cmd --permanent --zone=public --add-service=https
+firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="192.168.50.0/24" port protocol="tcp" port="5432" accept'
+firewall-cmd --reload
+</code></pre>
+<p><strong>Cortafuegos de Windows:</strong></p>
+<pre><code class="language-plaintext">
+netsh advfirewall show currentprofile
+netsh advfirewall set currentprofile state on
+netsh advfirewall set allprofiles state on
+netsh advfirewall firewall add rule name="Inventario" dir=in action=allow protocol=TCP localport=5000
+</code></pre>
+<p>En PowerShell se usan <code>Set-NetFirewallProfile</code> y <code>New-NetFirewallRule</code>.</p>
+<p><strong>Filtrado de ruta inversa:</strong> con <code>net.ipv4.conf.all.rp_filter=1</code>, Linux descarta los paquetes cuya dirección de origen no se alcanzaría por la interfaz por la que llegan. Mitiga la suplantación de IP.</p>
 <h3>1.2. Arquitecturas</h3>
 <ul>
 	<li><strong>DMZ (zona desmilitarizada):</strong> subred aislada para los servicios que se publican en Internet, como la web o el correo. Desde ella no se debe poder iniciar conexión libre a la red interna.</li>
@@ -63,6 +80,19 @@ iptables -A INPUT -p tcp -s 192.168.10.0/24 --dport 22 -j ACCEPT
 	<li><strong>Métodos:</strong> por <strong>firmas</strong> (ataques conocidos) o por <strong>anomalías</strong> (también desconocidos, con más falsos positivos).</li>
 	<li><strong>Falso positivo:</strong> alerta sin ataque. <strong>Falso negativo:</strong> ataque sin alerta. Es el más peligroso.</li>
 </ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo de IPS</th><th scope="col">Qué vigila</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>De red (NIPS)</td><td>El tráfico de un segmento</td></tr>
+		<tr><td>Inalámbrico (WIPS)</td><td>La red Wi-Fi</td></tr>
+		<tr><td>De comportamiento de red (NBA)</td><td>Flujos anómalos: denegación de servicio, malware</td></tr>
+		<tr><td>De equipo (HIPS)</td><td>Un solo equipo</td></tr>
+	</tbody>
+</table>
+</div>
 <h3>1.4. Otros elementos</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -82,6 +112,11 @@ iptables -A INPUT -p tcp -s 192.168.10.0/24 --dport 22 -j ACCEPT
 	</tbody>
 </table>
 </div>
+<ul>
+	<li><strong>Portal cautivo:</strong> página que intercepta la navegación y pide identificarse o aceptar condiciones antes de dar acceso. Es habitual en redes Wi-Fi públicas.</li>
+	<li><strong>EMMA:</strong> herramienta del CCN que da visibilidad y control sobre lo que se conecta a la red.</li>
+	<li><strong>SAT-INET:</strong> servicio de alerta temprana del CCN-CERT. Una sonda vigila la salida a Internet del organismo y se comunica con el sistema central por un túnel cifrado que inicia la propia sonda.</li>
+</ul>
 <h2>2. Ataques de red</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -89,12 +124,12 @@ iptables -A INPUT -p tcp -s 192.168.10.0/24 --dport 22 -j ACCEPT
 		<tr><th scope="col">Ataque</th><th scope="col">Descripción</th><th scope="col">Defensa</th></tr>
 	</thead>
 	<tbody>
-		<tr><td><strong>ARP <em>spoofing</strong></em></td><td>Asociar la MAC del atacante a otra IP</td><td>Inspección dinámica de ARP</td></tr>
-		<tr><td><strong>MAC <em>flooding</strong></em></td><td>Llenar la tabla del conmutador</td><td>Seguridad de puerto</td></tr>
+		<tr><td><strong>ARP <em>spoofing</em></strong></td><td>Asociar la MAC del atacante a otra IP</td><td>Inspección dinámica de ARP</td></tr>
+		<tr><td><strong>MAC <em>flooding</em></strong></td><td>Llenar la tabla del conmutador</td><td>Seguridad de puerto</td></tr>
 		<tr><td><strong><em>VLAN hopping</em></strong></td><td>Saltar a otra VLAN</td><td>Desactivar troncales automáticos, cambiar la VLAN nativa</td></tr>
-		<tr><td><strong>DHCP <em>spoofing</strong></em></td><td>Servidor DHCP falso</td><td>DHCP <em>snooping</em></td></tr>
+		<tr><td><strong>DHCP <em>spoofing</em></strong></td><td>Servidor DHCP falso</td><td>DHCP <em>snooping</em></td></tr>
 		<tr><td><strong><em>SYN flood</em></strong></td><td>Agotar conexiones a medio abrir</td><td><strong>SYN cookies</strong></td></tr>
-		<tr><td><strong>DNS <em>spoofing</strong></em></td><td>Respuestas falsas</td><td>DNSSEC</td></tr>
+		<tr><td><strong>DNS <em>spoofing</em></strong></td><td>Respuestas falsas</td><td>DNSSEC</td></tr>
 		<tr><td><strong>Amplificación</strong></td><td>Respuestas grandes hacia la víctima (DNS, NTP)</td><td>Filtrar direcciones de origen falsas</td></tr>
 		<tr><td><strong><em>Evil twin</em></strong></td><td>Punto de acceso Wi-Fi falso</td><td>802.1X con validación del certificado</td></tr>
 	</tbody>
@@ -122,6 +157,7 @@ PasswordAuthentication no
 AllowGroups administradores
 </code></pre>
 </div>
+<p>El acceso remoto debe tener <strong>menos</strong> privilegios que el trabajo en la sede: solo los recursos necesarios para el teletrabajo.</p>
 <h2>4. Redes privadas virtuales</h2>
 <p>Una VPN crea un <strong>túnel cifrado</strong> sobre una red pública. Aporta confidencialidad, integridad y autenticación.</p>
 <div class="table-responsive">
@@ -178,6 +214,10 @@ AllowGroups administradores
 </table>
 </div>
 <p><strong><em>Split tunneling</em>:</strong> solo parte del tráfico va por la VPN. Mejora el rendimiento y reduce el control.</p>
+<ul>
+	<li><strong>VPN de nivel de enlace:</strong> PPTP (RFC 2637), L2F (Cisco) y L2TP (RFC 2661).</li>
+	<li><strong>OpenVPN</strong> tiene su propio protocolo: no es compatible con IPsec, IKE, PPTP ni L2TP.</li>
+</ul>
 <h2>5. Seguridad en el puesto del usuario</h2>
 <ul>
 	<li><strong>Antivirus</strong> (firmas), <strong>EDR</strong> (comportamiento y respuesta) y <strong>XDR</strong> (integra varias fuentes).</li>

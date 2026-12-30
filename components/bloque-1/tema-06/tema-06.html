@@ -70,6 +70,8 @@
 	<li><strong>Comprobación de su estado:</strong> mediante <strong>CRL</strong> (lista de revocados) u <strong>OCSP</strong> (consulta en línea).</li>
 	<li>Tipos habituales: de persona física, de representante, de sello, de empleado público y de sede electrónica.</li>
 </ul>
+<p><strong>Contenido de un certificado cualificado de sello (anexo III de eIDAS):</strong> indicación de que es cualificado, datos del prestador, nombre del creador del sello y, cuando proceda, número de registro tal como conste en los registros oficiales, datos de validación, periodo de validez, código de identidad del certificado, firma o sello del prestador y dónde consultar su estado.</p>
+<p><strong>Seudónimos (Ley 6/2020):</strong> un certificado cualificado de persona física puede llevar un seudónimo, siempre que conste de forma inequívoca que lo es. El prestador debe revelar la identidad real si lo piden los órganos judiciales u otras autoridades en el ejercicio de sus funciones.</p>
 <h3>2.7. Formatos de firma</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -86,6 +88,8 @@
 </table>
 </div>
 <p>Según lo que añaden para conservar la validez, hay niveles: <strong>B</strong> (básico), <strong>T</strong> (sello de tiempo), <strong>LT</strong> (datos de validación) y <strong>LTA</strong> (archivo a largo plazo con resellado).</p>
+<p>La nomenclatura antigua (AdES) aún aparece en exámenes: BES (básica), EPES (con política de firma), T (sello de tiempo), C (referencias a certificados y revocación), X (sellos sobre esas referencias), <strong>XL</strong> (incorpora los propios certificados y la información de revocación, para validar a largo plazo) y A (archivo, con resellado).</p>
+<p>Autofirma permite usar las huellas SHA-256, SHA-384 y SHA-512.</p>
 <h2>3. El DNI electrónico</h2>
 <p>Lo regula el <strong>Real Decreto 255/2025, de 1 de abril</strong>, que derogó el Real Decreto 1553/2005. Contempla dos versiones: <strong>física y digital</strong>.</p>
 <h3>3.1. Características generales</h3>
@@ -118,6 +122,25 @@
 </ul>
 <p>El DNI actual (4.0) tiene <strong>interfaz dual</strong>: con contacto (ISO 7816) y sin contacto (<strong>NFC</strong>, ISO 14443). Los certificados caducan antes que la tarjeta y se renuevan en los puntos de actualización de las comisarías.</p>
 <div class="alert alert-warning" role="note">No confundas la validez del <strong>documento</strong> (hasta 10 años o más) con la de los <strong>certificados</strong>, que por ley no puede superar los 5 años.</div>
+<ul>
+	<li><strong>Vigencia de los certificados:</strong> dos años, según el Real Decreto 255/2025. No coincide con la del documento.</li>
+	<li><strong>Certificado de la autoridad emisora:</strong> el chip lo incluye junto a los dos del titular.</li>
+	<li><strong>Algoritmos que documenta el DNIe 3.0:</strong> RSA, resumen SHA-256 y cifrado simétrico Triple DES y AES.</li>
+	<li><strong>DNIeDroid:</strong> middleware que gestiona la conexión NFC entre un móvil Android y el DNIe.</li>
+</ul>
+<p>La documentación técnica del DNIe distingue tres zonas en el chip:</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Zona</th><th scope="col">Contenido</th><th scope="col">Acceso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Pública</td><td>Certificado de la autoridad intermedia y claves para el canal seguro</td><td>Lectura sin restricciones</td></tr>
+		<tr><td>Privada</td><td>Certificados de autenticación y firma</td><td>El ciudadano, con su PIN</td></tr>
+		<tr><td>De seguridad</td><td>Datos de filiación, imagen de la fotografía e imagen de la firma manuscrita</td><td>El ciudadano, en los puntos de actualización del DNIe</td></tr>
+	</tbody>
+</table>
+</div>
 <h3>3.4. DNI digital: MiDNI</h3>
 <p>La aplicación <strong>MiDNI</strong> muestra el DNI en el móvil. No guarda los datos en el dispositivo: los consulta en línea a la Policía y genera un <strong>código QR</strong> temporal para verificarlos. Tiene la misma validez que el físico para identificarse de forma presencial. Exige tener el DNI físico en vigor y registrarse antes.</p>
 <h2>4. La Agenda Digital</h2>
@@ -143,6 +166,7 @@
 	<li><strong>Personas:</strong> competencias digitales y derechos digitales.</li>
 </ul>
 <p>Añade dos ejes transversales: los <strong>PERTE</strong> (proyectos estratégicos) y <strong>RETECH</strong> (redes territoriales de especialización tecnológica).</p>
+<p><strong>Estrategia de Tecnologías Cuánticas de España 2025-2030.</strong> Tiene siete prioridades: reforzar la investigación y la innovación empresarial, algoritmia y convergencia con la IA, comunicaciones cuánticas, demostrar el impacto de la sensórica y la metrología cuánticas, privacidad en un mundo poscuántico, capacidades (infraestructuras, investigación y talento) y un ecosistema coordinado y líder en la UE.</p>
 <h3>4.3. Marco europeo: Década Digital 2030</h3>
 <p>La Decisión (UE) 2022/2481 fija objetivos para 2030 en cuatro puntos cardinales: <strong>capacidades, infraestructuras, empresas y servicios públicos</strong>. Algunos ejemplos:</p>
 <ul>
@@ -167,6 +191,7 @@
 	<li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2025-6601" target="_blank" rel="noopener">Real Decreto 255/2025, del DNI</a></li>
 	<li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758" target="_blank" rel="noopener">Ley 34/2002 (LSSI)</a></li>
 	<li><a href="https://espanadigital.gob.es/" target="_blank" rel="noopener">España Digital</a></li>
+	<li><a href="https://digital.gob.es/content/dam/portal-mtdfp/carruselhome/Estrategia%20Tecnologias%20Cuanticas.pdf" target="_blank" rel="noopener">Estrategia de Tecnologías Cuánticas de España 2025-2030</a></li>
 </ul>
 
 <p><small>Última revisión: 29 de diciembre de 2026.</small></p>

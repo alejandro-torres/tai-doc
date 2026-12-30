@@ -39,3 +39,6 @@ import '../components/bloque-4/tema-07/tema-07.js';
 import '../components/bloque-4/tema-08/tema-08.js';
 import '../components/bloque-4/tema-09/tema-09.js';
 import '../components/bloque-4/tema-10/tema-10.js';
+
+// Bloque V: Exámenes anteriores
+import '../components/bloque-5/indice/indice.js';

@@ -38,6 +38,7 @@
 	</tbody>
 </table>
 </div>
+<p>Con SSH se puede ejecutar una sola orden en otro equipo sin abrir sesión interactiva: <code>ssh ana@servidor id</code> muestra el UID y el GID de ana en ese servidor.</p>
 <h3>2.1. Protocolos</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -58,7 +59,7 @@
 <h2>3. Gestión de dispositivos</h2>
 <h3>3.1. DHCP</h3>
 <p>Asigna configuración IP de forma automática. Usa <strong>UDP 67</strong> (servidor) y <strong>68</strong> (cliente).</p>
-<p><strong>Proceso DORA:</strong> <strong><em>Discover</em>, <em>Offer</em>, <em>Request</em> y <em>Acknowledge</strong></em>.</p>
+<p><strong>Proceso DORA:</strong> <strong><em>Discover</em>, <em>Offer</em>, <em>Request</em> y <em>Acknowledge</em></strong>.</p>
 <ul>
 	<li><strong>Asignación:</strong> dinámica (con concesión), automática o <strong>reserva</strong> por MAC.</li>
 	<li>La renovación se intenta al <strong>50 %</strong> de la concesión (T1) y, si falla, al 87,5 % (T2).</li>
@@ -116,6 +117,30 @@ Switch# copy running-config startup-config
 	<li><strong><code>running-config</code>:</strong> en RAM, se pierde al reiniciar. <strong><code>startup-config</code>:</strong> en NVRAM.</li>
 	<li><strong>Seguridad de puerto:</strong> limita las direcciones MAC. <strong>DHCP <em>snooping</em>:</strong> bloquea servidores DHCP falsos.</li>
 </ul>
+<p><strong>Retransmisión de DHCP en Cisco:</strong> en la interfaz de la VLAN de los clientes se indica el servidor.</p>
+<pre><code class="language-plaintext">
+Switch(config)# interface vlan 10
+Switch(config-if)# ip helper-address 10.0.20.5
+</code></pre>
+<h3>3.5. Dispositivos móviles</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Modelo de uso</th><th scope="col">Significado</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>BYOD (Bring Your Own Device)</td><td>El empleado usa su propio dispositivo</td></tr>
+		<tr><td>CYOD</td><td>Elige uno de una lista de la organización</td></tr>
+		<tr><td>COPE</td><td>Es de la organización, con uso personal permitido</td></tr>
+		<tr><td>COBO</td><td>Es de la organización y solo para trabajar</td></tr>
+	</tbody>
+</table>
+</div>
+<ul>
+	<li><strong>MDM:</strong> gestiona los dispositivos: configuración, aplicaciones, cifrado, bloqueo y borrado remoto.</li>
+	<li><strong>Enrolamiento:</strong> alta del móvil en el MDM, que lo asocia a un usuario y le aplica las políticas.</li>
+	<li><strong>Productos:</strong> Microsoft Intune, Ivanti (compró MobileIron), Workspace ONE y Samsung Knox. <strong>Jamf</strong> es solo para dispositivos Apple.</li>
+</ul>
 <h2>4. Monitorización y control de tráfico</h2>
 <h3>4.1. SNMP</h3>
 <div class="table-responsive">
@@ -146,6 +171,7 @@ Switch# copy running-config startup-config
 	</tbody>
 </table>
 </div>
+<p><strong>CMIP</strong> es el protocolo de gestión de red del modelo OSI. Es más completo que SNMP, pero más complejo, y apenas se usa.</p>
 <h3>4.2. Otras herramientas</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -170,6 +196,15 @@ tcpdump -i eth0 -n host 192.168.1.10 and port 443
 nmap -sS -p 1-1024 192.168.1.10      # solo en redes propias o con autorización
 </code></pre>
 </div>
+<ul>
+	<li><strong>Checkmk (Check_MK):</strong> monitorización de servidores, redes y servicios.</li>
+	<li><strong>Datadog, Dynatrace y New Relic:</strong> plataformas en la nube que siguen el rendimiento de las aplicaciones (APM).</li>
+</ul>
+<pre><code class="language-bash">
+tcpdump -i eth1 -w captura.pcap              # guarda la captura en un fichero
+tcpdump -r captura.pcap                      # la lee después
+nagios -v /usr/local/nagios/etc/nagios.cfg   # comprueba la configuración de Nagios
+</code></pre>
 <h3>4.3. Diagnóstico</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -188,6 +223,20 @@ nmap -sS -p 1-1024 192.168.1.10      # solo en redes propias o con autorización
 </table>
 </div>
 <p><strong>Método:</strong> comprobar por capas, de abajo arriba: cable y enlace, IP propia, puerta de enlace, equipo externo por IP, resolución DNS y servicio.</p>
+<p><strong>Más órdenes de Linux:</strong></p>
+<pre><code class="language-bash">
+nc -vz 192.168.1.20 3306           # ¿acepta conexiones TCP ese puerto?
+lsof -i :8080                      # qué proceso usa el puerto
+ip route get 192.168.1.20          # ruta e interfaz que usará el núcleo
+ip route add 10.1.2.0/24 via 192.168.1.1
+ip addr show eth0                  # una sola interfaz (antes, ifconfig eth0)
+arp -d 192.168.1.20                # borra una entrada de la caché ARP
+</code></pre>
+<ul>
+	<li>Con la orden antigua, la ruta se añade así: <code>route add -net 10.1.2.0 netmask 255.255.255.0 gw 192.168.1.1</code>.</li>
+	<li>En <strong>Solaris</strong>, <code>route -p add</code> guarda la ruta para que siga tras reiniciar. En Windows es igual: <code>route -p add 10.1.2.0 mask 255.255.255.0 192.168.1.1</code>.</li>
+	<li>En Windows, <code>arp -d *</code> borra toda la caché ARP.</li>
+</ul>
 <h3>4.4. Control de tráfico y calidad de servicio</h3>
 <ul>
 	<li><strong>QoS:</strong> prioriza el tráfico sensible, como la voz. <strong>IntServ</strong> reserva recursos (RSVP) y <strong>DiffServ</strong> marca los paquetes (<strong>DSCP</strong>, 6 bits). En la capa 2 se usa <strong>802.1p</strong>.</li>

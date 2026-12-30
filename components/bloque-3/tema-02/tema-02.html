@@ -37,6 +37,7 @@
 </table>
 </div>
 <p><strong>Fases de compilación:</strong> análisis <strong>léxico</strong> (<em>tokens</em>), <strong>sintáctico</strong> (árbol), <strong>semántico</strong> (tipos), código intermedio, optimización y generación de código. El <strong>enlazador (<em>linker</em>)</strong> une los módulos objeto con las bibliotecas y el <strong>cargador</strong> los lleva a memoria.</p>
+<p>Un <strong>transpilador</strong> traduce código fuente de un lenguaje a código fuente de otro de nivel parecido, por ejemplo de TypeScript a JavaScript. No lo ejecuta.</p>
 <h3>1.3. Por paradigma</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -79,12 +80,18 @@
 </table>
 </div>
 <p><code>String</code> <strong>no es primitivo</strong>: es una clase, y sus objetos son <strong>inmutables</strong>.</p>
+<ul>
+	<li>Un tipo primitivo no tiene métodos: si <code>id</code> es un <code>int</code>, <code>id.equals(5)</code> no compila. Se compara con <code>==</code>. Con los objetos, <code>==</code> compara referencias y <code>equals()</code>, contenido.</li>
+	<li>Para unir muchas cadenas en un bucle conviene <code>StringBuilder</code>, porque <code>String</code> crea un objeto nuevo cada vez. <code>StringBuffer</code> hace lo mismo, pero está sincronizado y es más lento.</li>
+	<li><strong>Fechas (java.time):</strong> <code>LocalDate</code> (fecha), <code>LocalTime</code> (hora), <code>LocalDateTime</code> (ambas) y <code>ZonedDateTime</code> (con zona horaria).</li>
+</ul>
 <h3>2.2. Variables y constantes</h3>
 <ul>
 	<li><strong>Ámbito (<em>scope</em>):</strong> zona del programa donde se conoce la variable. Local o global.</li>
 	<li><strong>Constante:</strong> su valor no cambia (<code>final</code> en Java, <code>const</code> en C# y JavaScript).</li>
 	<li><strong>Conversión:</strong> implícita, de menor a mayor capacidad, o explícita (<em>casting</em>), que puede perder información.</li>
 </ul>
+<p><strong>Nombres de variables en Java:</strong> pueden llevar letras, cifras, guion bajo y el signo <code>$</code>. No pueden empezar por una cifra ni ser una palabra reservada. Se distinguen mayúsculas y minúsculas.</p>
 <h3>2.3. Operadores</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -239,6 +246,31 @@ struct Empleado *p = &amp;e;
 /* e.nivel y p-&gt;nivel acceden al mismo campo */
 </code></pre>
 </div>
+<p><strong>Porción (slice):</strong> parte de un array tratada como una subestructura.</p>
+<pre><code class="language-python">
+v = [10, 20, 30, 40]
+print(v[1:3])  # [20, 30]: el límite final no se incluye
+</code></pre>
+<p><strong>Vectores en C#:</strong></p>
+<pre><code class="language-csharp">
+int[] a = new int[3];          // tres ceros
+int[] b = { 1, 2, 3 };
+int[] c = new[] { 1, 2, 3 };   // el compilador deduce el tipo
+</code></pre>
+<p><strong>Colecciones de Java:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Interfaz</th><th scope="col">Características</th><th scope="col">Clases</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>List</code></td><td>Con orden y con duplicados</td><td><code>ArrayList</code>, <code>LinkedList</code></td></tr>
+		<tr><td><code>Set</code></td><td><strong>Sin duplicados</strong></td><td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code> (ordenado)</td></tr>
+		<tr><td><code>Queue</code></td><td>Cola</td><td><code>ArrayDeque</code>, <code>PriorityQueue</code></td></tr>
+		<tr><td><code>Map</code></td><td>Pares clave y valor, con claves únicas</td><td><code>HashMap</code>, <code>TreeMap</code></td></tr>
+	</tbody>
+</table>
+</div>
 <h2>6. Estructura de un programa</h2>
 <p>Un programa suele tener <strong>cabecera</strong> (bibliotecas), <strong>declaraciones</strong> y <strong>cuerpo</strong> (entrada, proceso y salida).</p>
 <p><strong>Memoria de un proceso:</strong> código, datos (variables globales y estáticas), <strong>pila</strong> (<em>stack</em>: variables locales y llamadas) y <strong>montículo</strong> (<em>heap</em>: memoria dinámica). En C se libera con <code>free</code>; en Java y C# lo hace el <strong>recolector de basura</strong>.</p>
@@ -288,6 +320,11 @@ try {
 }
 </code></pre>
 </div>
+<p><strong>Jerarquía en Java.</strong> Todo lo que se puede lanzar hereda de <code>Throwable</code>, que tiene dos ramas:</p>
+<ul>
+	<li><code>Error</code>: fallos graves de la máquina virtual, como <code>OutOfMemoryError</code>. No se suelen capturar.</li>
+	<li><code>Exception</code>: las comprobadas (<code>IOException</code>, <code>SQLException</code>) hay que capturarlas o declararlas con <code>throws</code>. Las que heredan de <code>RuntimeException</code> (<code>NullPointerException</code>, <code>IllegalArgumentException</code>) no obligan a ello.</li>
+</ul>
 <h2>Repaso rápido</h2>
 <ul>
 	<li><code>do-while</code> se ejecuta al menos una vez.</li>

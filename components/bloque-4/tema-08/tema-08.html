@@ -42,6 +42,7 @@
 </table>
 </div>
 <p><strong>Intranet:</strong> red privada con tecnología de Internet. <strong>Extranet:</strong> parte accesible a terceros autorizados.</p>
+<p>La <strong>UIT</strong> (ITU) es el organismo de las Naciones Unidas especializado en telecomunicaciones. Coordina el espectro y elabora recomendaciones (series H, X, G...).</p>
 <h2>2. Servicios</h2>
 <h3>2.1. DNS</h3>
 <p>Traduce nombres en direcciones. Es una base de datos <strong>jerárquica y distribuida</strong>. Usa el <strong>puerto 53</strong>: UDP en las consultas habituales y TCP en transferencias de zona y respuestas grandes.</p>
@@ -88,6 +89,22 @@ dig -x 192.0.2.10
 	<li><strong>TFTP:</strong> UDP 69, sin autenticación. Arranque por red.</li>
 	<li><strong>SFTP</strong> (sobre SSH) y <strong>FTPS</strong> (sobre TLS) son las opciones seguras.</li>
 </ul>
+<ul>
+	<li><strong>Tipos de transferencia:</strong> ASCII, para texto (adapta los saltos de línea), y binario o de imagen, para todo lo demás.</li>
+</ul>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col"></th><th scope="col">SFTP</th><th scope="col">FTPS</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Se basa en</td><td>SSH</td><td>FTP sobre TLS</td></tr>
+		<tr><td>Conexiones</td><td>Una sola, puerto 22</td><td>Una de control y otra de datos</td></tr>
+		<tr><td>Identifica al servidor</td><td>Clave de host</td><td>Certificado X.509</td></tr>
+		<tr><td>Autentica al usuario</td><td>Contraseña o clave pública</td><td>Contraseña y, si se pide, certificado</td></tr>
+	</tbody>
+</table>
+</div>
 <h3>2.3. Otros</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -103,6 +120,7 @@ dig -x 192.0.2.10
 </table>
 </div>
 <p>El correo se estudia en el <strong>tema 3 de este bloque</strong>.</p>
+<p>Los protocolos de aplicación pueden ser <strong>de usuario</strong>, que dan servicio directo a las personas (FTP, SMTP, HTTP), o <strong>de soporte</strong>, que dan servicio al sistema (DNS, SNMP, DHCP).</p>
 <h2>3. HTTP</h2>
 <p>Protocolo de aplicación <strong>sin estado</strong>, de petición y respuesta. Puerto <strong>80</strong>. El estado se mantiene con <strong>cookies</strong> o <em>tokens</em>.</p>
 <p><strong>Partes de una URL:</strong></p>
@@ -178,6 +196,7 @@ Set-Cookie: sesion=abc; Secure; HttpOnly; SameSite=Lax
 	</tbody>
 </table>
 </div>
+<p>El CCN recomienda mantener abierto el puerto 80 solo para <strong>redirigir</strong> automáticamente de HTTP a HTTPS.</p>
 <h3>4.1. Negociación (<em>handshake</em>)</h3>
 <ol>
 	<li><strong>ClientHello:</strong> el cliente envía versiones, algoritmos admitidos y un número aleatorio.</li>
@@ -192,6 +211,7 @@ Set-Cookie: sesion=abc; Secure; HttpOnly; SameSite=Lax
 	<li>Elimina algoritmos débiles: RSA para intercambio de claves, RC4, 3DES, CBC y SHA-1.</li>
 	<li><strong>Secreto perfecto hacia adelante (PFS)</strong> obligatorio en el intercambio con certificados: robar la clave privada no permite descifrar sesiones pasadas.</li>
 </ul>
+<p><strong>Mensajes de la negociación en TLS 1.3:</strong> ClientHello, HelloRetryRequest, ServerHello, EncryptedExtensions, CertificateRequest, Certificate, CertificateVerify y Finished. HelloRequest es de versiones anteriores y ya no existe.</p>
 <h3>4.2. Certificados de servidor</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -218,6 +238,21 @@ Set-Cookie: sesion=abc; Secure; HttpOnly; SameSite=Lax
 	<li><strong><code>robots.txt</code>:</strong> orienta a los rastreadores. No es una medida de seguridad.</li>
 	<li><strong><code>sitemap.xml</code>:</strong> lista de páginas del sitio.</li>
 </ul>
+<p><strong>Apache:</strong> <code>VirtualHost</code> permite servir varios dominios desde el mismo servidor. <code>SSLSessionCacheTimeout</code> fija los segundos que se guarda una sesión TLS en caché (300 por defecto).</p>
+<pre><code class="language-plaintext">
+&lt;VirtualHost *:80&gt;
+    ServerName www.ejemplo.es
+    Redirect permanent / https://www.ejemplo.es/
+&lt;/VirtualHost&gt;
+
+&lt;VirtualHost *:443&gt;
+    ServerName www.ejemplo.es
+    DocumentRoot /var/www/ejemplo
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/ejemplo.crt
+    SSLCertificateKeyFile /etc/ssl/ejemplo.key
+&lt;/VirtualHost&gt;
+</code></pre>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>ARPANET, 1969. TCP/IP, 1983. Web, 1989.</li>

@@ -51,6 +51,31 @@
 	<li><strong>Sobreajuste (<em>overfitting</em>):</strong> el modelo memoriza y falla con datos nuevos.</li>
 	<li><strong>Subajuste (<em>underfitting</em>):</strong> es demasiado simple para captar el patrón.</li>
 </ul>
+<p><strong>Librerías de Python:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Librería</th><th scope="col">Uso</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>scikit-learn</td><td>Aprendizaje automático clásico</td></tr>
+		<tr><td>TensorFlow</td><td>Aprendizaje profundo (Google)</td></tr>
+		<tr><td>Keras</td><td>API de alto nivel para redes neuronales. Funciona sobre TensorFlow, PyTorch o JAX</td></tr>
+		<tr><td>PyTorch</td><td>Aprendizaje profundo</td></tr>
+		<tr><td>NumPy y pandas</td><td>Cálculo con matrices y análisis de tablas</td></tr>
+	</tbody>
+</table>
+</div>
+<pre><code class="language-python">
+import tensorflow as tf
+
+modelo = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(4,)),
+    tf.keras.layers.Dense(8, activation="relu"),
+    tf.keras.layers.Dense(1, activation="sigmoid"),
+])
+</code></pre>
+<p><strong>Machine Learning Services de SQL Server</strong> permite ejecutar scripts de Python y R dentro del servidor, junto a los datos relacionales, con el procedimiento <code>sp_execute_external_script</code>. Incluía el paquete de R <strong>RevoScaleR</strong> (transformaciones, resúmenes, gráficos y modelos) y su equivalente en Python, <code>revoscalepy</code>.</p>
 <h3>2.2. Métricas de clasificación</h3>
 <p>A partir de la <strong>matriz de confusión</strong> (verdaderos y falsos, positivos y negativos):</p>
 <div class="table-responsive">
@@ -202,6 +227,9 @@
 	<li><strong>Esquema en estrella:</strong> tabla de hechos con dimensiones <strong>sin normalizar</strong>.</li>
 	<li><strong>Copo de nieve:</strong> dimensiones <strong>normalizadas</strong> en varias tablas.</li>
 	<li><strong>Constelación:</strong> varias tablas de hechos que comparten dimensiones.</li>
+</ul>
+<ul>
+	<li><strong>Dimensión outrigger</strong> (Kimball): tabla de dimensión enlazada desde otra dimensión, no desde la tabla de hechos. Conviene usarla poco.</li>
 </ul>
 <h3>6.2. Operaciones sobre el cubo</h3>
 <div class="table-responsive">

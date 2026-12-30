@@ -95,6 +95,7 @@ class Circulo extends Figura {
 </code></pre>
 </div>
 <p>Java admite <strong>herencia simple</strong> de clases, pero permite implementar <strong>varias interfaces</strong>. C++ y Python admiten herencia múltiple. En Java, <code>final</code> impide heredar de una clase o sobrescribir un método, y <code>static</code> indica que el miembro pertenece a la clase.</p>
+<p>En Java, todas las clases heredan de <code>Object</code>, directa o indirectamente. De ella vienen <code>equals()</code>, <code>hashCode()</code> y <code>toString()</code>.</p>
 <h3>1.4. Principios de diseño</h3>
 <p><strong>SOLID:</strong></p>
 <ul>
@@ -105,6 +106,29 @@ class Circulo extends Figura {
 	<li><strong>D</strong> (<em>Dependency Inversion</em>): depender de abstracciones, no de clases concretas.</li>
 </ul>
 <p>Se busca <strong>alta cohesión y bajo acoplamiento</strong>.</p>
+<p><strong>Acoplamiento entre módulos</strong>, de peor a mejor:</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Qué ocurre</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>De contenido</td><td>Un módulo usa o modifica el interior de otro</td></tr>
+		<tr><td>Común</td><td>Comparten una estructura global de datos</td></tr>
+		<tr><td>Externo</td><td>Dependen de un mismo formato o dispositivo externo</td></tr>
+		<tr><td>De control</td><td>Uno pasa a otro un indicador que decide lo que hace</td></tr>
+		<tr><td>Por estampado</td><td>Se pasan una estructura completa y solo usan una parte</td></tr>
+		<tr><td>De datos</td><td>Se pasan solo los datos necesarios</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Cohesión</strong>, de peor a mejor: coincidental, lógica, temporal, procedimental, de comunicación, secuencial y funcional.</p>
+<p><strong>Programación orientada a aspectos (POA).</strong> Separa lo que afecta a toda la aplicación, como los registros, la seguridad o las transacciones. Resuelve dos problemas:</p>
+<ul>
+	<li><strong>Código disperso</strong> (scattered): el mismo comportamiento se repite en muchos módulos.</li>
+	<li><strong>Código enredado</strong> (tangled): un módulo mezcla su lógica con otras tareas.</li>
+</ul>
+<p>Vocabulario: aspecto, punto de unión (join point), punto de corte (pointcut) y consejo (advice).</p>
 <h2>2. Patrones de diseño</h2>
 <p>Soluciones probadas a problemas habituales. El catálogo clásico es el del <strong>GoF</strong> (<em>Gang of Four</em>: Gamma, Helm, Johnson y Vlissides, 1994), con <strong>23 patrones</strong>.</p>
 <h3>2.1. Creacionales (5)</h3>
@@ -177,6 +201,9 @@ public final class Configuracion {
 	<li><strong>DAO y Repository:</strong> aíslan el acceso a datos.</li>
 	<li><strong>DTO:</strong> transporta datos entre capas.</li>
 	<li><strong>Inyección de dependencias:</strong> los objetos reciben lo que necesitan desde fuera.</li>
+</ul>
+<ul>
+	<li><strong>GRASP:</strong> nueve patrones para asignar responsabilidades a los objetos: experto en información, creador, controlador, bajo acoplamiento, alta cohesión, polimorfismo, fabricación pura, indirección y variaciones protegidas.</li>
 </ul>
 <h2>3. UML</h2>
 <p>El <strong>Lenguaje Unificado de Modelado</strong> es un lenguaje gráfico para especificar, construir y documentar sistemas. Lo crearon <strong>Booch, Rumbaugh y Jacobson</strong>, y lo mantiene el <strong>OMG</strong>. La versión actual es la <strong>2.5.1</strong> (2017). No es una metodología.</p>
