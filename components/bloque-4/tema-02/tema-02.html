@@ -6,6 +6,20 @@
 <h2>1. Administración de bases de datos</h2>
 <h3>1.1. Funciones del administrador (DBA)</h3>
 <p>Instalar y actualizar el SGBD, crear esquemas, gestionar usuarios y permisos, vigilar y ajustar el rendimiento, hacer copias y restaurarlas, garantizar la disponibilidad y planificar la capacidad.</p>
+<p><strong>Consultas de administración:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Necesidad</th><th scope="col">Orden</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Listar las bases de datos en PostgreSQL</td><td><code>\l</code> o <code>\list</code>, dentro de <code>psql</code></td></tr>
+		<tr><td>Listar las bases de datos en MySQL</td><td><code>SHOW DATABASES;</code></td></tr>
+		<tr><td>Ver los usuarios y desde qué equipo entran en MySQL</td><td><code>SELECT user, host FROM mysql.user;</code></td></tr>
+		<tr><td>Ver la versión de Oracle</td><td><code>SELECT * FROM v$version;</code></td></tr>
+	</tbody>
+</table>
+</div>
 <h3>1.2. Estructura de Oracle</h3>
 <ul>
 	<li><strong>Base de datos:</strong> ficheros de datos, de control y de <em>redo log</em>.</li>
@@ -53,6 +67,10 @@
 	<li><strong>Niveles (<em>tiering</em>):</strong> mueve los datos según su uso.</li>
 </ul>
 <p>Los niveles RAID se estudian en el <strong>tema 2 del Bloque II</strong>.</p>
+<ul>
+	<li><strong>Biblioteca de cintas virtual (VTL):</strong> almacenamiento en disco que se presenta al programa de copias como si fueran cintas.</li>
+	<li><strong>Infraestructura convergente (CI):</strong> cómputo, red, almacenamiento y gestión en un paquete preconfigurado y validado por el fabricante. En la <strong>hiperconvergente (HCI)</strong>, el almacenamiento se define por software sobre los propios servidores.</li>
+</ul>
 <h2>3. Copias de seguridad</h2>
 <h3>3.1. Tipos</h3>
 <div class="table-responsive">
@@ -101,6 +119,8 @@ rsync -a --delete /srv/datos/ copia@servidor:/copias/datos/
 </div>
 <p>En SQL Server hay tres modelos de recuperación: <strong>simple</strong>, <strong>completo</strong> y optimizado para cargas masivas. Oracle usa <strong>RMAN</strong> y el modo <strong>ARCHIVELOG</strong> para las copias en caliente.</p>
 <p><strong>Productos de copia:</strong> Veeam, Commvault, Veritas NetBackup, Bacula y Amanda.</p>
+<p>En RMAN, <code>LIST SCRIPT NAMES;</code> muestra los scripts almacenados en el catálogo, locales y globales.</p>
+<p><strong>Instantánea de base de datos en SQL Server:</strong> vista estática y de solo lectura de una base de datos en un momento dado. Sirve para informes y para volver atrás. Está en la misma instancia que la base original, así que no sustituye a una copia.</p>
 <h2>4. Virtualización de sistemas</h2>
 <p>Permite ejecutar varias máquinas virtuales sobre un mismo equipo físico. Ventajas: consolidación, ahorro, aislamiento, despliegue rápido y recuperación sencilla.</p>
 <h3>4.1. Hipervisores</h3>
@@ -116,12 +136,16 @@ rsync -a --delete /srv/datos/ copia@servidor:/copias/datos/
 </table>
 </div>
 <p><strong>KVM</strong> forma parte del núcleo Linux, por lo que algunos textos discuten su clasificación. Lo habitual es considerarlo de tipo 1.</p>
+<p>En servidores IBM Power, el hipervisor es <strong>PowerVM</strong>.</p>
 <h3>4.2. Técnicas</h3>
 <ul>
 	<li><strong>Virtualización completa:</strong> el sistema invitado no se modifica.</li>
 	<li><strong>Paravirtualización:</strong> el invitado sabe que está virtualizado y colabora con el hipervisor.</li>
 	<li><strong>Asistida por <em>hardware</em>:</strong> Intel <strong>VT-x</strong> y AMD <strong>AMD-V</strong>.</li>
 	<li><strong>Emulación:</strong> imita otro <em>hardware</em> (QEMU).</li>
+</ul>
+<ul>
+	<li><strong>En el nivel del sistema operativo:</strong> varios entornos aislados comparten el núcleo. <strong>LXC</strong> lo hace en Linux con cgroups y namespaces. Es la base de los contenedores.</li>
 </ul>
 <h3>4.3. Funciones</h3>
 <div class="table-responsive">

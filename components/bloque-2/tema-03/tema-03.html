@@ -10,6 +10,7 @@
 	<li><strong>Estructuras dinámicas:</strong> crecen y se reducen en ejecución (listas, árboles, grafos).</li>
 	<li><strong>Lineales</strong> (listas, pilas, colas) o <strong>no lineales</strong> (árboles, grafos).</li>
 </ul>
+<p>En Java, un TAD se puede expresar con una interfaz, que declara las operaciones, y una o varias clases, que las implementan. Por ejemplo, <code>List</code> es la interfaz, y <code>ArrayList</code> y <code>LinkedList</code> son dos implementaciones.</p>
 <h2>2. Estructuras lineales</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -53,6 +54,14 @@
 	</tbody>
 </table>
 </div>
+<p><strong>Árbol 2-3-4:</strong> es un árbol B de orden 4. Cada nodo interno tiene 2, 3 o 4 hijos y guarda 1, 2 o 3 claves. Todas las hojas están al mismo nivel.</p>
+<p><strong>Reglas del árbol rojo-negro:</strong></p>
+<ul>
+	<li>Cada nodo es rojo o negro.</li>
+	<li>La raíz es negra, y las hojas nulas también.</li>
+	<li>Un nodo rojo no puede tener hijos rojos.</li>
+	<li>Todos los caminos de un nodo a sus hojas nulas pasan por el mismo número de nodos negros.</li>
+</ul>
 <h3>3.3. Recorridos</h3>
 <div class="center-horizontal">
 <pre><code class="language-plaintext">
@@ -88,6 +97,7 @@ Por niveles (anchura):                  A B C D E F
 	</tbody>
 </table>
 </div>
+<p><strong>Grado de un vértice:</strong> número de aristas que inciden en él. En un grafo dirigido se distingue el grado de entrada y el de salida. En uno no dirigido, la suma de los grados es el doble del número de aristas.</p>
 <h2>5. Algoritmos</h2>
 <p>Un algoritmo es una secuencia <strong>finita, ordenada y precisa</strong> de pasos que resuelve un problema. Se representa con pseudocódigo, diagramas de flujo (ordinogramas) o diagramas de Nassi-Shneiderman.</p>
 <h3>5.1. Complejidad</h3>
@@ -122,6 +132,19 @@ Por niveles (anchura):                  A B C D E F
 </table>
 </div>
 <p>Un algoritmo es <strong>estable</strong> si mantiene el orden relativo de los elementos iguales.</p>
+<p><strong>Ordenación sin comparar.</strong> Los algoritmos que comparan elementos no pueden bajar de O(n log n) en el peor caso. Otros aprovechan cómo son las claves y llegan a tiempo lineal:</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Algoritmo</th><th scope="col">Idea</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Por cuentas (counting sort)</td><td>Cuenta cuántas veces aparece cada valor. O(n + k), con k valores posibles</td></tr>
+		<tr><td>Radix</td><td>Ordena cifra a cifra. O(d · (n + k)), lineal si el número de cifras d es fijo</td></tr>
+		<tr><td>Por cubetas (bucket sort)</td><td>Reparte en intervalos y ordena cada uno. Lineal de media si los datos están bien repartidos</td></tr>
+	</tbody>
+</table>
+</div>
 <h3>5.4. Técnicas de diseño</h3>
 <ul>
 	<li><strong>Divide y vencerás:</strong> <em>mergesort</em>, <em>quicksort</em>, búsqueda binaria.</li>
@@ -195,6 +218,32 @@ persona:
     - en
 </code></pre>
 </div>
+<h3>7.1. Reglas de algunos formatos</h3>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Variante de PDF</th><th scope="col">Finalidad</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>PDF/A (ISO 19005)</td><td>Conservación a largo plazo</td></tr>
+		<tr><td>PDF/X (ISO 15930)</td><td>Artes gráficas e imprenta</td></tr>
+		<tr><td>PDF/E (ISO 24517)</td><td>Ingeniería</td></tr>
+		<tr><td>PDF/UA (ISO 14289)</td><td>Accesibilidad</td></tr>
+		<tr><td>PDF/VT (ISO 16612)</td><td>Impresión de datos variables</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>CSV (RFC 4180):</strong> un registro por línea, separadas por CRLF. La cabecera es opcional. Un campo que contenga comas, comillas dobles o saltos de línea va entre comillas dobles, y las comillas interiores se duplican.</p>
+<pre><code class="language-plaintext">
+nombre,observaciones
+Ana,"Dijo ""sí"", y firmó"
+</code></pre>
+<p><strong>JSON (RFC 8259):</strong> un valor es un objeto, un array, un número, una cadena, <code>true</code>, <code>false</code> o <code>null</code>.</p>
+<ul>
+	<li>Un <strong>objeto</strong> es una colección <strong>no ordenada</strong> de pares nombre y valor, entre llaves.</li>
+	<li>Un <strong>array</strong> es una secuencia <strong>ordenada</strong> de valores, entre corchetes.</li>
+	<li>Los nombres van siempre entre comillas dobles. No se admiten comentarios.</li>
+</ul>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>Pila: LIFO. Cola: FIFO.</li>

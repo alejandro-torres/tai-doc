@@ -69,12 +69,16 @@
 	<li><strong>Ventajas:</strong> inmune a interferencias electromagnéticas, poca atenuación, mucha capacidad.</li>
 	<li><strong>Conectores:</strong> SC, <strong>LC</strong>, ST, FC y MPO. Pulido UPC (azul) y APC (verde).</li>
 </ul>
+<ul>
+	<li><strong>Fibra óptica plástica (POF):</strong> su núcleo es mucho <strong>mayor</strong> que el de la fibra de vidrio (alrededor de 1 mm). Es barata, flexible y fácil de instalar, pero atenúa más y solo sirve para distancias cortas.</li>
+</ul>
 <h3>2.3. Otros medios</h3>
 <ul>
 	<li><strong>Coaxial:</strong> televisión y redes HFC.</li>
 	<li><strong>Inalámbricos:</strong> radio (omnidireccional), microondas (direccional, visión directa) e infrarrojos.</li>
 	<li><strong>Satélite:</strong> GEO (35.786 km, latencia alta), MEO (GPS, Galileo) y LEO (baja latencia).</li>
 </ul>
+<p>En los medios guiados la señal va por un soporte físico. En los no guiados se propaga por el espacio y hacen falta antenas u otros dispositivos que la emitan y la capten.</p>
 <h2>3. Modos de comunicación</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -142,6 +146,9 @@
 	</tbody>
 </table>
 </div>
+<ul>
+	<li><strong>VPLS:</strong> une redes Ethernet de distintas sedes sobre una red MPLS, de forma que comparten un mismo dominio de difusión, como si fueran una sola LAN.</li>
+</ul>
 <h2>6. Comunicaciones móviles</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -159,6 +166,7 @@
 </div>
 <p><strong>Casos de uso de 5G:</strong> <strong>eMBB</strong> (banda ancha mejorada), <strong>URLLC</strong> (alta fiabilidad y baja latencia) y <strong>mMTC</strong> (muchos dispositivos). Permite dividir la red (<em>network slicing</em>). <strong>NSA</strong> se apoya en el núcleo 4G; <strong>SA</strong> tiene núcleo propio.</p>
 <p><strong>Traspaso (<em>handover</em>):</strong> cambio de celda sin cortar la comunicación.</p>
+<p><strong>Dividendo digital:</strong> frecuencias que deja libres la televisión digital. El primero liberó la banda de 800 MHz para 4G. El segundo, la de <strong>700 MHz</strong> (694 a 790 MHz), para 5G.</p>
 <h2>7. Comunicaciones inalámbricas</h2>
 <h3>7.1. Wi-Fi (IEEE 802.11)</h3>
 <div class="table-responsive">
@@ -196,6 +204,10 @@
 </table>
 </div>
 <p><strong>Personal</strong> usa una clave compartida; <strong>Enterprise</strong>, 802.1X con RADIUS.</p>
+<ul>
+	<li><strong>WPS</strong> facilita conectar dispositivos. Sus métodos son PIN, botón (PBC), NFC y USB. El PIN es vulnerable a la fuerza bruta, así que conviene desactivarlo.</li>
+	<li><strong>KRACK</strong> (2017) ataca la negociación de WPA2: fuerza a reinstalar una <strong>clave ya usada</strong> con el mismo número de un solo uso (nonce). Se corrige con actualizaciones, y WPA3 lo evita.</li>
+</ul>
 <h3>7.2. Otras</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -211,6 +223,7 @@
 	</tbody>
 </table>
 </div>
+<p><strong>Bluetooth:</strong> una <strong>piconet</strong> tiene un maestro y hasta 7 esclavos activos. Varias piconets unidas forman una <strong>scatternet</strong>. Bluetooth Low Energy usa 40 canales: 3 primarios de anuncio y 37 de datos. Los anuncios extendidos de Bluetooth 5.0 aprovechan los 40.</p>
 <h2>Repaso rápido</h2>
 <ul>
 	<li>Monomodo: núcleo fino, láser y larga distancia.</li>

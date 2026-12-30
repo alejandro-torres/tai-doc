@@ -1,6 +1,6 @@
 # Temario TAI
 
-Web con el temario de la oposición al Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado: 34 temas en 4 bloques, según el programa de la convocatoria [BOE-A-2026-24839](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839).
+Web con el temario de la oposición al Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado: 34 temas en 4 bloques y un quinto bloque con enlaces a los exámenes anteriores publicados por el INAP, según el programa de la convocatoria [BOE-A-2026-24839](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839).
 
 > Primera versión, en revisión. Los datos principales de los cuatro bloques se han contrastado con sus fuentes, pero no cada frase. No es material oficial.
 

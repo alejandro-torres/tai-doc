@@ -70,6 +70,23 @@
 	<li><strong>De sesión:</strong> <em>stateless</em> (sin estado), <em>stateful</em> (con estado por cliente) y <em>singleton</em>.</li>
 	<li><strong>Dirigidos por mensajes (MDB):</strong> reciben mensajes de JMS.</li>
 </ul>
+<p><strong>MicroProfile</strong> es una especificación de la Fundación Eclipse para microservicios en Java. Parte del Core Profile de Jakarta EE y añade configuración, tolerancia a fallos, comprobación de estado, OpenAPI, autenticación con JWT, cliente REST y telemetría. La implementan Quarkus, Open Liberty, Payara y WildFly.</p>
+<p><strong>JAXB</strong> convierte entre XML y clases Java con anotaciones como <code>@XmlRootElement</code> y <code>@XmlElement</code>. Salió del JDK en Java 11 y hoy es Jakarta XML Binding.</p>
+<p><strong>Paquetes que se suelen preguntar:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Paquete</th><th scope="col">Contenido</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>javax.ejb</code> (hoy <code>jakarta.ejb</code>)</td><td>Enterprise JavaBeans</td></tr>
+		<tr><td><code>java.sql</code></td><td>JDBC básico: <code>Connection</code>, <code>Statement</code>, <code>ResultSet</code></td></tr>
+		<tr><td><code>javax.sql</code></td><td><code>DataSource</code> y conjuntos de conexiones</td></tr>
+		<tr><td><code>javax.naming</code></td><td>JNDI, para localizar un <code>DataSource</code> por su nombre</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Librerías habituales:</strong> Log4j, Logback y SLF4J para registros. De la Fundación Apache son Log4j, Commons, POI (Office) y PDFBox. Mockito (pruebas) y Hibernate no son de Apache.</p>
 <h3>1.4. Ciclo de vida de un servlet</h3>
 <p><code>init()</code> (una vez), <code>service()</code> (en cada petición, llama a <code>doGet()</code>, <code>doPost()</code>...) y <code>destroy()</code> (una vez).</p>
 <div class="center-horizontal">
@@ -113,6 +130,12 @@ List&lt;Empleado&gt; lista = em.createQuery(
     .getResultList();
 </code></pre>
 </div>
+<p><strong>Streams:</strong> procesan colecciones encadenando operaciones intermedias (<code>filter</code>, <code>map</code>, <code>sorted</code>) y una final (<code>count</code>, <code>toList</code>, <code>forEach</code>).</p>
+<pre><code class="language-java">
+long total = expedientes.stream()
+        .filter(e -&gt; e.getAnio() == 2026)
+        .count();
+</code></pre>
 <h3>1.6. Empaquetado y servidores</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -130,8 +153,26 @@ List&lt;Empleado&gt; lista = em.createQuery(
 	<li><strong>Contenedores de servlets:</strong> <strong>Tomcat</strong>, Jetty.</li>
 	<li><strong>Servidores de aplicaciones completos:</strong> WildFly (JBoss EAP), WebLogic, WebSphere / Open Liberty, Payara, GlassFish.</li>
 </ul>
+<p>En Tomcat, el contenedor de servlets se llama <strong>Catalina</strong>. Para ejecutar código al arrancar o parar el servidor se implementa un <code>LifecycleListener</code> y se declara en <code>server.xml</code>. Para hacerlo con una sola aplicación se usa un <code>ServletContextListener</code>.</p>
 <h3>1.7. Spring</h3>
 <p><em>Framework</em> alternativo muy extendido, basado en <strong>inversión de control</strong> e <strong>inyección de dependencias</strong>. <strong>Spring Boot</strong> simplifica la configuración e incluye un servidor embebido. Otros módulos: Spring MVC, Spring Data y Spring Security. Desde Spring 6 usa <code>jakarta.*</code>.</p>
+<pre><code class="language-java">
+@RestController
+@RequestMapping("/api/cursos")
+public class CursoController {
+    private final CursoRepository repositorio;
+
+    public CursoController(CursoRepository repositorio) {
+        this.repositorio = repositorio;
+    }
+
+    @GetMapping
+    public List&lt;Curso&gt; listar() {
+        return repositorio.findAll();
+    }
+}
+</code></pre>
+<p><code>@RestController</code> equivale a <code>@Controller</code> más <code>@ResponseBody</code>: lo que devuelve cada método se escribe en la respuesta, normalmente en JSON.</p>
 <h2>2. La plataforma .NET</h2>
 <h3>2.1. Evolución</h3>
 <div class="table-responsive">
@@ -165,6 +206,10 @@ List&lt;Empleado&gt; lista = em.createQuery(
 </table>
 </div>
 <p><strong>Lenguajes:</strong> C#, F# y Visual Basic .NET.</p>
+<ul>
+	<li><strong>Ensamblados:</strong> se cargan en memoria solo cuando hacen falta. Contienen el código CIL, los metadatos y el manifiesto, y pueden convivir varias versiones.</li>
+	<li><strong>Espacios de nombres (namespace):</strong> organizan las clases y evitan que choquen los nombres. Se importan con <code>using</code>.</li>
+</ul>
 <h3>2.3. Tecnologías</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -202,6 +247,38 @@ app.Run();
 // var nombres = empleados.Where(e =&gt; e.Nivel &gt; 15).OrderBy(e =&gt; e.Nombre).Select(e =&gt; e.Nombre);
 </code></pre>
 </div>
+<ul>
+	<li><strong>Razor:</strong> sintaxis de plantillas de ASP.NET Core que mezcla HTML y C#. El código empieza por <code>@</code> y los ficheros son <code>.cshtml</code> (<code>.razor</code> en Blazor).</li>
+	<li><strong>POCO:</strong> clase sencilla que no hereda de clases del framework ni depende de él. En Java se llama POJO.</li>
+	<li><strong>PostSharp:</strong> framework de programación orientada a aspectos para .NET.</li>
+	<li><strong>Xamarin:</strong> plataforma móvil anterior de Microsoft. Perdió el soporte en mayo de 2024 y su sucesora es .NET MAUI.</li>
+	<li><strong>Instalar un paquete NuGet:</strong> <code>dotnet add package Nombre</code>. Desde .NET 10 también se admite <code>dotnet package add Nombre</code>.</li>
+</ul>
+<h3>2.4. C# en ejemplos</h3>
+<pre><code class="language-csharp">
+// Tipo anulable: admite null
+int? telefono = null;
+
+// De texto a fecha
+DateTime fecha = DateTime.Parse("2026-05-20");
+bool valida = DateTime.TryParse("no es fecha", out DateTime otra);  // false, sin excepción
+
+// using llama a Dispose al salir del bloque, aunque haya una excepción
+using (SqlConnection con = new SqlConnection(cadena))
+{
+    con.Open();
+}
+
+// Método asíncrono: Task si no devuelve nada, Task&lt;T&gt; si devuelve un valor
+async Task&lt;List&lt;Usuario&gt;&gt; BuscarAsync(string texto)
+{
+    logger.LogInformation("Buscando usuarios");
+    return await contexto.Usuarios
+        .Where(u =&gt; u.Apellido.Contains(texto))
+        .ToListAsync();
+}
+</code></pre>
+<p><strong>F#</strong> es un lenguaje sobre todo funcional. La palabra <code>let</code> enlaza un nombre con un valor o con una función: <code>let doble x = x * 2</code>.</p>
 <h2>3. Equivalencias</h2>
 <div class="table-responsive">
 <table class="table table-striped table-hover">

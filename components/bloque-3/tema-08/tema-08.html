@@ -29,6 +29,12 @@
 	<li>Revisar periódicamente el cumplimiento y someterse al seguimiento del ministerio competente.</li>
 	<li>Puede alegarse <strong>carga desproporcionada</strong>, justificándola en la declaración.</li>
 </ul>
+<p><strong>Detalles del Real Decreto 1112/2018:</strong></p>
+<ul>
+	<li><strong>Qué contenido debe ser accesible (art. 3):</strong> la información textual y no textual, los documentos y formularios que se descargan, el contenido multimedia pregrabado, los formularios y los procesos de identificación, firma y pago.</li>
+	<li><strong>Quejas y solicitudes de información accesible:</strong> se responden en <strong>20 días hábiles</strong>.</li>
+	<li><strong>Primera revisión de accesibilidad:</strong> antes de dos años desde la entrada en vigor en las webs y antes de <strong>tres</strong> en las aplicaciones móviles.</li>
+</ul>
 <h3>1.2. WCAG</h3>
 <p>Las <strong>Pautas de Accesibilidad para el Contenido Web</strong> las publica la iniciativa <strong>WAI del W3C</strong>. La versión vigente es la <strong>2.2</strong> (octubre de 2023), adoptada en 2025 como norma ISO/IEC 40500:2025.</p>
 <p><strong>Cuatro principios (POUR):</strong></p>
@@ -60,6 +66,22 @@
 	</tbody>
 </table>
 </div>
+<p><strong>Las 13 pautas:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Principio</th><th scope="col">Pautas</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Perceptible</td><td>Alternativas textuales, medios tempodependientes, adaptable y distinguible</td></tr>
+		<tr><td>Operable</td><td>Accesible por teclado, tiempo suficiente, convulsiones y reacciones físicas, navegable y modalidades de entrada</td></tr>
+		<tr><td>Comprensible</td><td>Legible, predecible y entrada de datos asistida</td></tr>
+		<tr><td>Robusto</td><td>Compatible</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Distinguible</strong> busca que el contenido se vea y se oiga bien, y que el primer plano se separe del fondo.</p>
+<p>La WAI publica otras dos guías: <strong>ATAG</strong>, para que las herramientas de autor sean accesibles y ayuden a crear contenido accesible, y <strong>UAAG</strong>, para navegadores y reproductores.</p>
 <h3>1.3. Buenas prácticas</h3>
 <ul>
 	<li><code>alt</code> descriptivo en las imágenes, y vacío (<code>alt=""</code>) si son decorativas.</li>
@@ -69,6 +91,12 @@
 	<li><strong>WAI-ARIA</strong> añade roles, estados y propiedades cuando HTML no basta. Primera regla: si existe un elemento HTML nativo, úsalo.</li>
 </ul>
 <p><strong>Herramientas:</strong> WAVE, axe, Lighthouse, TAW. Lectores de pantalla: <strong>NVDA</strong>, JAWS, VoiceOver, TalkBack. El <strong>Observatorio de Accesibilidad Web</strong> revisa los portales de las Administraciones.</p>
+<ul>
+	<li>Usar etiquetas semánticas (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>): los lectores de pantalla permiten saltar entre ellas.</li>
+	<li><code>aria-live</code> avisa de que un contenido puede cambiar solo. <code>aria-expanded="true"</code> indica que un menú está desplegado.</li>
+	<li><strong>QualWeb</strong> es otra herramienta automática de evaluación. Ninguna sustituye a la revisión manual.</li>
+</ul>
+<p><strong>Los 7 principios del diseño universal:</strong> uso equitativo, uso flexible, uso simple e intuitivo, información perceptible, tolerancia al error, poco esfuerzo físico, y tamaño y espacio adecuados.</p>
 <h2>2. Usabilidad</h2>
 <p>Según la <strong>ISO 9241-11</strong>, es el grado en que un producto puede ser usado por determinados usuarios para lograr objetivos con <strong>eficacia, eficiencia y satisfacción</strong> en un contexto de uso.</p>
 <p><strong>Las 10 heurísticas de Jakob Nielsen:</strong></p>
@@ -86,6 +114,10 @@
 </ol>
 <p><strong>Técnicas de evaluación:</strong> pruebas con usuarios, evaluación heurística, <em>card sorting</em> (ordenar tarjetas), test A/B, mapas de calor y seguimiento ocular. <strong>Fases del diseño centrado en el usuario:</strong> investigar, definir, prototipar (<em>wireframe</em>, <em>mockup</em>, prototipo) y evaluar.</p>
 <div class="alert alert-warning" role="note">Accesibilidad no es lo mismo que usabilidad. La primera asegura que <strong>todos puedan</strong> usar el producto; la segunda, que sea <strong>fácil y eficaz</strong>.</div>
+<ul>
+	<li><strong>UI</strong> es la interfaz de usuario: lo que se ve y se toca. <strong>UX</strong> es la experiencia de usuario: todo lo que siente al usar el producto.</li>
+	<li><strong>Material Design</strong> es el sistema de diseño de Google: pautas, componentes y herramientas.</li>
+</ul>
 <h2>3. Seguridad en el puesto del usuario final</h2>
 <h3>3.1. Confidencialidad</h3>
 <ul>
@@ -95,6 +127,7 @@
 	<li><strong>DLP:</strong> previene la fuga de datos.</li>
 	<li>Mesa limpia y borrado seguro de soportes.</li>
 </ul>
+<p>Si BitLocker detecta un cambio en el equipo, o el disco se lleva a otro, pide la <strong>clave de recuperación</strong>, de 48 cifras. Conviene guardarla fuera del equipo, por ejemplo en Active Directory o Microsoft Entra ID.</p>
 <h3>3.2. Disponibilidad</h3>
 <ul>
 	<li>Copias de seguridad y sincronización con el servidor o la nube.</li>
@@ -177,6 +210,9 @@ ResultSet rs = ps.executeQuery();
 <ul>
 	<li>Las contraseñas se guardan con una función <strong><em>hash</em> lenta y con sal</strong>: <strong>Argon2</strong>, bcrypt, scrypt o PBKDF2. Nunca en claro, ni con MD5 o SHA-1.</li>
 	<li>Los secretos no se guardan en el código ni en el repositorio. Se usan variables de entorno o gestores de secretos.</li>
+</ul>
+<ul>
+	<li>Para contraseñas robustas, el CCN-CERT aconseja usar frases cortas sin sentido, fáciles de recordar y difíciles de adivinar. Deben ser distintas en cada servicio.</li>
 </ul>
 <h3>4.5. Cabeceras HTTP de seguridad</h3>
 <div class="table-responsive">

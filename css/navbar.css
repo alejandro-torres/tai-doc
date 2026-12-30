@@ -23,4 +23,15 @@
         font-size: 2rem;
         color: var(--navbar-color);
     }
+
+    /* para que los enlaces en dos líneas no hagan crecer la barra */
+    #navbar-navlinks {
+        align-items: center;
+    }
+
+    #navbar-navlinks .nav-link {
+        padding-top: 0.3rem;
+        padding-bottom: 0.3rem;
+        line-height: 1.2;
+    }
 }

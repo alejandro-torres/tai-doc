@@ -18,6 +18,7 @@
 	</tbody>
 </table>
 </div>
+<p><strong>CRUD</strong> resume las cuatro operaciones básicas sobre los datos: crear, leer, actualizar y borrar (Create, Read, Update, Delete). En SQL son INSERT, SELECT, UPDATE y DELETE.</p>
 <h2>2. Definición de datos (DDL)</h2>
 <div class="center-horizontal">
 <pre><code class="language-sql">
@@ -59,6 +60,26 @@ CREATE VIEW v_empleado AS SELECT id, nombre FROM empleado;
 	</tbody>
 </table>
 </div>
+<p><strong>Claves numéricas automáticas:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">SGBD</th><th scope="col">Cómo se define</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>MySQL</td><td><code>id INT AUTO_INCREMENT PRIMARY KEY</code></td></tr>
+		<tr><td>SQL Server</td><td><code>id INT IDENTITY(1,1) PRIMARY KEY</code></td></tr>
+		<tr><td>PostgreSQL, Oracle y estándar</td><td><code>id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p>Una <strong>secuencia</strong> genera números únicos aunque muchos usuarios inserten a la vez:</p>
+<pre><code class="language-sql">
+-- Oracle
+CREATE SEQUENCE seq_empleado START WITH 1 INCREMENT BY 1;
+INSERT INTO empleado (id, nombre) VALUES (seq_empleado.NEXTVAL, 'Ana');
+</code></pre>
+<p>En SQL Server, <code>DBCC CHECKIDENT ('empleado', RESEED, 0);</code> reinicia la identidad de una tabla. Sin <code>RESEED</code> y valor, comprueba el contador y lo corrige si se ha quedado por debajo del máximo.</p>
 <h2>3. Manipulación de datos (DML)</h2>
 <div class="center-horizontal">
 <pre><code class="language-sql">
@@ -70,6 +91,14 @@ DELETE FROM empleado WHERE alta &lt; '2000-01-01';
 </code></pre>
 </div>
 <div class="alert alert-warning" role="note">Un UPDATE o un DELETE <strong>sin WHERE</strong> afecta a <strong>todas</strong> las filas.</div>
+<p><strong>Importar un CSV en MySQL.</strong> <code>LOCAL</code> indica que el fichero está en el equipo cliente:</p>
+<pre><code class="language-sql">
+LOAD DATA LOCAL INFILE 'empleados.csv'
+INTO TABLE empleado
+FIELDS TERMINATED BY ';'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;   -- salta la cabecera
+</code></pre>
 <h2>4. Consultas</h2>
 <h3>4.1. Orden de las cláusulas</h3>
 <div class="table-responsive">
@@ -120,6 +149,20 @@ ORDER BY media DESC;
 </table>
 </div>
 <p><strong>Funciones de agregado:</strong> COUNT, SUM, AVG, MAX y MIN. Todas ignoran los nulos, salvo <strong>COUNT(*)</strong>, que cuenta todas las filas.</p>
+<p><strong>Limitar el número de filas.</strong> Los diez empleados más recientes:</p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">SGBD</th><th scope="col">Consulta</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>SQL Server</td><td><code>SELECT TOP (10) nombre FROM empleado ORDER BY alta DESC</code></td></tr>
+		<tr><td>MySQL y PostgreSQL</td><td><code>SELECT nombre FROM empleado ORDER BY alta DESC LIMIT 10</code></td></tr>
+		<tr><td>Estándar, Oracle 12c y PostgreSQL</td><td><code>SELECT nombre FROM empleado ORDER BY alta DESC FETCH FIRST 10 ROWS ONLY</code></td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>INSTR en Oracle:</strong> <code>INSTR(texto, buscado, inicio, aparición)</code> devuelve la posición, contando desde 1. <code>INSTR('ORACLE DATABASE', 'A', 4, 2)</code> da 11: desde la cuarta letra, la segunda A está en la posición 11.</p>
 <h3>4.3. Reuniones (JOIN)</h3>
 <div class="table-responsive">
 <table class="table table-striped table-hover">
@@ -191,6 +234,15 @@ COMMIT;      -- o ROLLBACK para deshacer todo
 </code></pre>
 </div>
 <p><code>WITH GRANT OPTION</code> permite a quien recibe el permiso concederlo a otros.</p>
+<p><strong>Privilegios estándar de GRANT:</strong> SELECT, INSERT, UPDATE, DELETE, REFERENCES, USAGE, TRIGGER, EXECUTE y UNDER.</p>
+<p><strong>DENY</strong> es propio de Transact-SQL y también es DCL. Prohíbe un permiso de forma expresa y prevalece sobre los que el usuario reciba por otros roles.</p>
+<pre><code class="language-sql">
+DENY DELETE ON empleado TO ana;   -- SQL Server
+
+-- Oracle: crear un usuario y permitirle conectarse
+CREATE USER app_rrhh IDENTIFIED BY "Clave_De_Ejemplo1";
+GRANT CREATE SESSION TO app_rrhh;
+</code></pre>
 <h2>6. Procedimientos almacenados y funciones</h2>
 <p>Son programas guardados <strong>en la base de datos</strong>. Reducen el tráfico de red, reutilizan la lógica y mejoran la seguridad, a costa de la portabilidad.</p>
 <div class="table-responsive">
@@ -222,6 +274,20 @@ CALL subir_salario(1, 2.5, @total);
 SELECT @total;
 </code></pre>
 </div>
+<p><strong>Procedimientos en SQL Server.</strong> Los parámetros llevan <code>@</code> y no van entre paréntesis obligatoriamente:</p>
+<pre><code class="language-sql">
+CREATE PROCEDURE calcular_dieta @grupo INT, @dias INT
+AS
+BEGIN
+    SELECT importe * @dias AS total FROM dieta WHERE grupo = @grupo;
+END;
+GO
+
+EXEC calcular_dieta 2, 5;                   -- por posición
+EXEC calcular_dieta @dias = 5, @grupo = 2;  -- por nombre, en cualquier orden
+</code></pre>
+<p>Cuando un parámetro se pasa por nombre, todos los siguientes también deben ir por nombre: <code>EXEC calcular_dieta @grupo = 2, 5</code> da error.</p>
+<p>Tipos en SQL Server: definidos por el usuario, temporales (<code>#nombre</code> local y <code>##nombre</code> global), del sistema (<code>sp_</code>) y extendidos (<code>xp_</code>, en desuso).</p>
 <h3>6.1. Cursores</h3>
 <p>Recorren el resultado de una consulta fila a fila. Fases: <strong>DECLARE, OPEN, FETCH y CLOSE</strong>.</p>
 <div class="center-horizontal">
@@ -274,6 +340,20 @@ VALUES (OLD.id, OLD.salario, NEW.salario, NOW());
 </div>
 <p><strong>Usos:</strong> auditoría, integridad compleja y cálculo de valores derivados. <strong>Riesgos:</strong> lógica oculta, cascadas y pérdida de rendimiento.</p>
 <p>SQL Server usa las tablas <code>inserted</code> y <code>deleted</code> en lugar de NEW y OLD.</p>
+<p><strong>Reaccionar solo a una columna.</strong> El estándar, Oracle y PostgreSQL admiten <code>UPDATE OF</code>. MySQL no: hay que comparar OLD y NEW.</p>
+<pre><code class="language-sql">
+-- Oracle
+CREATE OR REPLACE TRIGGER trg_salario
+BEFORE UPDATE OF salario ON empleado
+FOR EACH ROW
+BEGIN
+    IF :NEW.salario &lt; :OLD.salario THEN
+        RAISE_APPLICATION_ERROR(-20001, 'El salario no puede bajar');
+    END IF;
+END;
+/
+</code></pre>
+<p><strong>Tipos de disparador en SQL Server:</strong> DML (cambios en los datos), DDL (cambios en la estructura, como CREATE o DROP) y LOGON (inicio de sesión).</p>
 <h3>7.2. Eventos programados</h3>
 <p>Se ejecutan <strong>por tiempo</strong>, no por un cambio en los datos.</p>
 <div class="center-horizontal">

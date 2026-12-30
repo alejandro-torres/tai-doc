@@ -63,6 +63,7 @@
 </table>
 </div>
 <p><strong>Principios de SOA:</strong> contrato estandarizado, bajo acoplamiento, abstracción, reutilización, autonomía, sin estado, localizables y componibles.</p>
+<p><strong>Componentes de SOA:</strong> servicio, proveedor (lo ofrece), consumidor (lo usa) y registro (donde se publica y se localiza).</p>
 <h2>4. Servicios web</h2>
 <p>Un servicio web permite que dos aplicaciones intercambien datos por la red, sin importar su lenguaje ni plataforma.</p>
 <h3>4.1. Servicios SOAP</h3>
@@ -96,6 +97,32 @@
 </div>
 <p>El espacio de nombres anterior es el de SOAP 1.2. El de la versión 1.1 es <code>http://schemas.xmlsoap.org/soap/envelope/</code>.</p>
 <p>Las partes de un documento <strong>WSDL 1.1</strong> son <code>types</code>, <code>message</code>, <code>portType</code> (operaciones), <code>binding</code> (protocolo) y <code>service</code> (dirección).</p>
+<p><strong>Tipos de operación en WSDL 1.1:</strong></p>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+	<thead>
+		<tr><th scope="col">Tipo</th><th scope="col">Funcionamiento</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Unidireccional (one-way)</td><td>El servicio recibe un mensaje y no responde</td></tr>
+		<tr><td>Petición-respuesta (request-response)</td><td>Recibe y responde</td></tr>
+		<tr><td>Solicitud-respuesta (solicit-response)</td><td>El servicio envía y espera respuesta</td></tr>
+		<tr><td>Notificación (notification)</td><td>El servicio envía y no espera respuesta</td></tr>
+	</tbody>
+</table>
+</div>
+<p><strong>Otros estándares:</strong></p>
+<ul>
+	<li><strong>WS-SecureConversation</strong> (OASIS): establece y comparte contextos de seguridad, y obtiene de ellos claves de sesión.</li>
+	<li><strong>WS-Trust:</strong> emite, renueva y valida tokens de seguridad. <strong>WS-Policy:</strong> expresa los requisitos de un servicio.</li>
+	<li><strong>WSIL:</strong> alternativa a UDDI para descubrir servicios. Es un documento XML (<code>inspection.wsil</code>) que se publica en el propio sitio del proveedor.</li>
+	<li><strong>XOP:</strong> saca los datos binarios del XML y los envía como partes MIME. El resultado se llama paquete XOP (XOP Package), y MTOM lo usa para SOAP.</li>
+</ul>
+<p><strong>Tokens de WS-Security:</strong> <code>UsernameToken</code> lleva usuario y contraseña. <code>BinarySecurityToken</code> lleva credenciales binarias codificadas, como certificados X.509 o tickets de Kerberos.</p>
+<p><strong>Servicios SOAP en Java.</strong> Se usan Apache CXF, Apache Axis2 o Metro. La herramienta <code>wsimport</code> genera las clases a partir del WSDL. Venía en el JDK hasta Java 10. En CXF la equivalente es <code>wsdl2java</code>.</p>
+<pre><code class="language-bash">
+wsimport -keep -p es.ejemplo.cliente servicio.wsdl   # -p: paquete de las clases
+</code></pre>
 <h3>4.2. Servicios REST</h3>
 <p><strong>REST</strong> es un <strong>estilo de arquitectura</strong>, no un protocolo. Lo definió <strong>Roy Fielding en 2000</strong>.</p>
 <p><strong>Restricciones:</strong> cliente-servidor, <strong>sin estado</strong>, cacheable, interfaz uniforme, sistema en capas y código bajo demanda (opcional).</p>
